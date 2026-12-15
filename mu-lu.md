@@ -1,4 +1,4 @@
-# 目录
+# Table of contents
 
 * [FreeBSD 文章](README.md)
 * [编辑日志](bian-ji-ri-zhi.md)
@@ -12,7 +12,7 @@
 * [vm-bhyve Wiki](vm-bhyve.md)
 * [参与 FreeBSD](wei-freebsd-zuo-gong-xian.md)
 * [提交者指南](ti-jiao-zhe-zhi-nan.md)
-* [构建你自己的 FreeBSD 更新服务器](gou-jian-ni-zi-ji-de-freebsd-geng-xin-fu-wu-qi.md)
+* [构建 FreeBSD 基本系统软件包仓库](gou-jian-ni-zi-ji-de-freebsd-geng-xin-fu-wu-qi.md)
 * [使用 FreeBSD 开发产品](shi-yong-freebsd-kai-fa-chan-pin.md)
 * [FreeBSD 上的打印服务器（CUPS）](freebsd-shang-de-cups.md)
 * [FreeBSD 虚拟内存系统设计要素](freebsd-xu-ni-ji-xi-tong-she-ji-yao-su.md)

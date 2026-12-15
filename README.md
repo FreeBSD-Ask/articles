@@ -2,7 +2,7 @@
 
 所有文章均经过了校对与审阅。“vm-bhyve Wiki”为笔者附加篇目。
 
-英语原文发布在 <https://docs.freebsd.org/articles/>。
+英语原文发布在 <https://docs.freebsd.org/en/articles/>。
 
 当前翻译 git 版本：c0dea7964bef619884b098fd8b3a8bec4a867635（2026-12-15）
 

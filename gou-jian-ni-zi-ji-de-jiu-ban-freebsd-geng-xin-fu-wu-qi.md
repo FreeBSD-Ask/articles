@@ -303,7 +303,7 @@ Wed Aug 26 12:50:07 PDT 2009 Cleaning staging area for FreeBSD/amd64 7.2-RELEASE
 >
 >要让 FreeBSD 更新服务器正常工作，必须同时构建**当前**发行版与**目标**发行版的更新。判断发行版之间文件的差异需要这样做。例如把 FreeBSD 系统从 7.1-RELEASE 升级到 7.2-RELEASE 时，两个版本的更新都要构建并上传到你的分发服务器。
 
-供参考，完整运行 [init.sh](https://docs.freebsd.org/en/articles/freebsd-update-server/init.txt) 的日志一并附上。
+供参考，完整运行 [init.sh](https://docs.freebsd.org/source/articles/freebsd-update-server/init.txt) 的日志一并附上。
 
 ## 6. 构建补丁
 
@@ -469,7 +469,7 @@ the new builds.
 # sh scripts/upload.sh amd64 7.1-RELEASE
 ```
 
-供参考，完整运行 [diff.sh](https://docs.freebsd.org/en/articles/freebsd-update-server/diff.txt) 的日志一并附上。
+供参考，完整运行 [diff.sh](https://docs.freebsd.org/source/articles/freebsd-update-server/diff.txt) 的日志一并附上。
 
 ## 7. 提示
 

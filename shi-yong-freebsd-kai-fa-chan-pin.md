@@ -86,7 +86,7 @@ FreeBSD 的贡献者大体分为两类：FreeBSD 的普通用户，以及拥有�
 
 第一类贡献者数以万计，FreeBSD 收到的绝大多数贡献来自这一群体。仓库的提交权限（写权限）授予那些持续为项目做贡献的个人。提交权限伴随额外的责任，新提交者会获派导师，帮助他们熟悉门道。
 
-![freebsd-organization](https://docs.freebsd.org/images/articles/building-products/freebsd-organization.png)
+![freebsd-organization](images/building-products/freebsd-organization.png)
 
 **图 1. FreeBSD 组织结构**
 
@@ -104,7 +104,7 @@ FreeBSD 的发布工程流程在确保其发布版本具有高质量方面起着
 - *-STABLE* 分支是从 HEAD 定期分出的代码线。只有经过测试的代码才允许进入 -STABLE 分支；新特性只有在 -CURRENT 分支中经过测试并稳定之后才被允许进入。
 - *-RELEASE* 分支由 FreeBSD 安全团队维护。只有针对关键问题的缺陷修复才允许进入 -RELEASE 分支。
 
-![freebsd-branches](https://docs.freebsd.org/images/articles/building-products/freebsd-branches.png)
+![freebsd-branches](images/building-products/freebsd-branches.png)
 
 **图 2. FreeBSD 发布分支**
 

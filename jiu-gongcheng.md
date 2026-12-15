@@ -93,21 +93,21 @@ FreeBSD 各分支在 Subversion 中的布局见[提交者指南](https://docs.fr
 >
 >创建 `releng` 分支和 `release` 标签的工作由[发布工程团队](https://www.freebsd.org/administration/#t-re)完成。
 
-![FreeBSD 开发分支](https://docs.freebsd.org/images/articles/releng/branches-head.png)
+![FreeBSD 开发分支](images/releng/branches-head.png)
 
-![FreeBSD 3.x STABLE 分支](https://docs.freebsd.org/images/articles/releng/branches-releng3.png)
+![FreeBSD 3.x STABLE 分支](images/releng/branches-releng3.png)
 
-![FreeBSD 4.x STABLE 分支](https://docs.freebsd.org/images/articles/releng/branches-releng4.png)
+![FreeBSD 4.x STABLE 分支](images/releng/branches-releng4.png)
 
-![FreeBSD 5.x STABLE 分支](https://docs.freebsd.org/images/articles/releng/branches-releng5.png)
+![FreeBSD 5.x STABLE 分支](images/releng/branches-releng5.png)
 
-![FreeBSD 6.x STABLE 分支](https://docs.freebsd.org/images/articles/releng/branches-releng6.png)
+![FreeBSD 6.x STABLE 分支](images/releng/branches-releng6.png)
 
-![FreeBSD 7.x STABLE 分支](https://docs.freebsd.org/images/articles/releng/branches-releng7.png)
+![FreeBSD 7.x STABLE 分支](images/releng/branches-releng7.png)
 
-![FreeBSD 8.x STABLE 分支](https://docs.freebsd.org/images/articles/releng/branches-releng8.png)
+![FreeBSD 8.x STABLE 分支](images/releng/branches-releng8.png)
 
-![FreeBSD 9.x STABLE 分支](https://docs.freebsd.org/images/articles/releng/branches-releng9.png)
+![FreeBSD 9.x STABLE 分支](images/releng/branches-releng9.png)
 
 #### 2.2.2. 更新版本号
 

@@ -38,7 +38,7 @@
 
 硬盘负载的均匀程度很大程度上取决于数据在各块硬盘之间的划分方式。在下文的讨论中，把磁盘存储看作大量可按编号寻址的数据扇区会更方便，就像书中的页一样。最明显的做法是把虚拟磁盘按单块物理硬盘的大小划分为若干组连续扇区，并按这种方式存放，好比把一本大书撕成若干较小的部分。这种方法称为 *concatenation*（连接），其优点是各硬盘不必满足任何特定的大小关系。当对虚拟磁盘的访问均匀分布在其地址空间上时，这种方法效果良好；当访问集中在较小的区域时，改善就不那么明显。[连接组织](https://docs.freebsd.org/en/articles/vinum/#vinum-concat) 说明了连接组织中存储单元的分配顺序。
 
-![vinum concat](https://docs.freebsd.org/images/articles/vinum/vinum-concat.png)
+![vinum concat](images/vinum/vinum-concat.png)
 
 **图 1. 连接组织**
 
@@ -46,7 +46,7 @@
 
 `RAID` 提供多种形式的容错，不过 RAID-0 这个称呼有些误导，因为它不提供任何冗余。条带化定位数据要费些功夫，当一次传输分散到多块硬盘上时还会带来额外的 I/O 负载，但它也能让各块硬盘的负载更为恒定。[条带组织](https://docs.freebsd.org/en/articles/vinum/#vinum-striped) 说明了条带组织中存储单元的分配顺序。
 
-![vinum striped](https://docs.freebsd.org/images/articles/vinum/vinum-striped.png)
+![vinum striped](images/vinum/vinum-striped.png)
 
 **图 2. 条带组织**
 
@@ -63,7 +63,7 @@
 
 另一种方案是“奇偶校验”，在 `RAID` 级别 2、3、4 与 5 中实现。其中 `RAID-5` 最值得关注。在 **vinum** 的实现中，它是条带组织的一种变体，把每个条带中的一个块用于存放其余某个块的奇偶校验。在 **vinum** 的实现中，`RAID-5` plex 与条带 plex 类似，区别在于它在每个条带中都包含一个奇偶校验块，以此实现 `RAID-5`。按照 `RAID-5` 的要求，这个奇偶校验块的位置在每个条带之间轮换。数据块中的数字表示相对块号。
 
-![vinum raid5 org](https://docs.freebsd.org/images/articles/vinum/vinum-raid5-org.png)
+![vinum raid5 org](images/vinum/vinum-raid5-org.png)
 
 **图 3. `RAID`-5 组织形式**
 
@@ -150,7 +150,7 @@ Subdisks:       1 (16 configured)
 
 这段输出展示了 [gvinum(8)](https://man.freebsd.org/cgi/man.cgi?query=gvinum&sektion=8&format=html) 的简要列表格式。它的图形表示见 [一个简单的 vinum 卷](https://docs.freebsd.org/en/articles/vinum/#vinum-simple-vol)。
 
-![vinum simple vol](https://docs.freebsd.org/images/articles/vinum/vinum-simple-vol.png)
+![vinum simple vol](images/vinum/vinum-simple-vol.png)
 
 **图 4. 一个简单的 vinum 卷**
 
@@ -197,7 +197,7 @@ Subdisks:       1 (16 configured)
 
 [一个镜像的 vinum 卷](https://docs.freebsd.org/en/articles/vinum/#vinum-mirrored-vol) 以图形方式展示了这一结构。
 
-![vinum mirrored vol](https://docs.freebsd.org/images/articles/vinum/vinum-mirrored-vol.png)
+![vinum mirrored vol](images/vinum/vinum-mirrored-vol.png)
 
 **图 5. 一个镜像的 vinum 卷**
 
@@ -250,7 +250,7 @@ Subdisks:       1 (16 configured)
     S striped.p0.s3         State: up       PO:     1536 kB Size:        128 MB
 ```
 
-![vinum striped vol](https://docs.freebsd.org/images/articles/vinum/vinum-striped-vol.png)
+![vinum striped vol](images/vinum/vinum-striped-vol.png)
 
 **图 6. 一个条带化的 vinum 卷**
 
@@ -280,7 +280,7 @@ Subdisks:       1 (16 configured)
 
 [一个镜像且条带化的 vinum 卷](https://docs.freebsd.org/en/articles/vinum/#vinum-raid10-vol) 表示这个卷的结构。
 
-![vinum raid10 vol](https://docs.freebsd.org/images/articles/vinum/vinum-raid10-vol.png)
+![vinum raid10 vol](images/vinum/vinum-raid10-vol.png)
 
 **图 7. 一个镜像且条带化的 vinum 卷**
 

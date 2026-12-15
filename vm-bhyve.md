@@ -1272,7 +1272,7 @@ internal error: Argument out of domain
 
 安装程序的最后一步可通过 shell 提示符来自定义安装，使用菜单项：**Shell (for post-install ops on /mnt)**。
 
-![OmniOSce 安装器 postmenu](https://omniosce.org/assets/images/install/r26/postmenu.png?raw=true)
+![OmniOSce 安装器 postmenu](images/vm-bhyve/postmenu.png)
 
 第一行配置 loader 仅使用串行控制台，其余命令将默认 OS 控制台切换到 ttya：
 

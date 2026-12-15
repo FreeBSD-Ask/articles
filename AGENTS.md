@@ -47,7 +47,7 @@ $ curl -LO "https://raw.githubusercontent.com/freebsd/freebsd-doc/<commit>/docum
 - 每篇文章对应仓库根目录下的单个 `.md` 文件，文件名采用拼音 slug。
 - 文件名不得含空格、中文字符或英文冒号，须兼容 Windows 的文件名限制。
 - **en/** 下每篇含 `_index.adoc`（AsciiDoc 源文）与 `_index.po`（翻译模板）。
-- **.gitbook/assets/** 存放 GitBook 静态资源。
+- **images/** 存放各篇目的图片，按 `images/<slug>/<文件名>` 组织，随仓库分发。
 
 ### 标题管理
 
@@ -102,7 +102,7 @@ $ curl -LO "https://raw.githubusercontent.com/freebsd/freebsd-doc/<commit>/docum
 - **命令行前缀**：`#` 表示 root，`$` 表示普通用户。不使用 `sudo`。
 - **提示块**：tip、important、note、warning、caution 用 `>` 引用，`>` 后跟一个半角空格再加加粗关键词，写作 `> **注意**`、`> **警告**`、`> **重要**`、`> **技巧**`，不写成 `>**注意**`，块内各级之间留空 `>` 行。
 - **表格**：一律居中。
-- **图片**：用 Markdown 语法插入。
+- **图片**：用 Markdown 语法插入，引用仓库内相对路径 `images/<slug>/<文件名>`。**图片必须本地化**：远程图片要下载到 **images/** 相应目录后再引用，正文不得直接指向外部图片地址。替代文本用中文，简短说明图意。
 - **章节交叉引用**：不写“参见第 X 章”，改用语义化链接。
 - **转义字符**：除命令、选项、参数外，含 `\` 的元素整体加粗，例如写 **PROTO_TYPE**，不写裸露的 `PROTO\_TYPE`。逐处手改，禁止批量替换。
 

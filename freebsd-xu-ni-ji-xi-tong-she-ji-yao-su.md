@@ -35,19 +35,19 @@ FreeBSD 设计中表面上的复杂性，尤其是在 VM/Swap 子系统里，很
 
 FreeBSD 用一个分层的 VM 对象（VM Object）模型管理这一切。最初的二进制程序文件最终成为最底层的 VM 对象层。在它之上压入一个写时复制层，用来保存那些不得不从原始文件复制的页。如果程序修改了属于原始文件的数据页，VM 系统便触发一次缺页，并在较高层中复制该页。进程 `fork` 时，会再压入额外的 VM 对象层。用一个相当基础的例子来说明，或许会更好理解一些。`fork()` 是所有 *BSD 系统上的常见操作，因此这个例子考察一个启动后执行 `fork` 的程序。进程启动时，VM 系统创建一个对象层，我们称之为 A：
 
-![图 1](https://docs.freebsd.org/images/articles/vm-design/fig1.png)
+![图 1](images/vm-design/fig1.png)
 
 A 代表该文件——这些页可以根据需要从文件的物理介质中调入或调出。对程序而言，从磁盘调入页是合理的，但我们绝不希望把页调出并覆盖可执行文件。因此 VM 系统创建第二层 B，由交换空间（swap space）为其提供物理后备：
 
-![图 2](https://docs.freebsd.org/images/articles/vm-design/fig2.png)
+![图 2](images/vm-design/fig2.png)
 
 此后第一次写入某一页时，B 中会创建新页，其内容从 A 初始化。B 中的所有页都可以调入或调出到交换设备。程序执行 `fork` 时，VM 系统创建两个新的对象层——父进程的 C1 与子进程的 C2——它们位于 B 之上：
 
-![图 3](https://docs.freebsd.org/images/articles/vm-design/fig3.png)
+![图 3](images/vm-design/fig3.png)
 
 在这个例子里，假设 B 中的某一页被原先的父进程修改。该进程会触发写时复制缺页，在 C1 中复制该页，B 中的原页保持不变。接着假设 B 中的同一页被子进程修改。该进程会触发写时复制缺页，在 C2 中复制该页。B 中的原页现在被完全隐藏，因为 C1 与 C2 各有一份副本；如果 B 并不代表“真实”的文件，理论上可以销毁它。然而，由于粒度太细，这类优化并不容易实现。FreeBSD 没有做这项优化。现在假设（情况常常如此）子进程执行 `exec()`。它当前的地址空间通常会被代表新文件的新地址空间取代。此时 C2 层被销毁：
 
-![图 4](https://docs.freebsd.org/images/articles/vm-design/fig4.png)
+![图 4](images/vm-design/fig4.png)
 
 这样一来，B 的子层数降为一个，对 B 的所有访问都经由 C1。这意味着 B 与 C1 可以合并。合并时，B 中那些同时存在于 C1 的页会从 B 中删除。因此，尽管上一步的优化没能做成，当任一进程退出或执行 `exec()` 时，我们仍能回收死页。
 

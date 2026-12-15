@@ -2,49 +2,53 @@
 
 - 原文：[FreeBSD Licensing Policy](https://docs.freebsd.org/en/articles/license-guide/)
 
-本政策适用于 FreeBSD 源代码仓库（src）。Ports 和文档仓库有其各自的许可证指南。
+## 摘要
+
+本文说明 FreeBSD 源代码仓库的许可证政策：新文件优先采用 BSD-2-Clause 并只做 SPDX 标记，非 BSD 许可证的软件须经核心团队批准并在树中隔离，单个文件的许可证又可按显式文本或 SPDX-License-Identifier 表达式两种方式确定。文中还给出 SPDX 表达式的解读方法与许可证文件的存放约定。
+
+本政策适用于 FreeBSD 源代码仓库（src）。Ports 与文档仓库有各自的许可证指南。
 
 ## 1. 新文件的首选许可证
 
-本节的其余部分旨在帮助你入门。一般来说，当不确定时，请询问。获得建议比修复源代码仓库要容易得多。FreeBSD 项目使用显式许可证（其中许可证的原文被复制到每个文件中）和分离许可证（其中文件中的标签指定许可证，如本文所述）。仅使用 SPDX 标记（不复制完整许可证文本）是首选方式。
+本节余下部分旨在帮你上手。原则上，拿不准就问。听取建议远比修复源代码仓库轻松。FreeBSD 项目同时使用显式许可证（在每个文件中复现许可证原文）与分离式许可证（由文件中的标记指定许可证，如本文所述）。首选只做 SPDX 标记，即不复现完整的许可证文本。
 
-FreeBSD 项目使用以下文本作为首选许可证：
+FreeBSD 项目把以下文本作为首选许可证：
 
 ```c
 /*
- * Copyright (c) [年份] [你的名字]
+ * Copyright (c) [year] [your name]
  *
  * SPDX-License-Identifier: BSD-2-Clause
  */
 ```
 
-FreeBSD 项目不允许在新代码中使用“广告条款”（**译者注：即必须声明该软件的开发者或版权所有者**）。由于 FreeBSD 项目有大量贡献者，许多商业供应商遵守这一条款变得困难。如果你在树中有包含广告条款的代码，请考虑切换到没有该条款的许可证。对 FreeBSD 的新贡献应使用 BSD-2-Clause 许可证。
+推荐的顺序是先写版权声明，再写 SPDX-License-Identifier，不过两种顺序都可接受。SPDX-License-Identifier 与许可证全文同时存在时，以全文为准，SPDX-License-Identifier 仅供参考。两者并存时，SPDX-License-Identifier 往往排在版权与许可证文本之前。
 
-首选顺序是版权声明在前，后跟 SPDX-License-Identifier，但任意顺序都是可以接受的。当 SPDX-License-Identifier 和许可证全文同时存在时，全文优先，SPDX-License-Identifier 仅作为参考信息。当两者同时存在时，SPDX-License-Identifier 通常会位于版权和许可证文本之前。
+FreeBSD 项目不允许在新代码中使用“广告条款”。由于 FreeBSD 项目贡献者众多，许多商业厂商很难遵守该条款。若树中的代码带有广告条款，请考虑改用不含该条款的许可证。对 FreeBSD 的新贡献应使用 BSD-2-Clause 许可证。
 
-FreeBSD 项目不鼓励使用全新的许可证和标准许可证的变种。新许可证需要得到 [core@FreeBSD.org](mailto:core@FreeBSD.org) 的批准才能存放在主仓库中。过去，非标准许可证比标准许可证产生了更多问题。非标准许可证的草拟不当通常会导致更多意外后果，因此这些许可证不太可能得到 [core@FreeBSD.org](mailto:core@FreeBSD.org) 的批准。FreeBSD 项目正在标准化使用由 SPDX 发布的 BSD-2-Clause 许可证。
+FreeBSD 项目不鼓励完全自创的许可证以及对标准许可证的改动。新许可证要进入主仓库，须经 [core@FreeBSD.org](mailto:core@FreeBSD.org) 批准。过去，非标准许可证带来的问题多于标准许可证。非标准许可证拟定不周，往往造成更多意外后果，因此不太可能获得 [core@FreeBSD.org](mailto:core@FreeBSD.org) 的批准。FreeBSD 项目正统一到由 SPDX 发布的 BSD-2-Clause 许可证。
 
-此外，项目政策要求使用某些非 BSD 许可证授权的代码必须放置在仓库的特定部分。对于某些许可证，编译必须是有条件的，或者默认禁用。例如，GENERIC 内核中的静态部分的代码必须根据 BSD 或实质上相似的许可证授权。使用 GPL、APSL、CDDL 等许可证的软件不能编译进静态 GENERIC 内核中。然而，具有这些许可证的代码可以用于预编译的模块中。
+此外，项目政策要求某些非 BSD 许可证下的代码必须放在仓库的特定区域。对某些许可证，编译必须附带条件，或默认禁用。例如，GENERIC 内核中静态部分的代码必须采用 BSD 或实质上相似的许可证。以 GPL、APSL、CDDL 等许可证授权的软件不得编译进静态 GENERIC 内核。不过，这些许可证下的代码可以用于预编译模块。
 
-开发者需要注意，在开源软件中，正确处理“开放”与正确处理“源代码”同样重要。不当处理知识产权会带来严重后果。任何问题或疑虑应立即报告给 [core@FreeBSD.org](mailto:core@FreeBSD.org)。
+提请开发者注意：在开源领域，把“开放”做对与把“源代码”做对同样重要。知识产权处理不当会带来严重后果。如有任何疑问或顾虑，应立即提请 [core@FreeBSD.org](mailto:core@FreeBSD.org) 注意。
 
 ## 2. 软件许可证政策
 
-以下部分详细概述了项目的软件许可证政策。在大多数情况下，我们希望开发者阅读、理解并利用本节以上的部分，针对自己的贡献应用适当的许可证。文档的其余部分详细阐述了政策的哲学背景以及政策的详细内容。一如既往，如果下文令人困惑，或者你需要帮助应用这些政策，请联系 [core@FreeBSD.org](mailto:core@FreeBSD.org)。
+以下各节详细说明项目的软件许可证政策。我们大体上期望开发者阅读、理解并运用本文档前面的各节，为自己的贡献套用合适的许可证。本文档其余部分详述这些政策的理念背景，以及政策本身的各项细节。一如既往，若下文表述令人困惑，或你在套用这些政策时需要帮助，请联系 [core@FreeBSD.org](mailto:core@FreeBSD.org)。
 
 ### 2.1. 指导原则
 
-FreeBSD 项目旨在生产一款完整的、BSD 许可的操作系统，让系统的消费者在没有约束或进一步许可证义务的情况下，生产衍生产品。我们欢迎并非常感激在两条款 BSD 许可证下的变更和新增贡献，并鼓励其他开源项目采用这一许可证。使用 BSD 许可证对于推动先进操作系统技术的采用至关重要，且在许多值得注意的场合中，对新技术的广泛应用起到了关键作用。
+FreeBSD 项目旨在打造一套完整的、以 BSD 许可证授权的操作系统，让系统使用者能够在不受限制、不承担额外许可证义务的前提下制作衍生产品。我们欢迎并高度赞赏在两条款 BSD 许可证下提交的修改与新增，也鼓励其他开源项目采用该许可证。采用 BSD 许可证是推广先进操作系统技术的关键，并且多次在重要场合对新技术的大范围使用起到决定性作用。
 
-然而，我们也承认，确实存在合理的理由让不同许可证授权的软件包含在 FreeBSD 源树中。
+不过我们也承认，确实存在充分的理由，允许采用其他许可证的软件进入 FreeBSD 源代码树。
 
-我们要求使用某些非 BSD 许可证授权的软件在源树中小心隔离，以便其不会污染仅限 BSD 的组件。这样的谨慎管理有助于许可证的清晰性，并促进生产仅限 BSD 的衍生产品。
+我们要求某些非 BSD 许可证下的软件在源代码树中小心隔离，使其无法污染仅含 BSD 的组件。这种谨慎的管理有助于厘清许可证关系，也便于制作仅含 BSD 的衍生产品。
 
-除非有特别例外，否则不能用更为限制性的许可证软件替换现有的 BSD 许可组件。我们鼓励 FreeBSD 和第三方开发者寻求在 BSD 许可证下对关键组件进行重新许可、双重许可或重新实现。这样做将使它们更容易被更深入地纳入 FreeBSD 操作系统。
+除有特别例外，不得用许可证限制更严的软件替换现有的 BSD 许可组件。我们鼓励 FreeBSD 与第三方开发者另寻途径，让关键组件以 BSD 许可证重新授权、双重授权或重新实现。这样它们更容易被完整地纳入 FreeBSD 操作系统。
 
 ### 2.2. 政策
 
-- 以下是被视为本政策中 BSD 许可证的 SPDX-License-Identifier：
+- 下列 SPDX-License-Identifier 在本政策中视为 BSD 许可证：
   - BSD-1-Clause
   - BSD-2-Clause
   - BSD-2-Clause-first-lines
@@ -65,43 +69,49 @@ FreeBSD 项目旨在生产一款完整的、BSD 许可的操作系统，让系�
   - Vixie-Cron
   - Zlib
 
-- 导入使用 BSD 许可证和 BSD 类似许可证（如下所定义）以外任何许可证授权的新软件，必须事先获得 FreeBSD 核心团队的批准。导入请求必须包含：
-  - 新版本或补丁所包含的功能或修复列表，并提供证据表明我们的用户需要这些功能。理想的证据形式是 PR 或邮件列表讨论的引用。
-  - 这个过程应该适用于所有软件导入，而不仅仅是那些需要核心团队审查的软件。仅仅因为有新版本的存在，并不能证明就应导入该软件到源代码中。
-  - 可能受到影响的 FreeBSD 分支列表。如果范围扩大，则需要重新提交请求并获得 FreeBSD 核心团队的批准。
-- 在某些情况下，Apache 许可证 2.0（Apache-2.0）是可以接受的。核心团队必须批准新组件的 Apache 许可证导入，或者现有组件更改为 Apache 许可证。
-  - 已批准以下组件使用该许可证：
-    - LLVM 工具链和（带有 LLVM 异常）运行时组件。
-- BSD+Patent 许可证（BSD-2-Clause-Patent）在某些情况下是可以接受的。核心团队必须批准新组件的 BSD+Patent 许可证导入，或者现有组件更改为 BSD+Patent 许可证。
-  - 已批准以下组件使用该许可证：
-    - 与 UEFI 功能相关的 EDK2 衍生代码
-- 在某些情况下，通用开发和分发许可证（CDDL-1.1）是可以接受的。核心团队必须批准新组件的 CDDL 许可证导入，或者现有组件更改为 CDDL 许可证。
-  - 已批准以下组件使用该许可证：
+- 导入 BSD 许可证与 BSD 类似许可证（定义见下文）之外的任何许可证授权的新软件，须事先获得 FreeBSD 核心团队批准。导入请求必须包含以下内容：
+  - 新版本或补丁所含功能或缺陷修复的清单，并附证据表明我们的用户需要这些功能。PR 或邮件列表讨论的引用是理想的证据形式。
+  - 这套流程适用于所有软件导入，而不只是需要核心团队审查的导入。仅仅存在新版本，并不构成把软件导入源代码的理由。
+  - 可能受影响的 FreeBSD 分支清单。范围扩大须重新提出请求，并经 FreeBSD 核心团队批准。
+
+- Apache 许可证 2.0（Apache-2.0）在某些情况下可以使用。导入以 Apache 许可证授权的新组件，或将现有组件的许可证变更为 Apache 许可证，须经核心团队批准。
+  - 该许可证获准用于以下组件：
+    - LLVM 工具链，以及运行时组件（带 LLVM 例外条款）。
+
+- BSD+Patent 许可证（BSD-2-Clause-Patent）在某些情况下可以使用。导入以 BSD+Patent 许可证授权的新组件，或将现有组件的许可证变更为 BSD+Patent 许可证，须经核心团队批准。
+  - 该许可证获准用于以下组件：
+    - 与 UEFI 功能相关的 EDK2 衍生代码。
+
+- 通用开发与分发许可证（CDDL-1.1）在某些情况下可以使用。导入以 CDDL 许可证授权的新组件，或将现有组件的许可证变更为 CDDL，须经核心团队批准。
+  - 该许可证获准用于以下组件：
     - DTrace
-    - ZFS 文件系统，包括内核支持和用户空间工具
-- 最初，FreeBSD 树中的许多条目被标记为 BSD-2-Clause-FreeBSD。然而，SPDX 已将该许可证作为变种废弃；且大部分用此标签标记的文件本应是 BSD-2-Clause，因为 SPDX 的许可证文本是为别的内容准备的。明确禁止使用此标识符添加新文件。
-- FreeBSD 项目不鼓励使用全新的许可证和标准许可证的变种。
-- 历史上，“All Rights Reserved.”（保留所有权利）这个短语曾出现在所有版权声明中。所有 BSD 版本都包含了该短语，以遵守 [1910 年布宜诺斯艾利斯公约](https://en.wikipedia.org/wiki/Buenos_Aires_Convention)（美洲地区）。随着尼加拉瓜在 2000 年批准了 [伯尔尼公约](https://en.wikipedia.org/wiki/Berne_Convention)，布宜诺斯艾利斯公约和该短语变得过时。因此，FreeBSD 项目建议新代码中省略该短语，并鼓励现有的版权持有人移除此短语。FreeBSD 项目在 2018 年更新了模板，移除了这一短语。
+    - ZFS 文件系统，包括内核支持与用户态工具。
+
+- 最初，FreeBSD 树中的许多条目以 BSD-2-Clause-FreeBSD 标记。然而 SPDX 后来将该许可证作为变体废弃；多数带该标记的文件本应是 BSD-2-Clause，因为 SPDX 的许可证文本针对的是另一件事。明确禁止用该标识符添加新文件。
+
+- FreeBSD 项目不鼓励完全自创的许可证以及对标准许可证的改动。
+
+- 历史上，所有版权声明都含有“All Rights Reserved.”这一短语。为符合在美洲适用的 [1910 年布宜诺斯艾利斯公约](https://en.wikipedia.org/wiki/Buenos_Aires_Convention)，所有 BSD 版本都带有该短语。随着尼加拉瓜于 2000 年批准 [伯尔尼公约](https://en.wikipedia.org/wiki/Berne_Convention)，布宜诺斯艾利斯公约连同该短语一并过时。因此 FreeBSD 项目建议新代码省略该短语，并鼓励现有版权持有人将其删除。2018 年，项目更新模板，删去了该短语。
 
 #### 2.2.1. 可接受的许可证
 
-以下许可证被认为是符合本政策的 BSD 类似许可证。任何偏差或使用其他许可证必须获得 FreeBSD 核心团队的批准：
+以下许可证在本政策范围内视为可接受的 BSD 类似许可证。任何偏离，或使用其他许可证，均须经 FreeBSD 核心团队批准：
 
-- BSD 许可证的 2 条款版本
+- BSD 许可证的两条款版本
 
-```
+```c
 /*
- * Copyright (c) [年份] [你的名字]
+ * Copyright (c) [year] [your name]
  *
  * SPDX-License-Identifier: BSD-2-Clause
  */
 ```
 
-- BSD 许可证的 3 条款版本
+- BSD 许可证的三条款版本
 
-```
+```c
 /*
- * Copyright (c) [年份] [你的名字]
+ * Copyright (c) [year] [your name]
  *
  * SPDX-License-Identifier: BSD-3-Clause
  */
@@ -109,9 +119,9 @@ FreeBSD 项目旨在生产一款完整的、BSD 许可的操作系统，让系�
 
 - ISC 许可证
 
-```
+```c
 /*
- * Copyright (c) [年份] [版权持有者]
+ * Copyright (c) [year] [copyright holder]
  *
  * SPDX-License-Identifier: ISC
  */
@@ -119,9 +129,9 @@ FreeBSD 项目旨在生产一款完整的、BSD 许可的操作系统，让系�
 
 - MIT 许可证
 
-```
+```c
 /*
- * Copyright (c) [年份] [版权持有者]
+ * Copyright (c) [year] [copyright holders]
  *
  * SPDX-License-Identifier: MIT
  */
@@ -129,100 +139,99 @@ FreeBSD 项目旨在生产一款完整的、BSD 许可的操作系统，让系�
 
 ## 3. 软件集合许可证
 
-FreeBSD 项目按照 **COPYRIGHT** 中的描述，将其软件汇编以 BSD-2-Clause 许可证授权。此许可证不会取代各个文件的许可证，如下所述。没有明确许可证的文件将使用 BSD-2-Clause 许可证进行授权。
+FreeBSD 项目将其软件集合按 BSD-2-Clause 许可证授权，具体见 **COPYRIGHT**。该许可证不取代各个文件自身的许可证，详见下文。没有显式许可证的文件按 BSD-2-Clause 许可证授权。
 
-## 4. 许可证文件位置
+## 4. 许可证文件的位置
 
-为了尽可能符合 [REUSE 软件标准](https://reuse.software/)，所有许可证文件将存储在仓库的 **LICENSES/** 目录下。该顶级目录下有三个子目录。**LICENSES/text/** 子目录包含以分离形式存储的所有 FreeBSD 软件集合中允许的许可证文本。这些文件以 SPDX-License-Identifier 名称后跟 .txt 文件格式存储。**LICENSES/exceptions/** 子目录包含 FreeBSD 软件集合中允许的所有异常的文本，这些文件以异常标识符名称后跟 .txt 格式存储。**LICENSES/other/** 包含以分离形式存储的、在 SPDX-License-Identifier 表达式中被引用的许可证文件，但在其他情况下不允许作为分离许可证。这些文件必须至少出现在 FreeBSD 软件集合中，并应在引用它们的最后一个文件被移除时删除。没有合适 SPDX 匹配许可证的许可证必须放在 **LICENSES/other/** 中，文件名以 LicenseRef- 开头，后跟唯一的 idstring。目前还没有标识出这样的文件，但如果有，将会在此列出。
+为尽可能符合 [REUSE 软件](https://reuse.software/) 标准，所有许可证文件都存放在仓库的 **LICENSES/** 目录中。该顶层目录下有三个子目录。**LICENSES/text/** 子目录以分离形式存放 FreeBSD 软件集合允许使用的全部许可证文本，文件名由 SPDX-License-Identifier 名称加 .txt 构成。**LICENSES/exceptions/** 子目录存放 FreeBSD 软件集合中允许以分离形式使用的全部例外条款文本，文件名由例外标识符名称加 .txt 构成。**LICENSES/other/** 存放 SPDX-License-Identifier 表达式中引用、但本身不允许作为分离式许可证的文件，同样以分离形式保存。这类文件必须至少在 FreeBSD 软件集合中出现一次，并在引用它们的最后一个文件被删除时删除。没有合适 SPDX 匹配许可证的许可证必须放在 **LICENSES/other/** 中，文件名以 LicenseRef- 开头，后接唯一的 idstring。目前尚未识别出这类文件；若日后出现，其完整列表将列在此处。
 
-FreeBSD 项目目前没有使用 `REUSE Software` 标准中陈述的 `DEP5` 文件。FreeBSD 项目尚未根据该标准标记树中的所有文件，如本文后面所述。FreeBSD 项目尚未将这些文件包含在其仓库中，因为此政策仍在发展中。
+FreeBSD 项目目前不使用 REUSE 软件标准中所述的 `DEP5` 文件。FreeBSD 项目尚未按该标准标记树中的全部文件，详见后文。由于该政策仍在演进，FreeBSD 项目尚未把这些文件纳入其仓库。
 
-本节正在编写中。
+本节仍在编写中。
 
-## 5. 个别文件许可证
+## 5. 单个文件的许可证
 
-FreeBSD 软件集合中的每个文件都有其自己的版权和许可证。它们的标记方式各不相同，本节将进行说明。
+FreeBSD 软件集合中的每个文件都有自己的版权与许可证，标记方式各不相同，本节逐一说明。
 
-版权声明标识了谁声称拥有该文件的法律版权。项目尽力提供这些版权声明。由于版权可以依法转让，因此当前的版权持有者可能与文件中列出的不同。
+版权声明用于指明谁主张该文件的法律版权。这些声明由项目尽力提供。由于版权可依法转让，当前的版权持有人可能与文件中列出的不同。
 
-许可证是贡献者与软件用户之间的法律文件，授权用户在遵守许可证中规定的条款和条件的前提下使用软件的版权部分。许可证在 FreeBSD 软件集合中可以通过两种方式表示。许可证可以在文件中明确表示。当文件中明确授予许可证时，可以根据该许可证使用、复制和修改该文件。许可证也可以通过间接方式表示，其中许可证的文本位于其他地方。为此，项目使用了软件包数据交换（SPDX）许可证标识符，具体如以下小节所述。SPDX 许可证标识符由 Linux 基金会下的 SPDX 工作组管理，并得到了业界各方、工具供应商和法律团队的共同认可。有关详细信息，请参见 [https://spdx.org/](https://spdx.org/) 以及以下小节，了解 FreeBSD 项目如何使用它们。
+许可证是贡献者与软件使用者之间的法律文书，在许可证所列条款与条件的约束下，授权使用者使用软件中受版权保护的部分。在 FreeBSD 软件集合中，许可证有两种表达方式。一种是文件内的显式许可证：许可授权在文件中写明时，即可依该许可证使用、复制和修改该文件。另一种是间接表达，许可证文本存放于别处。项目为此使用软件包数据交换（SPDX）许可证标识符，详见以下各小节。SPDX 许可证标识符由 Linux 基金会下属的 SPDX 工作组管理，业界的合作方、工具供应商与法务团队已就此达成一致。更多信息见 [https://spdx.org/](https://spdx.org/)，以及后文关于 FreeBSD 项目如何使用这些标识符的各小节。
 
-对于没有明确许可证的修复和增强贡献，贡献者同意按照修改文件所适用的条款对这些更改进行授权。与行业惯例一致，项目政策仅包含集合中文件的重大贡献者的版权声明。
+对软件集合提交修复与增强、却未附明确许可证的实体，视为同意按被修改文件所适用的条款对这些改动进行授权。项目政策与业界惯例一致，只为集合中各文件的重要贡献者列出版权声明。
 
-FreeBSD 软件集合中的文件可以分为四种类型：
+FreeBSD 软件集合中的文件分为四类：
 
-1. 仅具有明确版权声明和许可证的文件。
-2. 同时具有明确版权声明和许可证，以及 SPDX-License-Identifier 标记的文件。
-3. 仅具有版权声明和 SPDX-License-Identifier 标记，但没有明确许可证的文件。
-4. 完全没有版权声明或许可证的文件。
+1. 仅有显式版权声明与许可证的文件。
+2. 既有显式版权声明与许可证，又有 SPDX-License-Identifier 标记的文件。
+3. 只有版权声明与 SPDX-License-Identifier 标记，没有显式许可证的文件。
+4. 既无版权声明也无许可证的文件。
 
-### 5.1. 仅版权和许可证
+### 5.1. 仅有版权与许可证
 
-FreeBSD 软件集合中的许多文件同时包含版权声明和明确的许可证。在这些情况下，文件中包含的许可证具有优先权。
+FreeBSD 软件集合中的许多文件同时含有版权声明与显式许可证。此类情况下，以文件所含的许可证为准。
 
-### 5.2. 带有 SPDX-License-Identifier 表达式的版权和许可证
+### 5.2. 带 SPDX-License-Identifier 表达式的版权与许可证
 
-FreeBSD 软件集合中的某些文件包含版权声明、SPDX-License-Identifier 标记和明确的许可证。明确的许可证优先于 SPDX-License-Identifier 标记。SPDX-License-Identifier 标记是项目对许可证进行描述的尽力尝试，仅供自动化工具参考。有关如何解释该表达式，请参见 [SPDX-License-Identifier 表达式](https://docs.freebsd.org/en/articles/license-guide/#expressions)。
+FreeBSD 软件集合中的部分文件同时含有版权声明、SPDX-License-Identifier 标记与显式许可证。显式许可证优先于 SPDX-License-Identifier 标记。SPDX-License-Identifier 标记是项目为概括许可证所做的尽力尝试，仅对自动化工具具有提示意义。表达式的解读方法见后文“SPDX-License-Identifier 表达式”一节。
 
-### 5.3. 仅有版权声明和 SPDX-License-Identifier 表达式
+### 5.3. 仅有版权与 SPDX-License-Identifier 表达式
 
-树中的一些文件包含分离的许可证。这些文件仅包含版权声明和 SPDX-License-Identifier 表达式，而没有明确的许可证。请参阅 [SPDX-License-Identifier 表达式](https://docs.freebsd.org/en/articles/license-guide/#expressions) 了解如何解释该表达式。注意：项目允许的用于分离许可证的表达式是用于信息目的或由标准定义的表达式的子集。
+树中的部分文件采用分离式许可证。这些文件只有版权声明与 SPDX-License-Identifier 表达式，没有显式许可证。表达式的解读方法见后文“SPDX-License-Identifier 表达式”一节。注意：项目允许用于分离式许可证的表达式，只是那些供参考之用或由标准定义的表达式的一个子集。
 
-仅包含 SPDX-License-Identifier 的文件的许可证应理解为：
+只含 SPDX-License-Identifier 的文件，其许可证应照以下方式理解：
 
-1. 以文件中的版权声明开始许可证。包括所有版权持有者。
-2. 对于每个子表达式，从 **LICENSE/text/**`id`.txt 复制许可证文本。如果有例外情况，请从 **src/share/license/exceptions/**`id`.txt 追加它们。SPDX-License-Identifier 表达式应按 SPDX 标准中的描述进行理解。
+1. 以文件中的版权声明作为许可证的开头，涵盖全部版权持有人。
+2. 对每个子表达式，从 **LICENSE/text/**`id`.txt 复制许可证文本；存在例外时，从 **src/share/license/exceptions/**`id`.txt 追加例外文本。SPDX-License-Identifier 表达式应按 SPDX 标准的规定理解。
 
-其中，`id` 是 [SPDX 标识符](https://spdx.org/licenses/) 或 [许可证例外](https://spdx.org/licenses/exceptions-index.html) 中 `Identifier` 列的 SPDX 简短许可证标识符。如果在 **LICENSE/** 中没有该文件，则无法将该许可证或例外作为本节下的分离许可证。
+其中 `id` 是 [SPDX 标识符](https://spdx.org/licenses/) 或 [许可证例外](https://spdx.org/licenses/exceptions-index.html) 中 `Identifier` 列的 SPDX 简短许可证标识符。若 **LICENSE/** 下没有对应文件，则该许可证或例外不能按本节作为分离式许可证使用。
 
-在阅读与文件分离的许可证文本时，必须考虑以下几点，以确保分离的许可证能够成立：
+阅读从文件中分离出来的许可证文本时，须考虑以下几点，分离式许可证才讲得通：
 
-1. 任何提到版权声明的地方，应当引用根据已授权文件构建的版权声明，而不是许可证文本文件本身中的任何版权声明。许多 SPDX 文件具有示例版权声明，应该理解为仅作为示例。
-2. 当许可证文本中提到实体名称时，应理解为适用于已授权文件中的所有版权持有者。例如，BSD-4-Clause 许可证包含短语 "This product includes software developed by the organization"。此处的 'the organization' 应替换为版权持有者。
-3. 当 SPDX 提供许可证的变体时，应理解为 **LICENSE/** 文件中的许可证表示所选许可证的确切版本。SPDX 标准旨在匹配许可证族，这些变体有助于匹配 SPDX 组织认为在法律上等同的相似许可证。
+1. 凡提及版权声明之处，均指依据被许可文件构造的版权声明，而非许可证文本文件自身的版权声明。许多 SPDX 文件带有示例性版权声明，应理解为仅为示例。
+2. 许可证文本中提及实体名称时，应理解为适用于该被许可文件版权声明中列出的全部版权持有人。例如 BSD-4-Clause 许可证含有“This product includes software developed by the organization”一语，其中的‘the organization’应替换为版权持有人。
+3. SPDX 提供许可证的多个变体时，应理解为 **LICENSE/** 中的文件即所选许可证的确切版本。SPDX 标准旨在匹配许可证族，这些变体有助于匹配 SPDX 组织认为法律上等同的相似许可证。
 
-对于文本略有变化的许可证，SPDX 提供了匹配的指南。此处的指南不相关。希望使用 **LICENSE/** 中未明确列出的 SPDX 许可证变体的贡献者，不能使用分离选项，必须明确指定许可证。
+对于文本略有出入的许可证，SPDX 有相应的匹配指南。这些指南在此处并不适用。贡献者若想采用 **LICENSE/** 中未逐字收录的 SPDX 许可证变体，不能使用分离式做法，必须显式写明许可证。
 
-### 5.4. 没有版权声明或任何许可证标记的文件
+### 5.4. 无版权声明也无许可证标记的文件
 
-某些文件无法添加适当的注释。在这种情况下，可以在 **file.ext.license** 中找到许可证。例如，名为 **foo.jpg** 的文件可能会在 **foo.jpg.license** 中找到许可证，遵循 REUSE 软件规范。
+有些文件无法添加合适的注释。此时可将许可证放在 **file.ext.license** 中。例如名为 **foo.jpg** 的文件，按 REUSE 软件规范，其许可证可放在 **foo.jpg.license** 中。
 
-由项目创建的缺少版权声明的文件，理解为属于 **COPYRIGHT** 中的总括版权和许可。该文件可能仅仅是事实的陈述，不受版权法保护，或者内容微不足道，不需要明确的许可证。
+由项目创建、缺少版权声明的文件，理解为适用 **COPYRIGHT** 中的整体版权与许可。这类文件要么只是事实的陈述，不受版权法保护，要么内容过于琐碎，不必为显式许可证承担额外开销。
 
-缺少标记且包含非微不足道版权材料的文件，或者其作者认为标记不当的文件，应引起 FreeBSD 核心团队的注意。FreeBSD 项目的坚定政策是遵守所有适当的许可证。
+没有标记且含有超出琐碎程度的受版权保护材料的文件，或作者认为标记不当的文件，应提请 FreeBSD 核心团队注意。FreeBSD 项目的坚定政策是遵守一切适用的许可证。
 
-未来，所有此类文件将被明确标记，或遵循 REUSE 软件的 **.license** 约定。
+未来，所有此类文件都会被显式标记，或遵循 REUSE 软件的 **.license** 约定。
 
 ### 5.5. SPDX-License-Identifier 表达式
 
-`SPDX 许可证表达式` 在 FreeBSD 软件集合中有两个使用场景。首先，它的完整形式用于包含明确许可证声明以及总结性 SPDX-License-Identifier 表达式的文件。在这种情况下，可以使用这些表达式的全部功能。其次，在上述的限制形式中，它用于标示给定文件的实际许可证。在第二种情形下，项目只允许使用此表达式的一个子集。
+“SPDX License expression”（SPDX 许可证表达式）在 FreeBSD 软件集合中有两种用途。其一，文件内既含明确的许可证声明，又含概括性的 SPDX-License-Identifier 表达式时，使用其完整形式，此时可动用这类表达式的全部能力。其二，用于标示某个文件的实际许可证时，采用上文所述的受限形式，此时项目只允许使用该表达式的一个子集。
 
-`SPDX 许可证子表达式` 要么是来自 [SPDX 许可证列表](https://spdx.org/licenses/) 的 SPDX 简短许可证标识符，要么是当 [许可证例外](https://spdx.org/licenses/exceptions-index.html) 适用时，两个 SPDX 简短许可证标识符通过 "WITH" 组合而成。当多个许可证适用时，表达式由 "AND" 或 "OR" 关键字分隔的子表达式组成，并被括号 "(", ")" 包围。[表达式的完整规范](https://spdx.github.io/spdx-spec/appendix-IV-SPDX-license-expressions/) 详细说明了所有细节，当它与本节的简化处理冲突时，以此为准。
+`SPDX License sub-expression` 要么是 [SPDX 许可证列表](https://spdx.org/licenses/) 中的 SPDX 简短许可证标识符，要么在适用 [许可证例外](https://spdx.org/licenses/exceptions-index.html) 时，由两个 SPDX 简短许可证标识符以“WITH”连接而成。多个许可证同时适用时，表达式由关键字“AND”“OR”分隔各子表达式，并在外层以 `(` 和 `)` 括起。[表达式的完整规范](https://spdx.github.io/spdx-spec/appendix-IV-SPDX-license-expressions/) 列出全部细节，与本节的简化处理冲突时以其为准。
 
-一些许可证标识符，如 **[L]GPL**，具有使用该版本或任何更高版本的选项。SPDX 定义了后缀 `-or-later`，表示该版本的许可证或更高版本。它还定义了 `-only`，表示仅该特定版本的许可证。有一种旧的约定，不使用后缀（这意味着新定义的 `-only` 后缀所表示的意思，但人们常常将其误解为 `-or-later`）。此外，添加一个 `+` 后缀意味着 `-or-later`。FreeBSD 中的新文件不应使用这两种约定。使用这些约定的旧文件应根据需要进行转换。
-
-```c
-// SPDX-License-Identifier: GPL-2.0-only
-// SPDX-License-Identifier: LGPL-2.1-or-later
-```
-
-当需要许可证修饰符时，应使用 `WITH`。在 FreeBSD 项目中，一些来自 LLVM 的文件对 Apache 2.0 许可证有一个例外：
+一些许可证标识符（如 [L]GPL）可选择仅适用该版本，也可选择适用该版本或任何更新版本。SPDX 定义后缀 `-or-later` 表示该版本或更新版本，`-only` 表示仅该特定版本。旧有不加后缀的约定，含义等同于新的 `-only` 后缀，但人们常把它误当成 `-or-later`。此外，添加 `+` 后缀原本也表示 `-or-later`。FreeBSD 中的新文件不应采用这两种旧约定；使用这些约定的旧文件应酌情转换。
 
 ```c
-// SPDX-License-Identifier: Apache-2.0 WITH LLVM-exception
+      // SPDX-License-Identifier: GPL-2.0-only
+      // SPDX-License-Identifier: LGPL-2.1-or-later
 ```
 
-[例外标签](https://spdx.org/licenses/exceptions-index.html) 由 SPDX 管理。许可证例外只能应用于特定的许可证，如例外中所指定。
-
-如果文件有选择许可证并选择了其中一个许可证，则应使用 `OR`。例如，一些 dtsi 文件可以通过双重许可证获得：
+需要许可证修饰符时，应使用 `WITH`。FreeBSD 项目中有不少来自 LLVM 的文件对 Apache 2.0 许可证附带例外：
 
 ```c
-// SPDX-License-Identifier: GPL-2.0 OR BSD-3-Clause
+      // SPDX-License-Identifier: Apache-2.0 WITH LLVM-exception
 ```
 
-如果文件有多个许可证，且所有许可证条款都适用于使用该文件，则应使用 `AND`。例如，如果代码合并自多个项目，每个项目都有自己的许可证：
+[例外标记](https://spdx.org/licenses/exceptions-index.html) 由 SPDX 管理。许可证例外只能施加于例外条款所指定的某些许可证。
+
+文件有多个许可证可选、并选定其中一个时，应使用 `OR`。例如一些 dtsi 文件以双重许可证提供：
 
 ```c
-// SPDX-License-Identifier: BSD-2-Clause AND MIT
+      // SPDX-License-Identifier: GPL-2.0 OR BSD-3-Clause
 ```
 
+文件含多个许可证、且全部条款都适用于该文件的使用时，应使用 `AND`。例如代码由多个项目并入，各项目各有自己的许可证：
+
+```c
+      // SPDX-License-Identifier: BSD-2-Clause AND MIT
+```

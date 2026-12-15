@@ -1,15 +1,14 @@
 {
 	"MD001": true,
 	"MD003": true,
-	"MD004": true,
-	{
-		"style": "asterisk"
+	"MD004": {
+		"style": "consistent"
 	},
 	"MD005": true,
 	"MD007": true,
 	"MD009": true,
 	"MD010": false,
-	"MD011": false,	
+	"MD011": false,
 	"MD012": false,
 	"MD013": false,
 	"MD014": false,
@@ -20,7 +19,7 @@
 	"MD022": true,
 	"MD023": true,
 	"MD024": {
-		"siblings_only": "true"
+		"siblings_only": true
 	},
 	"MD025": true,
 	"MD026": true,
@@ -47,10 +46,10 @@
 	"MD047": true,
 	"MD048": true,
 	"MD049": {
-		"style": "asterisk"
+		"style": "consistent"
 	},
 	"MD050": {
-		"style": "asterisk"
+		"style": "consistent"
 	},
 	"MD051": false,
 	"MD052": false,
@@ -58,4 +57,5 @@
 	"MD054": false,
 	"MD055": true,
 	"MD056": true,
+	"MD060": false
 }

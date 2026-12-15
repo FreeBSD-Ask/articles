@@ -4,28 +4,27 @@
 
 ## 摘要
 
-恭喜你安装了 FreeBSD！本简介适合那些对 FreeBSD *以及* UNIX® 都不熟悉的用户，因此它从基础开始。
-
+这篇简介面向同时初次接触 FreeBSD 与 UNIX® 的读者，因此从最基础的操作用起，涵盖登录与关机、创建用户、浏览系统、获取帮助、编辑文本文件以及安装软件。
 
 ## 1. 登录与退出
 
-当你看到 `login:` 提示符时，作为在安装过程中创建的用户或 `root` 登录。（你的 FreeBSD 安装中已经存在 `root` 账户，`root` 可以访问任何地方并执行任何操作，包括删除重要文件，所以请小心！）以下的 % 和 # 表示提示符（你的提示符可能不同），% 表示普通用户，# 表示 `root`。
+看到 `login:` 提示符时，用安装过程中创建的用户登录，或者用 `root` 登录。（安装好的 FreeBSD 已经带有 `root` 账户；这个账户可以去任何地方、做任何事情，包括删除关键文件，所以要当心！）下文出现的 `%` 和 `#` 代表提示符（你看到的可能不一样），`%` 表示普通用户，`#` 表示 `root`。
 
-要退出（并获得新的 `login:` 提示符），输入：
+要退出去（并重新看到 `login:` 提示符），输入：
 
 ```sh
 # exit
 ```
 
-根据需要多次输入。是的，输入命令后按 <kbd>enter</kbd>，并记住 UNIX® 是区分大小写的——`exit`，而不是 `EXIT`。
+需要退出几层就重复几次。对了，命令后面要按 <kbd>Enter</kbd>；还要记住 UNIX® 区分大小写——是 `exit`，不是 `EXIT`。
 
-要关闭计算机，输入：
+要关机，输入：
 
 ```sh
 # /sbin/shutdown -h now
 ```
 
-要重启计算机，输入：
+要重启，输入：
 
 ```sh
 # /sbin/shutdown -r now
@@ -37,109 +36,66 @@
 # /sbin/reboot
 ```
 
-你也可以通过 <kbd>Ctrl</kbd>+<kbd>Alt</kbd>+<kbd>Delete</kbd> 重启计算机。稍等片刻，它就会完成工作。这等同于最近版本的 FreeBSD 中的 `/sbin/reboot`，并且比按重置按钮要好得多。你可不希望重新安装 FreeBSD，对吧？
+也可以按 <kbd>Ctrl</kbd>+<kbd>Alt</kbd>+<kbd>Delete</kbd> 重启。给它一点时间完成工作。在较新的 FreeBSD 版本中，这等同于 `/sbin/reboot`，比按机箱上的复位按钮好得多得多。你总不想把系统重装一遍吧？
 
-## 2. 添加具有 Root 权限的用户
+## 2. 添加具有 root 权限的用户
 
-如果在安装系统时未创建任何用户，而你目前是以 `root` 身份登录，那么现在应该创建用户，可以使用以下命令：
+如果安装系统时没有创建任何用户，因而现在以 `root` 登录，那么最好现在就新建一个用户：
 
 ```sh
 # adduser
 ```
 
-第一次使用 `adduser` 时，它可能会要求保存一些默认值。如果它建议默认使用 [sh(1)](https://man.freebsd.org/cgi/man.cgi?query=sh&sektion=1&format=html) 作为默认的 shell，你可能想要改为 [csh(1)](https://man.freebsd.org/cgi/man.cgi?query=csh&sektion=1&format=html)。否则只需按 Enter 键接受每个默认值。这些默认值会保存在 **/etc/adduser.conf** 文件中，这是可编辑的文件。
+第一次运行 `adduser` 时，它会问你是否保存一些默认值。如果它建议把 [sh(1)](https://man.freebsd.org/cgi/man.cgi?query=sh&sektion=1&format=html) 作为默认 shell，你可以改用 [csh(1)](https://man.freebsd.org/cgi/man.cgi?query=csh&sektion=1&format=html)。其余的按回车接受默认值即可。这些默认值保存在 **/etc/adduser.conf** 中，该文件可以编辑。
 
-假设你创建了名为 `jack` 的用户，完整名称为 *Jack Benimble*。如果安全性是问题（例如周围有可能乱敲键盘的孩子），可以为 `jack` 设置密码。当它询问是否邀请 `jack` 加入其他组时，输入 `wheel`：
+假设你创建一个用户 `jack`，全名为 *Jack Benimble*。如果安全是个问题（比如旁边有爱乱敲键盘的小孩），就给 `jack` 设个密码。当它问你是否把 `jack` 加入其他组时，输入 `wheel`：
 
 ```sh
 Login group is "jack". Invite jack into other groups: wheel
 ```
 
-这将使你能够以 `jack` 身份登录并使用 [su(1)](https://man.freebsd.org/cgi/man.cgi?query=su&sektion=1&format=html) 命令切换到 `root`。这样，你就不必再因为直接以 `root` 身份登录而被责骂了。
+这样你就能以 `jack` 登录，再用 [su(1)](https://man.freebsd.org/cgi/man.cgi?query=su&sektion=1&format=html) 命令变成 `root`。以后就不会再因为直接以 `root` 登录而被数落了。
 
-你可以随时按 <kbd>Ctrl</kbd>+<kbd>C</kbd> 退出 `adduser`，结束时会有机会确认新用户，或者直接输入 <kbd>n</kbd> 来取消。你可能还想创建第二个用户，这样在编辑 `jack` 的登录文件时，如果出现问题，至少有备用账户可以使用。
+任何时候按 <kbd>Ctrl</kbd>+<kbd>C</kbd> 都能退出 `adduser`；结束前它会让你确认新用户，输入 <kbd>n</kbd> 表示不要。不妨再创建第二个用户，这样在编辑 `jack` 的登录文件时，万一出了问题，还有一个随时可用的备用账户。
 
-完成后，使用 `exit` 返回登录提示符，并以 `jack` 用户身份登录。通常，尽可能多地以普通用户身份进行工作是个好主意，普通用户没有 `root` 所带来的权力和风险。
+创建完成后，用 `exit` 回到登录提示符，再以 `jack` 登录。一般来说，尽量以普通用户身份完成工作，因为普通用户没有 `root` 的权力，也就没有 `root` 的风险。
 
-如果你已经创建了用户，并希望该用户能够通过 `su` 切换为 `root`，可以以 `root` 用户身份登录并编辑 **/etc/group** 文件，将 `jack` 添加到第一行（即 `wheel` 组）。但首先，你需要练习 [vi(1)](https://man.freebsd.org/cgi/man.cgi?query=vi&sektion=1&format=html) 编辑器——或者使用 FreeBSD 新版本中安装的更简单的文本编辑器 [ee(1)](https://man.freebsd.org/cgi/man.cgi?query=ee&sektion=1&format=html)。
+如果你已经创建了用户，并希望该用户能用 `su` 切换到 `root`，可以以 `root` 登录，编辑 **/etc/group**，把 `jack` 加到第一行（`wheel` 组）。不过得先练熟文本编辑器 [vi(1)](https://man.freebsd.org/cgi/man.cgi?query=vi&sektion=1&format=html)——或者改用较新 FreeBSD 版本自带的简单编辑器 [ee(1)](https://man.freebsd.org/cgi/man.cgi?query=ee&sektion=1&format=html)。
 
-要删除用户，可以使用 `rmuser` 命令。
+要删除用户，用 `rmuser`。
 
 ## 3. 四处看看
 
-作为普通用户登录后，四处看看并尝试一些命令，这些命令将帮助你获取 FreeBSD 系统中的帮助和信息。
+以普通用户登录后，四处看看，试用几条能找到 FreeBSD 内部帮助与信息来源的命令。
 
-以下是一些命令及其作用：
+下面列出几条常用命令及其作用：
 
-`id`
+- `id`：告诉你自己是谁！
+- `pwd`：显示你所在的位置——当前工作目录。
+- `ls`：列出当前目录中的文件。
+- `ls -F`：列出当前目录中的文件，可执行文件后加 `*`，目录后加 `/`，符号链接后加 `@`。
+- `ls -l`：以长格式列出文件——大小、日期、权限。
+- `ls -a`：把隐藏的“点”文件与其他文件一并列出。如果你是 `root`，不加 `-a` 也能看到“点”文件。
+- `cd`：切换目录。`cd ..` 返回上一层，注意 `cd` 后面有空格。`cd /usr/local` 进入该目录。`cd ~` 进入当前登录用户的主目录，例如 **/usr/home/jack**。试试 `cd /cdrom`，再用 `ls`，看看 CDROM 是否已挂载并能正常工作。
+- `less filename`：查看文件（名为 *filename*）而不改动它。试试 `less /etc/fstab`。输入 `q` 退出。
+- `cat filename`：在屏幕上显示 *filename*。如果文件太长，你只能看到末尾，可以按 <kbd>ScrollLock</kbd> 再用 <kbd>↑</kbd> 往回翻；手册页里同样可以用 <kbd>ScrollLock</kbd>。再按一次 <kbd>ScrollLock</kbd> 退出滚动。不妨对家目录里的点文件试试 `cat`——`cat .cshrc`、`cat .login`、`cat .profile`。
 
-告诉你当前是谁！
-
-`pwd`
-
-显示你所在的目录，即当前工作目录。
-
-`ls`
-
-列出当前目录中的文件。
-
-`ls -F`
-
-列出当前目录中的文件，对于可执行文件在后面加上 `*`，对于目录加上 `/`，对于符号链接加上 `@`。
-
-`ls -l`
-
-以长格式列出文件——显示文件大小、日期和权限。
-
-`ls -a`
-
-列出包括隐藏的“点”文件在内的所有文件。如果你是 `root` 用户，隐藏的“点”文件在没有 `-a` 参数时就会显示。
-
-`cd`
-
-更改目录。`cd ..` 返回上一层目录；注意 `cd` 后面的空格。`cd /usr/local` 会进入该目录。`cd ~` 会进入当前登录用户的主目录，例如 **/usr/home/jack**。尝试 `cd /cdrom`，然后使用 `ls` 命令，查看你的 CDROM 是否已挂载并正常工作。
-
-`less filename`
-
-让你查看文件（名为 *filename*），而不更改文件内容。尝试 `less /etc/fstab`。输入 `q` 退出。
-
-`cat filename`
-
-显示 *filename* 文件的内容。如果文件过长，你只能看到文件的最后部分，可以按 <kbd>ScrollLock</kbd> 并使用 <kbd>上箭头</kbd> 向上滚动；你也可以在查看手册页时使用 <kbd>ScrollLock</kbd>。再次按 <kbd>ScrollLock</kbd> 退出滚动。你可能想尝试在家目录中的某些点文件上使用 `cat` 命令——例如 `cat .cshrc`、`cat .login`、`cat .profile`。
-
-你会注意到 `.cshrc` 中有些 `ls` 命令的别名（这些别名非常方便）。你可以通过编辑 `.cshrc` 来创建其他别名。如果你想让这些别名对系统中的所有用户可用，可以将它们添加到系统范围的 `csh` 配置文件 **/etc/csh.cshrc** 中。
+你会发现 `.cshrc` 中给若干 `ls` 命令设了别名（它们非常方便）。编辑 `.cshrc` 可以再定义别的别名。把这些别名放进系统级的 `csh` 配置文件 **/etc/csh.cshrc**，系统中的所有用户就都能用。
 
 ## 4. 获取帮助和信息
 
-以下是一些有用的帮助来源。*Text* 表示你输入的内容，通常是命令或文件名。
+下面是一些有用的求助途径。*text* 代表由你自行输入的内容，通常是命令或文件名。
 
-`apropos text`
+- `apropos text`：列出 `whatis` 数据库中所有包含字符串 *text* 的条目。
+- `man text`：查看 *text* 的手册页。这是 UNIX® 系统文档的主要来源。`man ls` 会告诉你 `ls` 的全部用法。按 <kbd>Enter</kbd> 向下翻阅，按 <kbd>Ctrl</kbd>+<kbd>B</kbd> 后退一页，按 <kbd>Ctrl</kbd>+<kbd>F</kbd> 前进一页，按 <kbd>q</kbd> 或 <kbd>Ctrl</kbd>+<kbd>C</kbd> 退出。
+- `which text`：告诉你在用户的路径中哪里能找到命令 *text*。
+- `locate text`：给出找到字符串 *text* 的所有路径。
+- `whatis text`：说明命令 *text* 的作用，并给出手册页。输入 `whatis *` 会介绍当前目录下的所有二进制文件。
+- `whereis text`：找到文件 *text*，并给出它的完整路径。
 
-在 `whatis` 数据库中查找包含 *text* 字符串的所有内容。
+可以对一些常见而有用的命令试试 `whatis`，比如 `cat`、`more`、`grep`、`mv`、`find`、`tar`、`chmod`、`chown`、`date` 和 `script`。`more` 像 DOS 里那样一次读一页，例如 `ls -l | more` 或 `more filename`。`*` 用作通配符，例如 `ls w*` 会列出以 `w` 开头的文件。
 
-`man text`
-
-查看 *text* 的手册页。UNIX® 系统文档的主要来源。比如，`man ls` 会告诉你如何使用 `ls` 命令。按 <kbd>Enter</kbd> 键浏览文本，按 <kbd>Ctrl</kbd>+<kbd>B</kbd> 返回上一页，按 <kbd>Ctrl</kbd>+<kbd>F</kbd> 前进一页，按 <kbd>q</kbd> 或 <kbd>Ctrl</kbd>+<kbd>C</kbd> 退出。
-
-`which text`
-
-告诉你命令 *text* 在用户路径中的位置。
-
-`locate text`
-
-查找所有包含字符串 *text* 的路径。
-
-`whatis text`
-
-告诉你命令 *text* 的功能及其手册页。输入 `whatis *` 可以查看当前目录下所有二进制文件的信息。
-
-`whereis text`
-
-找到文件 *text*，并给出它的完整路径。
-
-你可能想尝试使用 `whatis` 查找一些常见有用的命令，如 `cat`、`more`、`grep`、`mv`、`find`、`tar`、`chmod`、`chown`、`date` 和 `script`。`more` 命令让你逐页阅读文件，就像在 DOS 中一样，例如 `ls -l | more` 或 `more filename`。`*` 作为通配符使用，例如 `ls w*` 会显示以 `w` 开头的文件。
-
-这些命令中有一些工作不太正常吗？`locate(1)` 和 `whatis(1)` 都依赖于每周重建的数据库。如果你的机器在周末不会长时间开启（并运行 FreeBSD），你可能需要定期运行每日、每周和每月维护命令。以 `root` 身份运行这些命令，并且每次运行时给每个命令足够的时间完成，再开始下一个。
+有些命令是不是不太好使？[locate(1)](https://man.freebsd.org/cgi/man.cgi?query=locate&sektion=1&format=html) 和 [whatis(1)](https://man.freebsd.org/cgi/man.cgi?query=whatis&sektion=1&format=html) 都依赖一个每周重建的数据库。如果你的机器周末不会一直开着（并运行 FreeBSD），不妨隔一段时间手动跑一次每日、每周、每月维护命令。以 `root` 运行；眼下这个阶段，等一条跑完再跑下一条。
 
 ```sh
 # periodic daily
@@ -150,35 +106,34 @@ Login group is "jack". Invite jack into other groups: wheel
 输出省略
 ```
 
-如果你等得不耐烦，可以按 <kbd>Alt</kbd>+<kbd>F2</kbd> 获取另一个 *虚拟控制台* 并重新登录。毕竟，这是多用户、多任务的系统。尽管如此，这些命令运行时可能会在屏幕上显示消息；你可以在提示符下输入 `clear` 清除屏幕。它们运行完成后，你可能想查看 **/var/mail/root** 和 **/var/log/messages**。
+如果等得不耐烦，可以按 <kbd>Alt</kbd>+<kbd>F2</kbd> 打开另一个*虚拟控制台*，重新登录。毕竟这是多用户、多任务的系统。不过这些命令运行时大概会不停往屏幕上刷消息，在提示符下输入 `clear` 即可清屏。它们跑完之后，不妨看看 **/var/mail/root** 和 **/var/log/messages**。
 
-运行这些命令是系统管理的一部分——作为 UNIX® 系统的唯一用户，你就是自己的系统管理员。几乎所有需要 `root` 权限的操作都属于系统管理工作。即使是那些厚厚的 UNIX® 书籍，也往往没有很好地涵盖这些内容，因为它们似乎更多地关注于窗口管理器中的菜单操作。你可能想参考两本系统管理的经典书籍，分别是 Evi Nemeth 等人编写的《UNIX 系统管理手册》（Prentice-Hall，1995年，ISBN 0-13-15051-7，第二版，红色封面）或 Æleen Frisch 的《Essential System Administration》（O’Reilly & Associates，2002年，ISBN 0-596-00343-9）。我用的是 Nemeth 的书。
+运行这类命令属于系统管理工作——作为 UNIX® 系统的唯一用户，你就是自己的系统管理员。几乎所有需要 `root` 才能做的事都是系统管理。即便是那些厚厚的 UNIX® 专著，对这类职责也讲得不够好，它们似乎把大量篇幅花在窗口管理器里拉菜单上。你可以从系统管理领域的两本名著中挑一本：Evi Nemeth 等人的 *UNIX System Administration Handbook*（Prentice-Hall，1995，ISBN 0-13-15051-7，红色封面的第二版），或 Æleen Frisch 的 *Essential System Administration*（O'Reilly & Associates，2002，ISBN 0-596-00343-9）。我用的是 Nemeth 那本。
 
 ## 5. 编辑文本
 
-为了配置你的系统，你需要编辑文本文件。大多数文件都会在 **/etc** 目录下，你需要通过 `su` 切换到 `root` 用户才能修改它们。你可以使用简单的 `ee` 编辑器，但从长远来看，学习文本编辑器 `vi` 是值得的。如果你安装了系统源代码，可以在 **/usr/src/contrib/nvi/docs/tutorial** 找到 `vi` 的优秀教程。
+要配置系统，就得编辑文本文件。它们大多位于 **/etc** 目录；要改动这些文件，你得 `su` 到 `root`。你可以用简单的 `ee`，但从长远看，文本编辑器 `vi` 值得一学。如果装了系统源码，**/usr/src/contrib/nvi/docs/tutorial** 里有一份很好的 vi 教程。
 
-在编辑文件之前，你可能应该备份它。假设你要编辑 **/etc/rc.conf** 文件，你可以先通过 `cd /etc` 进入 **/etc** 目录，然后执行：
+编辑文件之前，最好先备份。假设你要编辑 **/etc/rc.conf**，可以用 `cd /etc` 进入 **/etc** 目录，然后执行：
 
 ```sh
 # cp rc.conf rc.conf.orig
 ```
 
-这样会将 `rc.conf` 复制为 `rc.conf.orig`，以后你可以将 `rc.conf.orig` 复制回 `rc.conf` 来恢复原始文件。但更好的方法是先移动（重命名）文件，然后再复制回来：
+这样会把 `rc.conf` 复制为 `rc.conf.orig`，之后你可以把 `rc.conf.orig` 复制回 `rc.conf`，恢复原样。更好的做法则是先移动（重命名），再复制回来：
 
 ```sh
 # mv rc.conf rc.conf.orig
 # cp rc.conf.orig rc.conf
 ```
 
-因为 `mv` 命令会保留文件的原始日期和所有者。现在你可以编辑 `rc.conf` 文件。如果想恢复原文件，可以将修改后的文件命名为 `rc.conf.myedit`（假设你想保留修改版本），然后执行：
+因为 `mv` 会保留文件原来的日期和所有者。现在可以编辑 `rc.conf` 了。若要取回原文件，先 `mv rc.conf rc.conf.myedit`（假定你想保留改过的版本），然后
 
 ```sh
-# mv rc.conf rc.conf.myedit
 # mv rc.conf.orig rc.conf
 ```
 
-这样就能将文件恢复到原来的状态。
+把一切恢复原状。
 
 要编辑文件，输入：
 
@@ -186,167 +141,113 @@ Login group is "jack". Invite jack into other groups: wheel
 # vi filename
 ```
 
-通过方向键移动光标。按下 <kbd>Esc</kbd> 键（即 escape 键）进入 `vi` 的命令模式。以下是一些常用命令：
+用方向键在文本中移动。<kbd>Esc</kbd>（escape 键）让 `vi` 进入命令模式。以下是几条命令：
 
-`x`
+- `x`：删除光标所在的字符。
+- `dd`：删除整行（即使它在屏幕上折行）。
+- `i`：在光标处插入文本。
+- `a`：在光标之后插入文本。
 
-删除光标所在的字符
+输入 `i` 或 `a` 之后就能录入文本。按 `Esc` 回到命令模式，在那里可以输入：
 
-`dd`
+- `:w`：把改动写入磁盘并继续编辑。
+- `:wq`：写入并退出。
+- `:q!`：不保存改动直接退出。
+- `/text`：把光标移到 *text*；再输入 `/` 并按 <kbd>Enter</kbd>（回车键），查找 *text* 出现的下一处。
+- `G`：跳到文件末尾。
+- `nG`：跳到文件中的第 *n* 行，*n* 是数字。
+- <kbd>Ctrl</kbd>+<kbd>L</kbd>：重绘屏幕。
+- <kbd>Ctrl</kbd>+<kbd>b</kbd> 与 <kbd>Ctrl</kbd>+<kbd>f</kbd>：前后翻一屏，与 `more`、`view` 中的用法相同。
 
-删除整行（即使它在屏幕上换行）
+在家目录里练一练 `vi`：用 `vi filename` 新建文件，增删文字，保存，再把它调出来。`vi` 会带来一些意外，因为它确实相当复杂，有时你会不小心敲下一条命令，做出你没料到的事。（有些人偏偏就喜欢 `vi`——它比 DOS 的 EDIT 强大，不妨了解一下 `:r`。）它找麻烦时，先按一两次 <kbd>Esc</kbd> 确认自己在命令模式，再从那里继续；常用 `:w` 保存；需要重新开始时用 `:q!` 退出（从上次 `:w` 的状态重来）。
 
-`i`
-
-在光标位置插入文本
-
-`a`
-
-在光标后插入文本
-
-你按下 `i` 或 `a` 后，就可以开始输入文本。按下 <kbd>Esc</kbd> 键返回命令模式，然后你可以输入：
-
-`:w`
-
-保存修改并继续编辑
-
-`:wq`
-
-保存并退出
-
-`:q!`
-
-不保存修改退出
-
-`/*text*`
-
-将光标移动到指定的 *text* 处；按 `/` <kbd>Enter</kbd>（回车键）可以找到下一个出现的 *text*。
-
-`G`
-
-跳转到文件末尾
-
-`nG`
-
-跳转到文件中的第 *n* 行，`n` 是数字
-
-<kbd>Ctrl</kbd>+<kbd>L</kbd>
-
-重新绘制屏幕
-
-<kbd>Ctrl</kbd>+<kbd>b</kbd> 和 <kbd>Ctrl</kbd>+<kbd>f</kbd>
-
-像 `more` 和 `view` 一样翻页，前进和后退。
-
-你可以在你的家目录里练习使用 `vi`，通过 `vi filename` 创建新文件，添加和删除文本，保存文件，并再次打开它。`vi` 有一些让人吃惊的地方，因为它其实相当复杂，有时你会无意中执行命令，导致一些你没有预料到的结果。（有些人实际上喜欢 `vi`——它比 DOS 的编辑器更强大——你可以了解一下 `:r` 命令。）确保经常按 <kbd>Esc</kbd> 键回到命令模式，遇到问题时从命令模式开始，频繁保存文件（使用 `:w`），当需要重新开始时使用 `:q!` 放弃修改（从你上次的 `:w` 开始）。
-
-现在你可以 `cd` 到 **/etc** 目录，`su` 切换到 `root`，使用 `vi` 编辑 **/etc/group** 文件，并将用户添加到 `wheel` 组中，从而赋予该用户 `root` 权限。只需在文件的第一行末尾添加逗号和用户的登录名，按 <kbd>Esc</kbd> 键，然后使用 `:wq` 保存文件并退出。立刻生效。（你没有在逗号后加空格吧？）
+现在你可以 `cd` 到 **/etc**，`su` 到 `root`，用 `vi` 编辑 **/etc/group**，把某个用户加进 `wheel`，让该用户拥有 root 权限。只需在该文件第一行末尾加上一个逗号和该用户的登录名，按 <kbd>Esc</kbd>，再用 `:wq` 写入磁盘并退出。立即生效。（你没在逗号后面加空格吧？）
 
 ## 6. 其他有用的命令
 
-`df`
+- `df`：显示文件空间与已挂载的系统。
+- `ps aux`：显示正在运行的进程。`ps ax` 是范围更窄的写法。
+- `rm filename`：删除 *filename*。
+- `rm -R dir`：删除目录 *dir* 及其所有子目录——小心！
+- `ls -R`：列出当前目录及所有子目录中的文件；在找到更好的查找办法之前，我用过一个变体 `ls -AFR > where.txt`，把 **/** 以及（另外）**/usr** 中的全部文件列成清单。
+- `passwd`：修改用户密码（或 `root` 的密码）。
+- `man hier`：UNIX® 文件系统的手册页。
 
-显示文件空间和挂载的系统。
-
-`ps aux`
-
-显示正在运行的进程。`ps ax` 是更简洁的形式。
-
-`rm filename`
-
-删除 *filename* 文件。
-
-`rm -R dir`
-
-删除目录 *dir* 及其所有子目录——小心使用！
-
-`ls -R`
-
-列出当前目录及所有子目录中的文件；我使用过变体 `ls -AFR > where.txt`，它可以列出 **/** 和（分别）**/usr** 中的所有文件，直到我找到更好的方法来查找文件。
-
-`passwd`
-
-更改用户的密码（或 `root` 的密码）。
-
-`man hier`
-
-查看 UNIX® 文件系统的手册页。
-
-使用 `find` 在 **/usr** 或其任何子目录中查找文件名：
+要在 **/usr** 或其任一子目录中查找文件 *filename*，可以用 `find`：
 
 ```sh
 % find /usr -name "filename"
 ```
 
-你可以在 `"filename"` 中使用 `*` 作为通配符（应该加引号）。如果你让 `find` 从 **/** 目录开始搜索，它会在所有挂载的文件系统中查找文件，包括 CDROM 和 DOS 分区。
+可以在 `"filename"` 里用 `*` 作通配符（整个模式应当加引号）。如果让 `find` 改在 **/** 下搜索而不是 **/usr**，它会在所有已挂载的文件系统中查找，包括 CDROM 和 DOS 分区。
 
-一本很好的书，讲解了 UNIX® 命令和工具，是 Abrahams & Larson 的《Unix for the Impatient》（第二版，Addison-Wesley，1996）。互联网上也有大量的 UNIX® 信息。
+讲解 UNIX® 命令与工具的出色著作有 Abrahams & Larson 的 *Unix for the Impatient*（第 2 版，Addison-Wesley，1996）。互联网上也有大量 UNIX® 资料。
 
 ## 7. 下一步
 
-现在你应该拥有了必要的工具来浏览和编辑文件，能够让系统顺利运行。FreeBSD 手册中有大量的信息（它可能已经存储在你的硬盘上），还有 [FreeBSD 的官方网站](https://www.FreeBSD.org/)。CDROM 和网站上也有各种各样的包和 Ports。手册会告诉你如何使用它们（如果存在包，可以使用 `pkg add packagename` 安装，其中 *packagename* 是包的文件名）。CDROM 中有包和 Ports 的列表，简短的描述位于 **cdrom/packages/index**、**cdrom/packages/index.txt** 和 **cdrom/ports/index** 中，完整的描述位于 **/cdrom/ports/*/*/pkg/DESCR**，其中 `*` 代表程序种类和程序名称的子目录。
+现在你该有了四处走动和编辑文件的工具，可以把一切跑起来了。FreeBSD 手册（大概就在你的硬盘上）和 [FreeBSD 的网站](https://www.FreeBSD.org/) 里有大量信息。CDROM 和网站上都有种类繁多的包与 Ports。手册会进一步说明如何用它们（如果有现成的包，用 `pkg add packagename` 安装，*packagename* 是包的文件名）。CDROM 在 **cdrom/packages/index**、**cdrom/packages/index.txt** 和 **cdrom/ports/index** 中列出了包与 Ports 的简要说明，更详细的说明在 **/cdrom/ports/\*/\*/pkg/DESCR**，其中的 `*` 分别代表程序类别与程序名的子目录。
 
-如果你发现手册中关于从 CDROM 安装 Ports 的内容过于复杂（涉及 `lndir` 等），通常可以按以下方法进行：
+如果你觉得手册里从 CDROM 安装 Ports 的部分太复杂（又是 `lndir` 又是别的），通常可以这样做：
 
-找到你需要的 Port，比如 `kermit`。它在 CDROM 上有个对应的目录。将该子目录复制到 **/usr/local**（这是添加的软件存放位置，所有用户都可以访问）：
+找到你要的 Port，比如 `kermit`，CDROM 上会有它的目录。用下面的命令把这个子目录复制到 **/usr/local**（自行添加、希望所有用户都能用到的软件放在这里正合适）：
 
 ```sh
 # cp -R /cdrom/ports/comm/kermit /usr/local
 ```
 
-这样就会在 **/usr/local/kermit** 子目录下生成与 CDROM 上 `kermit` 子目录相同的子目录。
+这样应该会生成 **/usr/local/kermit** 子目录，里面包含 CDROM 上 `kermit` 子目录的全部文件。
 
-接下来，使用 `mkdir` 创建目录 **/usr/ports/distfiles**（如果它尚不存在）。然后在 **/cdrom/ports/distfiles** 中查找文件名表明它是你所需 Port 的文件。将该文件复制到 **/usr/ports/distfiles** 目录；在最新版本中，你可以跳过这一步，因为 FreeBSD 会自动为你完成。如果是 `kermit`，则没有 distfile 文件。
+接着用 `mkdir` 创建 **/usr/ports/distfiles**（如果它还不存在）。然后在 **/cdrom/ports/distfiles** 里看看有没有哪个文件名表明它正是你需要的 Port，把它复制到 **/usr/ports/distfiles**；在较新的版本里这一步可以跳过，FreeBSD 会替你完成。就 `kermit` 而言，并没有 distfile。
 
-然后 `cd` 到 **/usr/local/kermit** 子目录下，进入包含 `Makefile` 的目录。输入：
+然后 `cd` 到 **/usr/local/kermit** 下含有 `Makefile` 的那个子目录，输入：
 
 ```sh
 # make all install
 ```
 
-在此过程中，Port 将通过 FTP 下载它所需的、在 CDROM 或 **/usr/ports/distfiles** 中未找到的压缩文件。如果你还没有启动网络，并且 **/cdrom/ports/distfiles** 中没有该 Port 的文件，你需要使用另一台机器下载该文件并将其复制到 **/usr/ports/distfiles**。你可以通过 `cat`、`more` 或 `view` 阅读 `Makefile`，了解该文件的主分发站点和文件名。（使用二进制文件传输！）然后返回到 **/usr/local/kermit**，找到包含 `Makefile` 的目录，再次执行 `make all install`。
+在此过程中，这个 Port 会通过 FTP 获取它在 CDROM 或 **/usr/ports/distfiles** 中找不到的压缩文件。如果你的网络还没配好，而 **/cdrom/ports/distfiles** 里也没有这个 Port 所需的文件，你就得用另一台机器取得该 distfile 并复制到 **/usr/ports/distfiles**。读一读 `Makefile`（用 `cat`、`more` 或 `view`），查明该去哪个主分发站点取文件、文件叫什么名字。（传输时用二进制模式！）然后回到 **/usr/local/kermit**，找到含 `Makefile` 的目录，输入 `make all install`。
 
 ## 8. 你的工作环境
 
-你的 shell 是工作环境中最重要的部分。shell 解释你在命令行输入的命令，从而与操作系统的其他部分进行通信。你还可以编写 shell 脚本——一系列无需干预即可运行的命令。
+你的 shell 是工作环境中最重要的部分。你在命令行输入的命令由 shell 解释，shell 据此与操作系统的其余部分通信。你也可以编写 shell 脚本——一串无需人工干预即可运行的命令。
 
-FreeBSD 默认安装了两个 shell：`csh` 和 `sh`。`csh` 适合命令行操作，但脚本应该使用 `sh`（或 `bash`）编写。你可以通过输入 `echo $SHELL` 来查看你正在使用的 shell。
+FreeBSD 自带两个 shell：`csh` 和 `sh`。`csh` 适合命令行操作，但脚本应当用 `sh`（或 `bash`）编写。输入 `echo $SHELL` 就知道自己在用哪个 shell。
 
-`csh` shell 还可以，但 `tcsh` 做了 `csh` 所做的所有事情，并且做得更多。它能让你用箭头键回顾命令并编辑它们。它还支持通过 tab 键完成文件名（而 `csh` 使用 <kbd>Esc</kbd> 键），并且可以使用 `cd -` 切换到你最后访问的目录。你还可以更轻松地修改提示符。`tcsh` 让生活更轻松。
+`csh` 也还行，但 `tcsh` 不仅能做 `csh` 能做的一切，还多出许多功能。它可以用方向键调出命令并编辑，按 tab 键补全文件名（`csh` 用 <kbd>Esc</kbd>），还能用 `cd -` 回到上次所在的目录。用 `tcsh` 修改提示符也容易得多。它让日子轻松不少。
 
-安装新 shell 的三个步骤：
+安装新 shell 分三步：
 
-1. 将该 shell 作为 Port 或包安装，就像安装其他任何 Port 或包一样。
-2. 使用 `chsh` 命令永久更改你的 shell 为 `tcsh`，或者在提示符下输入 `tcsh` 以便在不重新登录的情况下临时更改 shell。
+1. 像安装其他 Port 或包一样，把这个 shell 作为 Port 或包安装。
+2. 用 `chsh` 把 shell 永久改为 `tcsh`，或者在提示符下直接输入 `tcsh`，不必重新登录即可换用。
 
 >**注意**
 >
->更改 `root` 的 shell 为 `sh` 或 `csh` 以外的其他 shell 在早期版本的 FreeBSD 和许多其他 UNIX® 版本中可能是危险的；当系统将你置于单用户模式时，可能无法使用有效的 shell。解决方案是使用 `su -m` 成为 `root`，这样你就可以作为 `root` 使用 `tcsh`，因为 shell 是环境的一部分。你可以通过将以下内容添加到你的 `.tcshrc` 文件中作为别名来使其永久生效：
+>在早期的 FreeBSD 以及许多其他版本的 UNIX® 上，把 `root` 的 shell 改成 `sh` 或 `csh` 之外的东西可能有风险：系统把你置于单用户模式时，你可能没有可用的 shell。解决办法是用 `su -m` 变成 `root`，这样 `root` 就得到 `tcsh`，因为 shell 是环境的一部分。把下面这行作为别名加到 `.tcshrc` 中，就能让它长期生效：
 >
 >```sh
 >alias su su -m
 >```
 
-当 `tcsh` 启动时，它将读取 **/etc/csh.cshrc** 和 **/etc/csh.login** 文件，就像 `csh` 一样。它还会读取你家目录中的 `.login` 和 `.cshrc` 文件，除非你提供了 `.tcshrc` 文件。你可以通过简单地将 `.cshrc` 复制为 `.tcshrc` 来实现这一点。
+`tcsh` 启动时会读取 **/etc/csh.cshrc** 和 **/etc/csh.login**，`csh` 也是如此。它还会读你家目录中的 `.login` 和 `.cshrc`，除非你提供了 `.tcshrc`。把 `.cshrc` 复制成 `.tcshrc` 即可。
 
-现在你已经安装了 `tcsh`，你可以调整你的提示符。你可以在 `tcsh` 的手册页中找到详细信息，但这里有一行代码可以放入你的 `.tcshrc` 中，它将告诉你输入了多少条命令、当前时间和你所在的目录。如果你是普通用户，它还会显示 `>`，如果你是 `root` 用户，它会显示 `#`，但无论如何 `tcsh` 都会这么做：
+装好 `tcsh` 之后，可以调整提示符。细节见 `tcsh` 的手册页；下面这行放进 `.tcshrc`，会告诉你已经输入了多少条命令、现在几点、你在哪个目录。它还会在普通用户时显示 `>`、在 `root` 时显示 `#`，不过这两种符号 `tcsh` 本来就会显示：
 
 ```sh
 set prompt = "%h %t %~ %# "
 ```
 
-如果已有 `set prompt` 行，这行代码应该放在同一位置，或者如果没有，就放在 `if($?prompt) then` 语句下。注释掉旧的行；如果你更喜欢它，你随时可以切换回来。不要忘记空格和引号。你可以通过输入 `source .tcshrc` 来重新读取 `.tcshrc`。
+如果已有 `set prompt` 行，就把这行放在同一位置；没有的话，放在 `if($?prompt) then` 之下。把旧行注释掉，你随时可以改回去。空格和引号别漏。输入 `source .tcshrc` 可以让 `.tcshrc` 重新载入。
 
-你可以通过在提示符下输入 `env` 来列出已设置的其他环境变量。结果将显示你的默认编辑器、分页程序和终端类型等，可能还有很多其他信息。如果你从远程位置登录，并且由于终端不支持，无法运行某个程序，可以使用 `setenv TERM vt100` 命令来设置终端类型。
+在提示符下输入 `env` 可以列出已设置的其他环境变量。输出会显示你的默认编辑器、分页程序和终端类型，可能还有其他许多项。如果你从远程位置登录，因终端能力不足而跑不了某个程序，`setenv TERM vt100` 会很有用。
 
 ## 9. 其他
 
-作为 `root` 用户，你可以使用 `/sbin/umount /cdrom` 来卸载 CDROM，取出光盘，插入另一张，然后使用 `/sbin/mount_cd9660 /dev/cd0a /cdrom` 来挂载它，假设 `cd0a` 是你的 CDROM 驱动器的设备名称。最新版本的 FreeBSD 允许你仅使用 `/sbin/mount /cdrom` 来挂载 CDROM。
+作为 `root`，你可以用 `/sbin/umount /cdrom` 卸载 CDROM，取出光盘，换一张进去，再用 `/sbin/mount_cd9660 /dev/cd0a /cdrom` 挂载它——前提是 `cd0a` 是你 CDROM 驱动器的设备名。最新的 FreeBSD 版本只须 `/sbin/mount /cdrom` 就能挂载 CDROM。
 
-如果你的空间有限，使用 FreeBSD 的 CDROM 上的实时文件系统（第二张光盘）是很有用的。实时文件系统的内容因版本而异。你可以尝试从 CDROM 上玩游戏。这涉及使用 `lndir`，它与 X Window 系统一起安装，用来告诉程序在哪里找到必要的文件，因为它们在 **/cdrom** 中，而不是在预期的 **/usr** 和其子目录中。阅读 `man lndir`。
+如果磁盘空间有限，用 live filesystem（FreeBSD 的第二张 CDROM）会很有帮助。live filesystem 里有什么，各版本不尽相同。你可以试着从 CDROM 上玩玩游戏。这需要用到 `lndir`（随 X Window 系统一起安装），由它告诉程序去哪里找所需的文件，因为这些文件在 **/cdrom** 里，而程序预期它们在 **/usr** 及其子目录中。读一读 `man lndir`。
 
 ## 10. 欢迎提出意见
 
-如果你使用了本指南，我很想知道哪些地方不清楚，以及你认为应该包括哪些被遗漏的内容，或者它是否有帮助。感谢 Eugene W. Stark（纽约州立大学石溪分校计算机科学教授）和 John Fieber 提供的有益意见。
+如果你用了这份指南，我很想知道哪些地方不清楚、你认为还应该补上什么，以及它是否有帮助。感谢纽约州立大学石溪分校计算机科学教授 Eugene W. Stark 和 John Fieber 提出的宝贵意见。
 
-Annelise Anderson, [andrsn@andrsn.stanford.edu](mailto:andrsn@andrsn.stanford.edu)
+Annelise Anderson，[andrsn@andrsn.stanford.edu](mailto:andrsn@andrsn.stanford.edu)

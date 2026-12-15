@@ -126,7 +126,7 @@ FreeBSD 状态报告每季度发布一次，让公众了解项目当前的动向
 0      0       1,15,30 6,9        *       cd ~/doc/tools/sendcalls && git pull && ./sendcalls -s 'Lorenzo Salvadore'
 ```
 
->**重要**
+> **重要**
 >
 >如果你负责发送状态报告的征集通知，并且确实使用了 cron 作业，请在 freefall 上运行，并签上你的名字，以便出问题时能推断出这条 cron 作业是谁配置的。同时，请把上面的示例换成你的名字，作为额外的保险措施。
 
@@ -173,7 +173,7 @@ description = "The <a href=\"https://www.FreeBSD.org/status/report-2020-10-2020-
 
 - 一封发送到 [freebsd-announce@FreeBSD.org](https://lists.freebsd.org/subscription/freebsd-announce)；
 
-  >**重要**
+  > **重要**
   >
   >这封邮件必须经过批准。如果你负责发送这封邮件，请确认有人完成批准（如果迟迟没有批准，可发邮件联系 [postmaster](mailto:postmaster@FreeBSD.org)）。
 

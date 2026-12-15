@@ -116,7 +116,7 @@ FreeBSD 集群需要 Kerberos 密码来访问某些服务。由于 LDAP 在集�
 % ssh kpasswd.freebsd.org
 ```
 
->**注意**
+> **注意**
 >
 >必须从 FreeBSD.org 集群外部的机器执行此操作。
 
@@ -126,7 +126,7 @@ FreeBSD 集群需要 Kerberos 密码来访问某些服务。由于 LDAP 在集�
 % kpasswd
 ```
 
->**注意**
+> **注意**
 >
 > 如果之前未使用过 FreeBSD.org 集群的 Kerberos 认证服务，则会显示 `Client unknown` 错误。此错误意味着必须先使用上面显示的 `ssh kpasswd.freebsd.org` 方法初始化 Kerberos 账户。
 
@@ -199,7 +199,7 @@ FreeBSD 仓库包含多个组件，这些组件合并后支持基本操作系统
 
 ##### 5.2.2.1. 日常使用
 
->**注意**
+> **注意**
 >
 >以下示例中，替换 `${repo}` 为所需的 FreeBSD 仓库名称：`doc`、`ports` 或 `src`。
 
@@ -342,7 +342,7 @@ FreeBSD-CURRENT 使用 `main` 分支。
 
 这将克隆仓库，但只包含最新版本，其余历史不会下载。如果你之后改变主意，可以使用 `git fetch --unshallow` 来获取旧的历史。
 
->**警告**
+> **警告**
 >
 >当你进行浅克隆时，`uname` 输出中将不会显示提交计数。这可能使得在发布安全公告时，判断系统是否需要更新变得更困难。
 
@@ -411,7 +411,7 @@ Git 通过强大的 `git bisect` 命令使得二分查找变得容易。以下�
 
 `git bisect start --first-parent` 将开始二分查找过程。接下来，你需要告诉 Git 要遍历的版本范围。`git bisect good XXXXXX` 会告诉它工作版本，`git bisect bad XXXXX` 会告诉它坏版本。坏版本通常是 HEAD（即你当前检出的版本）。好的版本是你上次检出的版本。`--first-parent` 参数是必需的，以确保后续的 `git bisect` 命令不会试图检出缺少完整 FreeBSD 源代码树的供应商分支。
 
->**技巧**
+> **技巧**
 >
 > 如果你想知道上次检出的版本，可以使用
 >
@@ -452,11 +452,11 @@ Git 知道如何签名提交、标签和推送。当你签名 Git 提交或标�
 % git config --add push.gpgSign if-asked
 ```
 
->**注意**
+> **注意**
 >
 > 为了避免可能的冲突，确保给 Git 提供一个长密钥 ID。你可以通过以下命令获得长 ID：`gpg --list-secret-keys --keyid-format LONG`。
 
->**技巧**
+> **技巧**
 >
 > 如果要使用特定的子密钥，而不让 GnuPG 解析为主密钥，可以在密钥后加上 `!`。例如，要使用子密钥 `DEADBEEF` 进行加密，使用 `DEADBEEF!`。
 
@@ -488,7 +488,7 @@ category/port: 总结。
 PR:      12345
 ```
 
->**重要**
+> **重要**
 >
 > 第一行是提交的主题，包含了更改的 port 以及提交的总结。它应该包含 50 个字符或更少。
 >
@@ -788,7 +788,7 @@ Git 提供了内建支持，使用 `git cherry` 和 `git log --cherry` 命令。
 
 所有供应商分支和标签都以 `vendor/` 开头。这些分支和标签默认是可见的。
 
->**注意**
+> **注意**
 >
 > 本章遵循的约定是，`freebsd` 为官方 FreeBSD Git 仓库的源名称。如果你使用不同的约定，请在以下示例中将 `freebsd` 替换为你使用的名称。
 
@@ -1016,7 +1016,7 @@ Git 提供了内建支持，使用 `git cherry` 和 `git log --cherry` 命令。
 3. 提交消息看起来[正常](https://docs.freebsd.org/en/articles/committers-guide/#commit-log-message)。应该包含自上次向 FreeBSD `main` 分支合并以来的更改总结以及任何警告。
 4. 如果有任何重要的用户可见更改、升级注意事项等，应更新 `RELNOTES` 和 `UPDATING` 文件。
 
->**注意**
+> **注意**
 >
 >这还没有将 `glorbnitz` 连接到构建中。如何做到这一点取决于被导入的软件，超出了本教程的范围。
 
@@ -1129,7 +1129,7 @@ freefall% gen-gitconfig.sh
 
 本节提供了许多可能会经常出现的问题的针对性答案，适用于用户和开发人员。
 
->**注意**
+> **注意**
 >
 > 我们使用 FreeBSD 仓库的常规约定，源为 `freebsd`，而不是默认的 `origin`，以便让人们将其用于自己的开发，并最小化将更改错误推送到错误仓库的风险。
 
@@ -1532,7 +1532,7 @@ github https://github.com/freebsd/freebsd-src (fetch)
 
 Pull 请求通常很简单：请求只包含一个提交。在这种情况下，可以使用简化的方法，尽管上一节中介绍的方法也可以使用。这里，创建一个分支，将更改 cherry-pick（挑选提交），调整提交信息，进行测试后再推送。示例中使用了 `staging` 分支，但它可以是任何名称。该技术适用于 Pull 请求中任意数量的提交，尤其是当更改可以干净地应用到 FreeBSD 树时。当有多个提交时，特别是需要进行小调整时，使用 `git rebase -i` 比 `git cherry-pick` 更加有效。简而言之，这些命令会创建一个分支；从 Pull 请求中 cherry-pick 更改；测试；调整提交信息；并快进合并回 `main`。下面用 `$PR` 表示 PR 编号。在调整提交信息时，添加 `Pull Request: https://github.com/freebsd-src/pull/$PR`。所有提交到 FreeBSD 仓库的 Pull 请求都应至少由一人审查。审查者不必是提交者本人，但在这种情况下，提交者应当信任其他审查者的审查能力。在将 Pull 请求推送到仓库之前进行代码审查的提交者，应在提交中添加 `Reviewed by:` 行，因为在这种情况下审查并不是隐式的。还应将任何在 GitHub 上审查并批准该提交的人添加到 `Reviewed by:` 中。一如既往，应仔细检查更改是否完成了预期功能，并且不存在恶意代码。
 
->**注意**
+> **注意**
 >
 >此外，请检查 Pull 请求的作者名称是否为匿名。GitHub 的 Web 编辑界面会生成类似如下的名称：
 >
@@ -1609,7 +1609,7 @@ FreeBSD `ports` 仓库在 2012 年 7 月 14 日从 CVS 转移到 Subversion。�
 
    添加和检查密钥后，将更新后的文件添加到源控制并提交。此文件中的条目按姓氏排序。
 
-   >**注意**
+   > **注意**
    >
    >确保在仓库中有一个当前的 PGP/GnuPG 密钥非常重要。这个密钥可能会被用来进行提交者的身份验证。例如，`FreeBSD Administrators <admins@FreeBSD.org>` 可能需要它来恢复账户。完整的 `FreeBSD.org` 用户密钥环可以从 [https://docs.FreeBSD.org/pgpkeys/pgpkeys.txt](https://docs.freebsd.org/pgpkeys/pgpkeys.txt) 下载。
 
@@ -1643,13 +1643,13 @@ FreeBSD `ports` 仓库在 2012 年 7 月 14 日从 CVS 转移到 Subversion。�
 1. 向其他开发者介绍自己，否则没人知道你是谁，也不知道你在 FreeBSD 中的工作内容。介绍不需要是详尽的传记，只需要写一两段关于你是谁、你计划在 FreeBSD 中做什么以及你的导师是谁的内容。将此邮件发送到 FreeBSD 开发者邮件列表，这样你就可以开始了！
 2. 登录到 `freefall.FreeBSD.org` 并创建一个 **/var/forward/user** 文件（其中 *user* 是你的用户名），文件内容包含你希望将邮件转发到的电子邮件地址，邮件地址格式为 *你的用户名*@FreeBSD.org。此邮件包括所有提交消息以及任何发送到 FreeBSD 提交者邮件列表和 FreeBSD 开发者邮件列表的邮件。由于 `freefall` 上有些非常大的邮箱可能会在空间不足时未经警告被截断，因此请将其转发或保存到其他地方。
 
-   >**注意**
+   > **注意**
    >
    >如果你的电子邮件系统使用 SPF 严格规则，你应该将 `mx2.FreeBSD.org` 排除在 SPF 检查之外。
 
    由于处理垃圾邮件给中央邮件服务器带来的巨大负担，前端服务器会进行一些基本检查，并根据这些检查丢弃一些邮件。目前，唯一的检查是连接主机的 DNS 信息，但这可能会发生变化。一些人把这些检查归咎于导致有效邮件的丢失。要关闭这些检查，可以在 `freefall.FreeBSD.org` 上创建文件 **~/.spam_lover**。
 
-   >**注意**
+   > **注意**
    >
    >不是提交者但又是开发者的用户将无法订阅提交者或开发者邮件列表。订阅关系是依访问权限而定的。
 
@@ -1662,10 +1662,10 @@ FreeBSD `ports` 仓库在 2012 年 7 月 14 日从 CVS 转移到 Subversion。�
 3. 确保你的 `From:` 地址设置为 `你的用户名@FreeBSD.org`。
 4. 对于身份验证，你可以使用 FreeBSD Kerberos 用户名和密码（请参见 [Kerberos 和 LDAP Web 密码配置](https://docs.freebsd.org/en/articles/committers-guide/#kerberos-ldap)）。首选使用 `你的用户名/mail` 主体，因为它仅用于验证邮件资源。
 
-   >**注意**
+   > **注意**
    >
    >在输入用户名时不要带 `@FreeBSD.org`。
-   >**注意**
+   > **注意**
    >
    >额外说明：
    >
@@ -2057,7 +2057,7 @@ FreeBSD 项目的仓库中存在一些软件或数据，已授予特殊许可证
 
 如果查询没有得到回应，或者提交者以其他方式表明对该区域缺乏兴趣，可以继续提交。
 
->**重要**
+> **重要**
 >
 >避免向维护者发送私人邮件。其他人可能对这次对话感兴趣，而不仅仅是最终的结果。
 
@@ -2111,7 +2111,7 @@ FreeBSD 项目使用 [Phabricator](https://reviews.freebsd.org/) 来处理代码
 1. 将你的 Phabricator 账户电子邮件更改为你的 `FreeBSD.org` 邮件。
 2. 使用你的 `FreeBSD.org` 账户，在我们的 bug 跟踪系统中打开一个新的 bug，更多信息请参见 [Bugzilla](https://docs.freebsd.org/en/articles/committers-guide/#bugzilla)。选择 `Services` 作为产品，选择 `Code Review` 作为组件。在 bug 描述中请求将你的 Phabricator 账户重命名，并提供你的 Phabricator 用户链接。例如，`https://reviews.freebsd.org/p/bob_example.com/`
 
->**重要**
+> **重要**
 >
 >Phabricator 账户不能合并，请勿创建新账户。
 
@@ -2140,7 +2140,7 @@ FreeBSD 开发者邮件列表仅供 FreeBSD 提交者使用。为了开发 FreeB
 1. 如果你不希望每次使用 [ssh(1)](https://man.freebsd.org/cgi/man.cgi?query=ssh&sektion=1&format=html) 时都输入密码，并且你使用密钥进行身份验证，[ssh-agent(1)](https://man.freebsd.org/cgi/man.cgi?query=ssh-agent&sektion=1&format=html) 可以为你提供便利。如果你想使用 [ssh-agent(1)](https://man.freebsd.org/cgi/man.cgi?query=ssh-agent&sektion=1&format=html)，请确保在运行其他应用程序之前先启动它。例如，X 用户通常会在他们的 **.xsession** 或 **.xinitrc** 中执行此操作。有关详细信息，请参阅 [ssh-agent(1)](https://man.freebsd.org/cgi/man.cgi?query=ssh-agent&sektion=1&format=html)。
 
 2. 使用 [ssh-keygen(1)](https://man.freebsd.org/cgi/man.cgi?query=ssh-keygen&sektion=1&format=html) 生成密钥对。密钥对将保存在你的 **$HOME/.ssh/** 目录中。
-   >**重要**
+   > **重要**
    >
    >仅支持 ECDSA、Ed25519 或 RSA 密钥。
 
@@ -2449,7 +2449,7 @@ Port 及其类别的 Makefile 准备好后，可以提交新 Port ：
 
 如果 Port 是通过 PR 提交的，请关闭 PR。关闭 PR 时，状态改为 `Issue Resolved`，并将解决方案设为 `Fixed`。
 
->**注意**
+> **注意**
 >
 >如果由于某些原因无法使用 [poudriere](https://docs.freebsd.org/en/books/porters-handbook/testing#testing-poudriere) 来测试新 Port，则最基本的测试包括以下步骤：`# make install`
 >
@@ -2474,7 +2474,7 @@ Port 及其类别的 Makefile 准备好后，可以提交新 Port ：
 
   - 该 Port 的 PKGNAME 在最近的 INDEX 文件中只出现一次。
   - 没有其他 Port 在其 Makefile 中包含该 Port 的目录或 PKGNAME。
-    >**技巧**
+    > **技巧**
     >
     >使用 Git 时，考虑使用 [git-grep(1)](https://man.freebsd.org/cgi/man.cgi?query=git-grep&sektion=1&format=html)，它比 `grep -r` 更快速。
 
@@ -2621,7 +2621,7 @@ Port 及其类别的 Makefile 准备好后，可以提交新 Port ：
 - [行政详情](https://docs.freebsd.org/en/articles/committers-guide/#admin)
 
 - [适用于所有人](https://docs.freebsd.org/en/articles/committers-guide/#conventions-everyone)
-  >**注意**
+  > **注意**
   >
   >请确保你的导师将你添加到“附加贡献者”（**doc/shared/contrib-additional.adoc**）中——如果尚未列出你。
 

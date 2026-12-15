@@ -10,7 +10,7 @@
 
 `FreeBSD-questions` 是 FreeBSD 项目维护的邮件列表，用来帮助那些对 FreeBSD 日常使用有疑问的人。另一个邮件列表 `FreeBSD-hackers` 讨论更深入的问题，例如未来的开发工作。
 
->**注意**
+> **注意**
 >
 >“黑客”（hacker）一词与闯入他人计算机毫无关系。后一种行为的正确称呼是“破解者”（cracker），只是大众媒体至今尚未弄清这一点。FreeBSD 的黑客强烈反对破解安全机制，也与之毫无牵涉。关于黑客的详细说明，参见 Eric Raymond 的[如何成为黑客](http://www.catb.org/~esr/faqs/hacker-howto.html)。
 

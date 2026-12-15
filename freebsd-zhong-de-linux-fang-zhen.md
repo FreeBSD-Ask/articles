@@ -250,7 +250,7 @@ FreeBSD 内核有大量的锁类型。每种锁都由一些特定的属性定义
 2. 阻塞
 3. 睡眠
 
->**注意**
+> **注意**
 >
 >数字并非随意
 
@@ -663,7 +663,7 @@ Futexes 实现了以下操作：
 - `FUTEX_OP_AND`
 - `FUTEX_OP_XOR`
 
->**注意**
+> **注意**
 >
 >futex 原型中没有 `val2` 参数。`val2` 通过 `struct timespec *timeout` 参数获取，适用于操作 `FUTEX_REQUEUE`、`FUTEX_CMP_REQUEUE` 和 `FUTEX_WAKE_OP`。
 

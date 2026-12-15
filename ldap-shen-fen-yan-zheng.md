@@ -24,7 +24,7 @@ LDAP 服务（大体上）有两个方面需要配置：其一是把服务器设
 
 ### 2.1. 设置服务器以接收连接
 
->**注意**
+> **注意**
 >
 >本节内容针对 OpenLDAP。若你使用其他服务器，需要查阅该服务器的文档。
 
@@ -53,7 +53,7 @@ SSL 是“安全套接字层”（Secure Sockets Layer）的缩写，实现 SSL 
 
 SSL 与 TLS 使用不同端口，是因为 TLS 连接以明文开始，在发出 `STARTTLS` 指令后才切换为加密流量；而 SSL 连接从一开始就加密。除此之外，两者没有实质差别。
 
->**注意**
+> **注意**
 >
 >我们将把 OpenLDAP 调整为使用 TLS，因为 SSL 已被视为过时。
 
@@ -124,11 +124,11 @@ ssl start_tls
 tls_cacert /path/to/your/cacert.crt
 ```
 
->**注意**
+> **注意**
 >
 >客户端必须能够访问 **cacert.crt**，否则将无法建立连接。
 
->**注意**
+> **注意**
 >
 >有两个文件都叫 **ldap.conf**。第一个是上述供 OpenLDAP 库使用的文件，规定如何与服务器通信。第二个是 **/usr/local/etc/ldap.conf**，供 `pam_ldap` 使用。
 
@@ -204,7 +204,7 @@ cn: tuser
 
 [security/pam_ldap](https://cgit.freebsd.org/ports/tree/security/pam_ldap/) 通过 **/usr/local/etc/ldap.conf** 配置。
 
->**注意**
+> **注意**
 >
 >该文件与 OpenLDAP 库函数所用的配置文件 **/usr/local/etc/openldap/ldap.conf** 是*不同的文件*；不过它接受许多相同的选项，实际上是后者的超集。本节的其余部分提到 **ldap.conf** 时，均指 **/usr/local/etc/ldap.conf**。
 
@@ -283,7 +283,7 @@ account         required        pam_login_access.so
 account         required        /usr/local/lib/pam_ldap.so      no_warn ignore_authinfo_unavail ignore_unknown_user
 ```
 
->**注意**
+> **注意**
 >
 >由于这些行是专门加在 **pam.d/sshd** 中的，所以只对 SSH 会话生效，LDAP 用户无法在控制台登录。若要改变这一行为，请查看 **/etc/pam.d** 中的其他文件并相应修改。
 
@@ -512,7 +512,7 @@ access to dn.subtree="ou=people,dc=example,dc=org"
 
 接下来，用上面头两步生成密钥 **ldap-server-one.key** 与证书签名请求 **ldap-server-one.csr**。用 **root.key** 对该签名请求签名之后，就能在 LDAP 服务器上使用 `ldap-server-one.*` 了。
 
->**注意**
+> **注意**
 >
 >生成证书签名请求时，别忘了把“common name”属性填成完全限定域名；否则客户端会拒绝与你的连接，而且这种问题很难排查。
 

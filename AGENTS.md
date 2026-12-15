@@ -85,6 +85,7 @@ $ curl -LO "https://raw.githubusercontent.com/freebsd/freebsd-doc/<commit>/docum
 
 - `Ports` 保留英文且首字母大写；与真正的“端口”区分。禁止机械替换。
 - `Jail` 保留英文，不译作“监狱”“监牢”。
+- `Soft Updates` 译为“软更新”；`Soft Updates with Journaling` 译为“带日志的软更新”。代码块、配置项与 tunefs 输出中的 `soft updates` 保持原样。
 - “拷贝”改“复制”；“壳”“外壳”改“shell”。
 - 同一概念同一译名。差异先定性再处置，禁止全局替换。
 
@@ -99,7 +100,7 @@ $ curl -LO "https://raw.githubusercontent.com/freebsd/freebsd-doc/<commit>/docum
 - **路径与 IP**：正文中的路径（含 `/` 或 `\`，如 **/etc/rc.conf**、**/usr/local/etc/**）与 IP 地址一律加粗，不用反引号，也不得混用（`*`path`*` 是错误的）。
 - **命令、选项、参数**：用行间代码包裹。不带选项与参数的裸命令（`mv`、`cp`）一般不加反引号。
 - **命令行前缀**：`#` 表示 root，`$` 表示普通用户。不使用 `sudo`。
-- **提示块**：tip、important、note、warning、caution 用 `>` 引用，关键词加粗，块内各级之间留空 `>` 行。
+- **提示块**：tip、important、note、warning、caution 用 `>` 引用，`>` 后跟一个半角空格再加加粗关键词，写作 `> **注意**`、`> **警告**`、`> **重要**`、`> **技巧**`，不写成 `>**注意**`，块内各级之间留空 `>` 行。
 - **表格**：一律居中。
 - **图片**：用 Markdown 语法插入。
 - **章节交叉引用**：不写“参见第 X 章”，改用语义化链接。

@@ -44,7 +44,7 @@ NanoBSD 的特点包括：
 # umount /cfg
 ```
 
->**注意**
+> **注意**
 >
 >包含 **/cfg** 的分区只应在启动时以及覆盖配置文件时挂载。
 >
@@ -197,7 +197,7 @@ NanoBSD 映像由简单的 **nanobsd.sh** shell 脚本构建，该脚本位于 *
 - `NANO_DRIVE` 变量必须设为介质在运行时的驱动器名。通常默认值 `ada0`（代表家电设备上的第一个 `IDE`/`ATA`/`SATA` 设备）就是正确的，但也可以使用其他类型的存储设备，例如 U 盘，此时应为 `da0`。
 - `NANO_MEDIASIZE` 变量必须设为所用存储介质的容量（以 512 字节扇区为单位）。若设置错误，NanoBSD 映像可能根本无法启动，启动时还会出现警告磁盘几何参数不正确的消息。
 - **/etc**、**/var** 与 **/tmp** 目录在启动时分配为 [md(4)](https://man.freebsd.org/cgi/man.cgi?query=md&sektion=4&format=html)（malloc）磁盘，因此其大小可按家电设备的需要调整。`NANO_RAM_ETCSIZE` 变量设置 **/etc** 的大小；`NANO_RAM_TMPVARSIZE` 变量同时设置 **/var** 与 **/tmp** 目录的大小，因为 **/tmp** 符号链接到 **/var/tmp**。默认情况下，两个 malloc 磁盘各为 20MB。它们随时可以改动，但 **/etc** 通常不会增长太多，所以 20MB 是不错的起点；而 **/var** 尤其是 **/tmp** 若不加留意可能增长得大得多。对于内存受限的系统，可以选择更小的文件系统容量。
-- 由于 NanoBSD 主要用来为家电设备构建系统映像，这里假定所用存储介质容量相对较小。因此，所排布的文件系统配置为较小的块大小（4Kb）与较小的片段大小（512b）。文件系统的配置选项可以通过 `NANO_NEWFS` 变量修改，但语法必须遵循 [newfs(8)](https://man.freebsd.org/cgi/man.cgi?query=newfs&sektion=8&format=html) 命令的格式。此外，文件系统默认启用 Soft Updates。相关内容可以查阅 [FreeBSD Handbook](https://docs.freebsd.org/en/books/handbook/)。
+- 由于 NanoBSD 主要用来为家电设备构建系统映像，这里假定所用存储介质容量相对较小。因此，所排布的文件系统配置为较小的块大小（4Kb）与较小的片段大小（512b）。文件系统的配置选项可以通过 `NANO_NEWFS` 变量修改，但语法必须遵循 [newfs(8)](https://man.freebsd.org/cgi/man.cgi?query=newfs&sektion=8&format=html) 命令的格式。此外，文件系统默认启用软更新。相关内容可以查阅 [FreeBSD Handbook](https://docs.freebsd.org/en/books/handbook/)。
 - 各分区的大小可以分别用 `NANO_CODESIZE`、`NANO_CONFSIZE` 与 `NANO_DATASIZE` 以 512 字节扇区的倍数来设定。`NANO_CODESIZE` 定义前两个映像分区 `code#1` 与 `code#2` 的大小，它们必须足够大，以容纳 `buildworld` 与 `buildkernel` 过程产出的所有文件。`NANO_CONFSIZE` 定义配置文件分区的大小，因此不需要很大；但也不要小到装不下所有配置文件。最后，`NANO_DATASIZE` 定义一个可选分区的大小，该分区可以在家电设备上使用。例如，最后一个分区可用来把运行中动态生成的文件保存在磁盘上。
 
 #### 2.3.2. 自定义函数
@@ -346,7 +346,7 @@ get _.disk.image "| sh updatep1"
    myhost# nc -l 2222 < _.disk.image
    ```
 
-   >**注意**
+   > **注意**
    >
    >确保所选端口没有被防火墙拦截，以便接收来自 NanoBSD 主机的传入连接。
 

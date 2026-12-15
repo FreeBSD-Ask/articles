@@ -378,7 +378,7 @@ TrueType 到 PostScript 的转换工具，可把 TrueType 字体转换为 ASCII 
 
 根据 ASCII 字体度量文件生成供 groff 使用的字体文件。它通常位于 **/usr/src/contrib/groff/afmtodit** 目录中，要让它跑起来还得做点工作。
 
->**注意**
+> **注意**
 >
 >如果你对在 **/usr/src** 源码树里动手有所顾虑，只需把上述目录的内容复制到一个工作位置即可。
 

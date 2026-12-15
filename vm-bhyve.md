@@ -48,7 +48,7 @@
 
 **Aug 16, 2018**
 
->**技巧**
+> **技巧**
 >
 >在 2025.11.9，Ports 中 [sysutils/vm-bhyve](https://www.freshports.org/sysutils/vm-bhyve) 的版本是 1.6.2。
 
@@ -1314,7 +1314,7 @@ sysctl net.link.bridge.pfil_member=0
 
 我这里前两个值是自动设置的（可能是由 vm-bhyve 完成的），所以我只需要设置后两个。
 
->**注意**
+> **注意**
 >
 >如果你的防火墙是 `ipfw`/`firewall`，那么这些设置可适用；如果你使用 `pf`，可能需要其他设置。
 

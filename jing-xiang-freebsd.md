@@ -6,7 +6,7 @@
 
 本文是镜像 FreeBSD 网站、FTP 服务器等资源的综合指南，面向镜像站管理员。文章仍在撰写之中。
 
->**注意**
+> **注意**
 >
 > 我们目前不接受新的社区镜像。
 
@@ -91,7 +91,7 @@ FTP 区域是需要镜像的数据中最大的一块。它包括网络安装所�
 
 镜像 FTP 区域的最佳方式是 rsync。你可以安装 Port [net/rsync](https://cgit.freebsd.org/ports/tree/net/rsync/)，然后用 rsync 与上游主机同步。前文“Rsync（FTP 文件集可选）”一节介绍过 rsync。由于 rsync 访问并非必需，你中意的上游站点未必允许。你可能得四处找一找，才能找到允许 rsync 访问的站点。
 
->**注意**
+> **注意**
 >
 > 由于 rsync 客户端数量会显著影响服务器，多数管理员会为自己的服务器设定限制。作为镜像站，你应向所要同步的站点维护者询问其政策，或许还可为你的主机申请例外（毕竟你是镜像站）。
 
@@ -105,7 +105,7 @@ FTP 区域是需要镜像的数据中最大的一块。它包括网络安装所�
 
 ### 3.2. 镜像 WWW 页面
 
->**警告**
+> **警告**
 >
 > 自 2021-01-25 文档迁移至 Hugo/Asciidoctor 以来，用 rsync 镜像网站已不再可行。
 
@@ -119,7 +119,7 @@ FTP 区域是需要镜像的数据中最大的一块。它包括网络安装所�
 
 关于构建工具的更多细节，见 [FreeBSD Documentation Project Primer for New Contributors 的“概述”一节](https://docs.freebsd.org/en/books/fdp-primer/overview/#overview-quick-start)。
 
->**注意**
+> **注意**
 >
 > 注意，网站已拆分为 www.FreeBSD.org 与 docs.FreeBSD.org，两者之间有链接；此外，目前 `HUGO_baseURL` 变量无法覆盖所有链接，因此不鼓励镜像网站。
 
@@ -216,7 +216,7 @@ Tier-1 镜像必须：
 
 此外，管理员应订阅 [FreeBSD 镜像站点邮件列表](https://lists.freebsd.org/subscription/freebsd-hubs)。订阅方法详见[此链接](https://docs.freebsd.org/en/books/handbook/eresources/#eresources-mail)。
 
->**重要**
+> **重要**
 >
 > 对镜像站管理员，尤其是 Tier-1 镜像站管理员来说，查看[发布计划](https://www.FreeBSD.org/releng/)以了解下一个 FreeBSD 版本，是*非常*重要的。之所以重要，是因为它能告诉你下一个发行版的预定发布时间，从而让你有时间为此后的大流量高峰做准备。
 >

@@ -14,11 +14,11 @@
 
 本章概述传统磁盘存储的潜在问题，并介绍 **vinum** 卷管理器。
 
->**警告**
+> **警告**
 >
 >**vinum** 已弃用，FreeBSD 15.0 及更高版本中不再提供。建议用户迁移到 [gconcat(8)](https://man.freebsd.org/cgi/man.cgi?query=gconcat&sektion=8&format=html)、[gmirror(8)](https://man.freebsd.org/cgi/man.cgi?query=gmirror&sektion=8&format=html)、[gstripe(8)](https://man.freebsd.org/cgi/man.cgi?query=gstripe&sektion=8&format=html)、[graid(8)](https://man.freebsd.org/cgi/man.cgi?query=graid&sektion=8&format=html) 或 [zfs(8)](https://man.freebsd.org/cgi/man.cgi?query=zfs&sektion=8&format=html)。
 
->**注意**
+> **注意**
 >
 >从 FreeBSD 5 起，**vinum** 经重写以融入 [GEOM 架构](https://docs.freebsd.org/en/books/handbook/geom/#geom)，同时保留了原有的理念、术语与磁盘上的元数据。这个重写版本称为 *gvinum*（即 *GEOM vinum*）。本章仍使用 **vinum** 这个名称，但所有命令都应以 `gvinum` 调用。内核模块的名称从原来的 **vinum.ko** 改为 **geom_vinum.ko**，所有设备节点位于 **/dev/gvinum** 下，而不是 **/dev/vinum**。自 FreeBSD 6 起，原有的 **vinum** 实现不再保留在代码库中。
 

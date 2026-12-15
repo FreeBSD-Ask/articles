@@ -58,7 +58,7 @@ FreeBSD 的开发有非常明确的工作流程。一般来说，对 FreeBSD 基
 | RELEASE 构建开始 | 2016 年 8 月 19 日 |
 | RELEASE 公告 | 2016 年 9 月 2 日 |
 
->**注意**
+> **注意**
 >
 >标记为 `[*]` 的项目表示“按需”进行。
 
@@ -67,7 +67,7 @@ FreeBSD 的开发有非常明确的工作流程。一般来说，对 FreeBSD 基
 3. `doc/` 树的标签由 FreeBSD 文档工程团队创建。
 4. 最终的 Ports 包构建由 FreeBSD Ports 管理团队在最终（或预期为最终的）`RC` 构建之后完成。
 
->**注意**
+> **注意**
 >
 >如果发布版本是从既有的 `stable/` 分支创建的，可以省略 KBI 冻结日期，因为既有的 `stable/` 分支上 KBI 已被视为冻结。
 
@@ -79,11 +79,11 @@ FreeBSD 的开发有非常明确的工作流程。一般来说，对 FreeBSD 基
 
 收到这类请求时，务必把时间期限（哪怕是估算的）谈清楚。对于一揽子批准，应明确其有效期。例如，FreeBSD 开发者可能请求从代码冻结前的准备期开始到 `RC` 构建开始期间的一揽子批准。
 
->**注意**
+> **注意**
 >
 >为跟踪一揽子批准，发布工程团队使用一个内部仓库持续记录这类请求，内容包括批准所覆盖的代码范围、批准人、批准失效时间以及批准理由。一个例子是：把 **release/doc/** 的一揽子批准授予发布工程团队全体成员，直到最终 `RC`，以便更新发布说明及其他与发布相关的文档。
 
->**注意**
+> **注意**
 >
 >发布工程团队也用这个仓库跟踪发布周期内各次构建开始前收到的待批请求，发布工程师会通过电子邮件向 FreeBSD 开发者说明截止时间。
 
@@ -93,7 +93,7 @@ FreeBSD 的开发有非常明确的工作流程。一般来说，对 FreeBSD 基
 
 时间表还会加入项目网站，位于 `doc/` 仓库的 **~/website/content/en/releases/13.0R/schedule.adoc**。该文件随发布周期推进持续更新。
 
->**注意**
+> **注意**
 >
 >多数情况下，**schedule.adoc** 可以从上一个发布版本复制，再作相应更新。
 
@@ -121,7 +121,7 @@ FreeBSD 的 Git 仓库设有若干钩子，在提交真正进入代码树之前�
 
 为强制实施发布工程团队的提交审批，发布工程团队必须批准对该分支的任何改动，此时提交日志中必须包含一行 `Approved by: re (login)`，其中“login”指批准人的登录 ID。
 
->**注意**
+> **注意**
 >
 >代码冻结期间，FreeBSD 提交者应遵循[变更请求指南](https://wiki.freebsd.org/Releng/ChangeRequestGuidelines)。
 
@@ -133,7 +133,7 @@ KBI/KPI 的稳定性意味着：在两个都实现了同一函数的不同软件
 
 本节介绍随着发布周期推进，网站应当进行的改动。
 
->**注意**
+> **注意**
 >
 >本节提到的文件均相对于 `doc` 仓库的 `main` 分支。
 
@@ -159,7 +159,7 @@ KBI/KPI 的稳定性意味着：在两个都实现了同一函数的不同软件
 
 `releng/13.0` 分支创建之后，还需把各类与发布相关的文档加入 `doc/` 仓库。
 
->**注意**
+> **注意**
 >
 >FreeBSD 12.x 及之后的版本，相关的发布文档存放于 **doc** 仓库中。
 
@@ -187,7 +187,7 @@ FreeBSD `ALPHA` 快照应大约每周构建一次。
 
 创建 `stable/` 分支时，新的 `stable/` 分支和 `main` 分支都需要作若干改动。下列文件均相对于仓库根目录。要在 Git 中创建新的 `stable/13` 分支：
 
->**注意**
+> **注意**
 >
 >确认你当前位于 `main` 分支。
 
@@ -255,7 +255,7 @@ FreeBSD `ALPHA` 快照应大约每周构建一次。
 
 代码冻结前的准备期之后，发布周期的下一阶段是代码冻结。此时向 stable 分支的所有提交都必须获得发布工程团队的明确批准。这一点由负责仓库管理的 [gitadm@FreeBSD.org](mailto:gitadm@FreeBSD.org) 执行。
 
->**注意**
+> **注意**
 >
 >发布周期内的提交审批有两大类例外。其一，发布工程师为推进发布周期的日常工作流而必须提交的改动；其二，发布周期内可能出现的安全修复。
 
@@ -267,7 +267,7 @@ FreeBSD `ALPHA` 快照应大约每周构建一次。
 
 当第一个 `RC`（Release Candidate，发布候选）构建准备开始时，创建 `releng/` 分支。这一过程包含多个步骤，必须按特定顺序执行，以避免诸如 `__FreeBSD_version` 取值重叠之类的异常。下列路径相对于仓库根目录。提交的顺序与改动内容如下：
 
->**注意**
+> **注意**
 >
 >确认你当前位于 `stable/13` 分支。
 
@@ -346,7 +346,7 @@ KERNEL="GENERIC64"
 
 构建出最终的 `RELEASE` 之后，用构建该 `RELEASE` 所用的修订版本把 `releng/13.0` 分支打上 `release/13.0.0` 标签。与创建 `stable/13` 和 `releng/13.0` 分支类似，这一步通过 `git tag` 完成。在仓库根目录执行：
 
->**注意**
+> **注意**
 >
 >确认你当前位于 `releng/13.0` 分支。
 
@@ -376,7 +376,7 @@ KERNEL="GENERIC64"
 
   所有构建完成后，`ftp-master` 会用 rsync 拉取 **/snap/ftp/snapshots**（发布版本则为 **/snap/ftp/releases**）到 **/archive/tmp/snapshots** 或 **/archive/tmp/releases**。
 
-  >**注意**
+  > **注意**
   >
   >在 FreeBSD 项目基础设施的 `ftp-master` 上，这一步需要 `root` 级权限，因为必须以 `archive` 用户身份执行。
 
@@ -384,13 +384,13 @@ KERNEL="GENERIC64"
 
 镜像暂存到 **/archive/tmp/** 之后，即可通过移入 **/archive/pub/FreeBSD** 对外公开。为缩短传播时间，用 [pax(1)](https://man.freebsd.org/cgi/man.cgi?query=pax&sektion=1&format=html) 在 **/archive/tmp** 与 **/archive/pub/FreeBSD** 之间创建硬链接。
 
->**注意**
+> **注意**
 >
 >要使这种做法有效，**/archive/tmp** 与 **/archive/pub** 必须位于同一个逻辑文件系统上。
 
 不过有一个需要注意的限制：在 [pax(1)](https://man.freebsd.org/cgi/man.cgi?query=pax&sektion=1&format=html) 之后必须再用 rsync 修正 **pub/FreeBSD/snapshots/ISO-IMAGES** 中的符号链接，因为 [pax(1)](https://man.freebsd.org/cgi/man.cgi?query=pax&sektion=1&format=html) 会把这些符号链接替换为硬链接，从而延长传播时间。
 
->**注意**
+> **注意**
 >
 >与暂存步骤相同，这一步需要 `root` 级权限，因为必须以 `archive` 用户身份执行。
 
@@ -412,7 +412,7 @@ KERNEL="GENERIC64"
 
 临近发布周期结束时，通常会有若干勘误通知（Errata Notice，EN）候选项，用于处理周期末期才发现的问题。发布之后，发布工程团队与 FreeBSD 安全团队会重新审视最终发布前未获批准的改动，并视改动范围决定是否发布 EN。
 
->**注意**
+> **注意**
 >
 >EN 的实际发布流程由 FreeBSD 安全团队负责。
 

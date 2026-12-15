@@ -243,7 +243,7 @@ ipfw add 00203 allow log ipencap from any to any
 ipfw add 00204 allow log udp from any 500 to any
 ```
 
->**注意**
+> **注意**
 >
 >规则号可能需要根据当前主机配置进行修改。
 

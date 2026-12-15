@@ -8,7 +8,7 @@ Matthew Dillon（[dillon@apollo.backplane.com](mailto:dillon@apollo.backplane.co
 
 这个标题其实只是一句花哨的说法，意思是：我打算把整个 VM 这套东西（the whole VM enchilada）都描述一遍，但愿人人都能跟得上。过去一年，我的精力集中在 FreeBSD 内部若干主要内核子系统上，其中 VM 与 Swap 子系统最有趣，NFS 则“是件不得不干的活”。我只重写了一小部分代码。在 VM 领域，我唯一做过重大重写的是 swap 子系统。我的大部分工作是清理与维护，只有中等程度的代码重写，VM 子系统内部并无重大算法调整。VM 子系统的理论基础大部分保持不变，近几年现代化工作的大量功劳属于 John Dyson 与 David Greenman。我不是 Kirk 那样的史学家，所以不会费心给各种特性打上人名标签，因为我肯定会弄错。
 
->**注意**
+> **注意**
 >
 >本文档已过时，部分章节不能准确描述 VM 系统的当前状态。本文出于历史目的保留，日后可能更新。
 

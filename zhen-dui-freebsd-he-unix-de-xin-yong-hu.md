@@ -220,7 +220,7 @@ FreeBSD 自带两个 shell：`csh` 和 `sh`。`csh` 适合命令行操作，但�
 1. 像安装其他 Port 或包一样，把这个 shell 作为 Port 或包安装。
 2. 用 `chsh` 把 shell 永久改为 `tcsh`，或者在提示符下直接输入 `tcsh`，不必重新登录即可换用。
 
->**注意**
+> **注意**
 >
 >在早期的 FreeBSD 以及许多其他版本的 UNIX® 上，把 `root` 的 shell 改成 `sh` 或 `csh` 之外的东西可能有风险：系统把你置于单用户模式时，你可能没有可用的 shell。解决办法是用 `su -m` 变成 `root`，这样 `root` 就得到 `tcsh`，因为 shell 是环境的一部分。把下面这行作为别名加到 `.tcshrc` 中，就能让它长期生效：
 >

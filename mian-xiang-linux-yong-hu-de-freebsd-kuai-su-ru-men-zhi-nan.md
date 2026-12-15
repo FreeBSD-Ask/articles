@@ -179,7 +179,7 @@ ipfw add allow tcp from any to me 22 in via $ext_if
 
 二进制更新类似于用 `yum` 或 `apt-get` 更新 Linux® 系统。在 FreeBSD 中，可以用 [freebsd-update(8)](https://man.freebsd.org/cgi/man.cgi?query=freebsd-update&sektion=8&format=html) 获取并安装新的二进制更新。这些更新可以用 [cron(8)](https://man.freebsd.org/cgi/man.cgi?query=cron&sektion=8&format=html) 定时执行。
 
->**注意**
+> **注意**
 >
 >用 [cron(8)](https://man.freebsd.org/cgi/man.cgi?query=cron&sektion=8&format=html) 定时更新时，请在 [crontab(1)](https://man.freebsd.org/cgi/man.cgi?query=crontab&sektion=1&format=html) 中使用 `freebsd-update cron`，以降低大量机器同时拉取更新的可能性：
 >

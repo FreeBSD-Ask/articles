@@ -64,7 +64,7 @@ options KDB_TRACE
   debug.debugger_on_panic=1
 ```
 
-内核崩溃总会发生，因此要留心文件系统缓存。尤其是启用 Soft Updates 时，如果崩溃发生在最新数据提交到存储之前，最新的文件版本就可能丢失。关闭 Soft Updates 会带来很大的性能损失，而且仍无法保证数据一致性——要保证一致性，必须用 `sync` 选项挂载文件系统。折中的做法是缩短 Soft Updates 的缓存延迟。有三个 sysctl 对此有用（最好写进 **/etc/sysctl.conf**）：
+内核崩溃总会发生，因此要留心文件系统缓存。尤其是启用软更新时，如果崩溃发生在最新数据提交到存储之前，最新的文件版本就可能丢失。关闭软更新会带来很大的性能损失，而且仍无法保证数据一致性——要保证一致性，必须用 `sync` 选项挂载文件系统。折中的做法是缩短软更新的缓存延迟。有三个 sysctl 对此有用（最好写进 **/etc/sysctl.conf**）：
 
 ```ini
 kern.filedelay=5
@@ -89,7 +89,7 @@ dumpdir="/usr/core"
   hw.physmem="256M"
 ```
 
-如果崩溃频繁、文件系统又很大（或者你根本不信任 Soft Updates 加后台 fsck），建议通过 **/etc/rc.conf** 变量关闭后台 fsck：
+如果崩溃频繁、文件系统又很大（或者你根本不信任软更新加后台 fsck），建议通过 **/etc/rc.conf** 变量关闭后台 fsck：
 
 ```ini
   background_fsck="NO"

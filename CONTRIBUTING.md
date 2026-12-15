@@ -29,7 +29,7 @@ markdownlint-cli2 "**/*.md" "!en/**" "!.github/**" "!.gitbook/**" "!node_modules
 ## 体例要点
 
 - 第二人称用“你”，不用“您”。
-- `Ports`、`Jail`、`Soft Updates` 保留英文；不写“端口”“监狱”“软更新”。
+- `Ports`、`Jail` 保留英文；`Soft Updates` 译作“软更新”；不写“端口”“监狱”。
 - “拷贝”写“复制”，“壳”写“shell”。
 - 路径与 IP 加粗，命令、选项、参数用行间代码。
 - 代码块内的英文注释译为中文，命令与配置不动。

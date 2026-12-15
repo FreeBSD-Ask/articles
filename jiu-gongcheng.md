@@ -4,7 +4,7 @@
 
 ## 摘要
 
->**注意**
+> **注意**
 >
 >本文已过时，无法准确描述 FreeBSD 发布工程团队当前的发布流程。保留本文仅为存档。FreeBSD 发布工程团队当前使用的流程可参阅 [FreeBSD 发布工程](https://docs.freebsd.org/en/articles/freebsd-releng/) 一文。
 
@@ -67,7 +67,7 @@ MFC 是“Merge From CURRENT”的缩写，指把经过测试的改动从 -CURRE
 
 #### 2.2.1. 创建发布分支
 
->**注意**
+> **注意**
 >
 >以下所有示例中，`$FSVN` 指 FreeBSD Subversion 仓库的位置，即 `svn+ssh://svn.FreeBSD.org/base/`。
 
@@ -89,7 +89,7 @@ FreeBSD 各分支在 Subversion 中的布局见[提交者指南](https://docs.fr
 # svn co $FSVN/releng/9.2 src
 ```
 
->**注意**
+> **注意**
 >
 >创建 `releng` 分支和 `release` 标签的工作由[发布工程团队](https://www.freebsd.org/administration/#t-re)完成。
 
@@ -194,7 +194,7 @@ FreeBSD 各分支在 Subversion 中的布局见[提交者指南](https://docs.fr
 
 有关发布构建基础设施的更多信息，见 [release(7)](https://man.freebsd.org/cgi/man.cgi?query=release&sektion=7&format=html)。
 
->**注意**
+> **注意**
 >
 >从 **/etc/make.conf** 中删除任何站点特定的设置很重要。例如，分发在把 `CPUTYPE` 设为某个特定处理器的系统上构建的二进制文件并不明智。
 

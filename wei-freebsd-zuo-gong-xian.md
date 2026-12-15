@@ -243,7 +243,7 @@ Port 需要维护的首要原因，是把最新最好的第三方软件带给 Fr
 
    通过提交问题报告来发送你的更新，其中说明所做的改动，并附上包含原始 Port 与更新后 Port 差异的补丁。关于如何写出真正优秀的问题报告，请参考[《编写 FreeBSD 问题报告》](https://docs.freebsd.org/en/articles/problem-reports/)。
 
-   >**注意**
+   > **注意**
    >
    >请不要提交整个 Port 的 [shar(1)](https://man.freebsd.org/cgi/man.cgi?query=shar&sektion=1&format=html) 归档；请改用 [git-format-patch(1)](https://man.freebsd.org/cgi/man.cgi?query=git-format-patch&sektion=1&format=html) 或 [diff(1)](https://man.freebsd.org/cgi/man.cgi?query=diff&sektion=1&format=html) 的 `-ruN`。这样提交者能更容易看清究竟改了什么。Porter's Handbook 中关于[升级](https://docs.freebsd.org/en/books/porters-handbook/upgrading/#port-upgrading)的一节有更多信息。
 

@@ -170,7 +170,7 @@ varsize=8192
 
 ### 5.4. Apache Web 服务器
 
->**注意**
+> **注意**
 >
 >只有当 Apache 配置为把 pid 或日志信息写到 **/var** 之外时，本节步骤才必要。默认情况下，Apache 把 pid 文件放在 **/var/run/httpd.pid**，日志文件放在 **/var/log**。
 

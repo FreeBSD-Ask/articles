@@ -12,7 +12,7 @@
 
 自 FreeBSD 15.0 起，基本系统也可以作为由 [pkg(8)](https://man.freebsd.org/cgi/man.cgi?query=pkg&sektion=8&format=html) 管理的软件包提供，详见 [freebsd-base(7)](https://man.freebsd.org/cgi/man.cgi?query=freebsd-base&sektion=7&format=html)，通常称为 *pkgbase*。这些软件包旨在同时取代 [bsdinstall(8)](https://man.freebsd.org/cgi/man.cgi?query=bsdinstall&sektion=8&format=html) 使用的分发集与 [freebsd-update(8)](https://man.freebsd.org/cgi/man.cgi?query=freebsd-update&sektion=8&format=html) 本身。对运行私有更新服务器的人来说，好消息是源码树现在承担了大部分工作：它构建软件包、签署仓库目录（catalogue），并在后续构建中保留内容未变的每一个软件包。构建产物是一个普通目录树，任何 Web 服务器都能对外提供。
 
->**注意**
+> **注意**
 >
 >[freebsd-base(7)](https://man.freebsd.org/cgi/man.cgi?query=freebsd-base&sektion=7&format=html) 在 FreeBSD 15 中属于技术预览。在生产系统上转换之前，应先阅读手册中[用软件包更新 FreeBSD](https://docs.freebsd.org/en/books/handbook/cutting-edge/#pkgbase) 一节。
 
@@ -40,7 +40,7 @@
 
 [pkg-key(8)](https://man.freebsd.org/cgi/man.cgi?query=pkg-key&sektion=8&format=html) 会自动把 **repo.key** 的权限模式设为 `0400`。要像对待其他签名密钥一样备份它；一旦丢失，就得给每个客户端分发新的公钥。应通过已经可信的渠道把 **repo.pub** 送到客户端，例如配置管理系统。从它本应保护的仓库服务器上下载公钥，就失去了意义。
 
->**注意**
+> **注意**
 >
 >EdDSA 要求每台客户端上的 [pkg(8)](https://man.freebsd.org/cgi/man.cgi?query=pkg&sektion=8&format=html) 支持 `eddsa` 签名类型；[pkg-repo(8)](https://man.freebsd.org/cgi/man.cgi?query=pkg-repo&sektion=8&format=html) 列出了特定版本已知的签名类型。如果仍有较旧的客户端，按 [pkg-repo(8)](https://man.freebsd.org/cgi/man.cgi?query=pkg-repo&sektion=8&format=html) 所示用 [openssl(1)](https://man.freebsd.org/cgi/man.cgi?query=openssl&sektion=1&format=html) 创建 RSA 密钥，并在本文出现 `eddsa:` 的地方改用 `rsa:` 前缀。
 
@@ -95,7 +95,7 @@
 
 下一个官方补丁级别 `15.2p2` 仍然排在 `15.2p1.1` 之后，因此客户端会自行回到正常的版本序列。
 
->**警告**
+> **警告**
 >
 >要核查每个所应用补丁的来源。签署仓库只能证明软件包来自构建主机，并不能说明构建它们所用的源码是否值得信任。
 

@@ -2,7 +2,7 @@
 
 - 原文：[Build Your Own Legacy FreeBSD Update Server](https://docs.freebsd.org/en/articles/distset-update-server/)
 
->**警告**
+> **警告**
 >
 >本文的操作针对 FreeBSD 的历史版本。若要构建分发基本系统包的更新服务器，请参阅[构建你自己的 FreeBSD 更新服务器](https://docs.freebsd.org/en/articles/freebsd-update-server/)。
 
@@ -23,7 +23,7 @@
 构建内部 FreeBSD 更新服务器需要满足若干条件。
 
 - 一台正在运行的 FreeBSD 系统。
-  >**注意**
+  > **注意**
   >
   >至少要在不低于目标分发发行版版本的 FreeBSD 上构建更新。
 - 一个至少有 4 GB 可用空间的用户账户。这足以创建 7.1 与 7.2 的更新，但具体空间需求可能随版本而变化。
@@ -130,7 +130,7 @@ enter aes-256-cbc encryption password:
 Verifying - enter aes-256-cbc encryption password:
 ```
 
->**注意**
+> **注意**
 >
 >请记下生成的密钥指纹。进行二进制更新时，**/etc/freebsd-update.conf** 中需要填写该值。
 
@@ -186,7 +186,7 @@ world|base|/usr/lib/libalias_ftp.a
 
 随后会带着 world 补丁再构建一次 world。更详细的说明见 **scripts/build.subr**。
 
->**警告**
+> **警告**
 >
 >在这第二轮构建中，网络时间协议守护进程 [ntpd(8)](https://man.freebsd.org/cgi/man.cgi?query=ntpd&sektion=8&format=html) 会被关闭。据 FreeBSD 荣休安全官 Colin Percival 的说法，“[freebsd-update-server](https://github.com/freebsd/freebsd-update-build/) 的构建代码需要识别存放在文件中的时间戳，以便在比较两次构建、判断哪些文件需要更新时忽略这些时间戳。查找时间戳的办法是相隔 400 天做两次构建，再比较结果。”
 
@@ -286,7 +286,7 @@ Wed Aug 26 12:50:07 PDT 2009 Cleaning staging area for FreeBSD/amd64 7.2-RELEASE
 # sh scripts/upload.sh amd64 7.2-RELEASE
 ```
 
->**注意**
+> **注意**
 >
 >若需要重新上传更新代码，可进入目标发行版的公共分发目录，修改**已上传**文件的属性：
 >
@@ -299,7 +299,7 @@ Wed Aug 26 12:50:07 PDT 2009 Cleaning staging area for FreeBSD/amd64 7.2-RELEASE
 
 在客户端 **/etc/freebsd-update.conf** 中修改 `KeyPrint` 与 `ServerName`，并按 FreeBSD 手册中 [FreeBSD 更新](https://docs.freebsd.org/en/books/handbook/cutting-edge/#updating-upgrading-freebsdupdate)一节的说明执行更新。
 
->**重要**
+> **重要**
 >
 >要让 FreeBSD 更新服务器正常工作，必须同时构建**当前**发行版与**目标**发行版的更新。判断发行版之间文件的差异需要这样做。例如把 FreeBSD 系统从 7.1-RELEASE 升级到 7.2-RELEASE 时，两个版本的更新都要构建并上传到你的分发服务器。
 
@@ -331,13 +331,13 @@ Wed Aug 26 12:50:07 PDT 2009 Cleaning staging area for FreeBSD/amd64 7.2-RELEASE
 % cd /usr/local/freebsd-update-server/patches/7.1-RELEASE/; mv bind.patch 7-SA-09:12.bind
 ```
 
->**注意**
+> **注意**
 >
 >运行补丁级别构建时，假定额定补丁均已就位。补丁构建会执行补丁目录中的全部补丁。
 >
 >任何构建都可以加入自定义补丁，编号用零或其他数字均可。
 
->**警告**
+> **警告**
 >
 >核实每一份补丁的真实性，由 FreeBSD 更新服务器的管理员自行采取适当措施。
 

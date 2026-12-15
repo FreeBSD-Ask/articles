@@ -36,7 +36,7 @@ add path 'lpt*' mode 0660 group cups
 add path 'usb/X.Y.Z' mode 0660 group cups
 ```
 
->**注意**
+> **注意**
 >
 >*X*、*Y*、*Z* 应替换为 **/dev/usb** 目录中与该打印机对应的目标 USB 设备。要确定正确的设备，可查看 [dmesg(8)](https://man.freebsd.org/cgi/man.cgi?query=dmesg&sektion=8&format=html) 的输出：其中 **ugenX.Y** 列出打印机设备，它是指向 **/dev/usb** 中某个 USB 设备的符号链接。
 

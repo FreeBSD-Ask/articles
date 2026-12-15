@@ -105,7 +105,7 @@ ifconfig_re0="inet 192.168.0.2/24"
 # make BASE=DIST
 ```
 
->**注意**
+> **注意**
 >
 >上述 `make` 必须在 mfsBSD 目录树的顶层目录（如 **~/mfsbsd-2.1/**）中运行。
 
@@ -180,13 +180,13 @@ mfsBSD 已成功启动，此时应该可以通过 [ssh(1)](https://man.freebsd.o
 
 完成后启动 [sysinstall(8)](https://man.freebsd.org/cgi/man.cgi?query=sysinstall&sektion=8&format=html)。在主菜单中选择 **Custom** 安装方式。选择 **Options** 并按 `Enter`。用方向键把光标移到 `Install Root` 项，按 `Space` 将其改为 **/mnt**。按 `Enter` 提交更改，再按 `q` 退出 **Options** 菜单。
 
->**警告**
+> **警告**
 >
 >请注意，这一步非常重要，若跳过这一步，`sysinstall` 将无法安装 FreeBSD。
 
 进入 **Distributions** 菜单，用方向键把光标移到 `Minimal`，按 `Space` 勾选。本文选用 Minimal 发行版是为了节省网络流量，因为系统本身将通过 ftp 安装。选择 `Exit` 退出该菜单。
 
->**注意**
+> **注意**
 >
 >**Partition** 与 **Label** 菜单会被跳过，此时它们已无用处。
 

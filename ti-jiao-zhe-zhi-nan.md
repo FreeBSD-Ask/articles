@@ -1,55 +1,49 @@
 # 提交者指南
 
-- 原文地址：[Committer's Guide](https://docs.freebsd.org/en/articles/committers-guide/)
+- 原文：[Committer's Guide](https://docs.freebsd.org/en/articles/committers-guide/)
 
 ## 摘要
 
-本文档为 FreeBSD 提交者社区提供信息。所有新的提交者在开始之前应该阅读本文档，现有的提交者也强烈建议定期回顾。
+面向 FreeBSD 提交者的入门资料，涵盖权限类型、Git 用法、提交规范、许可证与协作流程。
 
-几乎所有的 FreeBSD 开发者都有一个或多个代码库的提交权限。然而，也有一些开发者没有权限，文中某些内容同样适用于他们。（例如，有些人只有权限操作问题报告数据库。）有关更多信息，请参见[非提交者特定问题](https://docs.freebsd.org/en/articles/committers-guide/#non-committers)。
+## 1. 管理细节
 
-本文档也可能对希望了解 FreeBSD 项目运作方式的社区成员有所帮助。
+| 项目 | 内容 |
+| --- | --- |
+| 登录方式 | [ssh(1)](https://man.freebsd.org/cgi/man.cgi?query=ssh&sektion=1&format=html)，仅支持协议 2 |
+| 主 shell 主机 | `freefall.FreeBSD.org` |
+| 参考机器 | `ref*.FreeBSD.org`、`universe*.freeBSD.org`（另见 [FreeBSD 项目主机](https://www.FreeBSD.org/internal/machines/)） |
+| SMTP 主机 | `smtp.FreeBSD.org:587`（另见后文“SMTP 访问配置”一节） |
+| `src/` Git 仓库 | `ssh://git@gitrepo.FreeBSD.org/src.git` |
+| `doc/` Git 仓库 | `ssh://git@gitrepo.FreeBSD.org/doc.git` |
+| `ports/` Git 仓库 | `ssh://git@gitrepo.FreeBSD.org/ports.git` |
+| 内部邮件列表 | developers（正式名称为 all-developers）、doc-developers、doc-committers、ports-developers、ports-committers、src-developers、src-committers。（每个项目仓库都有自己的 -developers 与 -committers 邮件列表。这些列表的归档保存在 `freefall.FreeBSD.org` 上的 **/local/mail/repository-name-developers-archive** 与 **/local/mail/repository-name-committers-archive** 中。） |
+| Core 团队月度报告 | `FreeBSD.org` 集群上的 **/home/core/public/reports** |
+| Ports 管理团队月度报告 | `FreeBSD.org` 集群上的 **/home/portmgr/public/monthly-reports** |
+| 值得注意的 `src/` Git 分支 | `stable/n`（`n`-STABLE）、`main`（-CURRENT） |
 
+连接项目主机需要使用 [ssh(1)](https://man.freebsd.org/cgi/man.cgi?query=ssh&sektion=1&format=html)。更多信息见后文“SSH 快速入门指南”一节。
 
+实用链接：
 
-## 1. 管理详细信息
-
-| *登录方式*              | [ssh(1)](https://man.freebsd.org/cgi/man.cgi?query=ssh&sektion=1&format=html)，仅支持协议 2                                                                                                                                                                                                                                         |
-| ------------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| *主要 Shell 主机*       | `freefall.FreeBSD.org`                                                                                                                                                                                                                                                                                                        |
-| *参考机器*              | `ref*.FreeBSD.org`，`universe*.freeBSD.org`（请参见 [FreeBSD 项目主机](https://www.freebsd.org/internal/machines/)）                                                                                                                                                                                                                    |
-| *SMTP 主机*           | `smtp.FreeBSD.org:587`（请参见 [SMTP 访问设置](https://docs.freebsd.org/en/articles/committers-guide/#smtp-setup)）                                                                                                                                                                                                                    |
-| `src/` Git 仓库       | `ssh://git@gitrepo.FreeBSD.org/src.git`                                                                                                                                                                                                                                                                                       |
-| `doc/` Git 仓库       | `ssh://git@gitrepo.FreeBSD.org/doc.git`                                                                                                                                                                                                                                                                                       |
-| `ports/` Git 仓库     | `ssh://git@gitrepo.FreeBSD.org/ports.git`                                                                                                                                                                                                                                                                                     |
-| *内部邮件列表*            | developers（技术上称为 all-developers），doc-developers，doc-committers，ports-developers，ports-committers，src-developers，src-committers。（每个项目的仓库都有自己的 -developers 和 -committers 邮件列表。可以在 `freefall.FreeBSD.org` 的 **/local/mail/repository-name-developers-archive** 和 **/local/mail/repository-name-committers-archive** 中找到这些列表的归档。） |
-| *核心团队月度报告*          | `FreeBSD.org` 集群上的 **/home/core/public/reports**                                                                                                                                                                                                                                                                              |
-| *Ports 管理团队月度报告*    | `FreeBSD.org` 集群上的 **/home/portmgr/public/monthly-reports**                                                                                                                                                                                                                                                                   |
-| *重要的 `src/` Git 分支* | `stable/n`（`n`-STABLE），`main`（-CURRENT）                                                                                                                                                                                                                                                                                       |
-
-连接到项目主机需要使用 [ssh(1)](https://man.freebsd.org/cgi/man.cgi?query=ssh&sektion=1&format=html)。有关更多信息，请参见 [SSH 快速入门指南](https://docs.freebsd.org/en/articles/committers-guide/#ssh.guide)。
-
-有用的链接：
-
-- [FreeBSD 项目内部页面](https://www.freebsd.org/internal/)
-- [FreeBSD 项目主机](https://www.freebsd.org/internal/machines/)
-- [FreeBSD 项目管理组](https://www.freebsd.org/administration/)
+- [FreeBSD 项目内部页面](https://www.FreeBSD.org/internal/)
+- [FreeBSD 项目主机](https://www.FreeBSD.org/internal/machines/)
+- [FreeBSD 项目管理团队](https://www.FreeBSD.org/administration/)
 
 ## 2. FreeBSD 的 OpenPGP 密钥
 
-FreeBSD 项目使用符合 OpenPGP（*Pretty Good Privacy*）标准的加密密钥来验证提交者的身份。携带重要信息（如公钥）的消息可以使用 OpenPGP 密钥进行签名，以证明它们确实来自提交者。有关更多信息，请参见 [Michael Lucas 的《PGP 和 GPG：实用偏执的电子邮件》](https://nostarch.com/releases/pgp_release.pdf) 和 [维基百科上的 PGP 介绍](https://en.wikipedia.org/wiki/Pretty_Good_Privacy)。
-
+FreeBSD 项目使用符合 OpenPGP（*Pretty Good Privacy*）标准的加密密钥来验证提交者的身份。携带 SSH 公钥这类重要信息的邮件可以用 OpenPGP 密钥签名，以证明它们确实来自该提交者。更多信息见 Michael Lucas 所著的 [PGP & GPG: Email for the Practical Paranoid](https://nostarch.com/releases/pgp_release.pdf) 与 [Pretty Good Privacy](https://en.wikipedia.org/wiki/Pretty_Good_Privacy)。
 
 ### 2.1. 创建密钥
 
-可以使用现有的密钥，但应先通过 **documentation/tools/checkkey.sh** 检查。此时，确保密钥具有 FreeBSD 用户 ID。
+可以沿用已有的密钥，但应先用 **documentation/tools/checkkey.sh** 检查。这种情况下，请确保该密钥带有 FreeBSD 用户 ID。
 
-对于那些还没有 OpenPGP 密钥，或者需要新的密钥来符合 FreeBSD 安全要求的人，以下是如何生成一个密钥的步骤。
+对于还没有 OpenPGP 密钥，或需要新密钥以满足 FreeBSD 安全要求的人，下面演示如何生成。
 
-1. 安装 **security/gnupg**。在 **~/.gnupg/gpg.conf** 中输入以下内容，以设置签名和新密钥的最低默认首选项（有关更多详细信息，请参见 [GnuPG 选项文档](https://www.gnupg.org/documentation/manuals/gnupg/GPG-Options.html)）：
+1. 安装 **security/gnupg**。在 **~/.gnupg/gpg.conf** 中加入以下各行，为签名与新密钥的首选项设置最低可接受的默认值（详见 [GnuPG 选项文档](https://www.gnupg.org/documentation/manuals/gnupg/GPG-Options.html)）：
 
    ```sh
-   # 按优先顺序列出用于签名的首选算法（从强到弱）
+   # 用于签名的首选算法排序列表（从最强到最弱）
    personal-digest-preferences SHA512 SHA384 SHA256 SHA224
    # 新密钥的默认首选项
    default-preference-list SHA512 SHA384 SHA256 SHA224 AES256 CAMELLIA256 AES192 CAMELLIA192 AES CAMELLIA128 CAST5 BZIP2 ZLIB ZIP Uncompressed
@@ -71,7 +65,7 @@ FreeBSD 项目使用符合 OpenPGP（*Pretty Good Privacy*）标准的加密密�
       (4) RSA (sign only)
    Your selection? 1
    RSA keys may be between 1024 and 4096 bits long.
-   What keysize do you want? (2048) 2048 ①
+   What keysize do you want? (2048) 2048
    Requested keysize is 2048 bits
    Please specify how long the key should be valid.
    	 0 = key does not expire
@@ -79,12 +73,12 @@ FreeBSD 项目使用符合 OpenPGP（*Pretty Good Privacy*）标准的加密密�
          <n>w = key expires in n weeks
          <n>m = key expires in n months
          <n>y = key expires in n years
-   Key is valid for? (0) 3y ②
+   Key is valid for? (0) 3y
    Key expires at Wed Nov  4 17:20:20 2015 MST
    Is this correct? (y/N) y
    GnuPG needs to construct a user ID to identify your key.
 
-   Real name: Chucky Daemon ③
+   Real name: Chucky Daemon
    Email address: notreal@example.com
    Comment:
    You selected this USER-ID:
@@ -94,23 +88,25 @@ FreeBSD 项目使用符合 OpenPGP（*Pretty Good Privacy*）标准的加密密�
    You need a Passphrase to protect your secret key.
    ```
 
-- ① 2048 位密钥，三年有效期目前提供足够的保护（2022-10）。
-- ② 三年的密钥有效期足够短，以使得计算能力增强后不再使用过时的密钥，但又足够长，以减少密钥管理问题。
-- ③ 在此处使用真实姓名，最好与政府签发的 ID 上显示的姓名匹配，以便其他人更容易验证你的身份。在 `Comment` 部分可以输入一些帮助别人识别你的文字。
+上文输出中几处取值的说明：
 
-输入电子邮件地址后，会请求设置密码短语。创建安全密码短语的方法存在争议。为了避免建议一种单一的方式，以下是一些描述不同方法的链接：[https://world.std.com/~reinhold/diceware.html](https://world.std.com/~reinhold/diceware.html)，[https://www.iusmentis.com/security/passphrasefaq/](https://www.iusmentis.com/security/passphrasefaq/)，[https://xkcd.com/936/](https://xkcd.com/936/)，[https://en.wikipedia.org/wiki/Passphrase](https://en.wikipedia.org/wiki/Passphrase)。
+- `2048`：2048 位密钥配合三年有效期，在 2022 年 10 月时能提供足够的保护。
+- `3y`：三年的密钥寿命足以让因算力提升而变弱的密钥被淘汰，同时又足够长，可减少密钥管理上的麻烦。
+- `Real name`：此处填写你的真实姓名，最好与政府签发的身份证件上的姓名一致，便于他人核实你的身份。有助于他人识别你的信息可以填在 `Comment` 一栏。
 
-保护好私钥和密码短语。如果私钥或密码短语可能已被泄露或披露，请立即通知 [accounts@FreeBSD.org](mailto:accounts@FreeBSD.org) 并撤销密钥。
+输入电子邮件地址后，会要求输入口令。创建安全口令的方法众说纷纭。这里不推荐某一种做法，而是给出介绍各种方法的站点链接：https://world.std.com/~reinhold/diceware.html、https://www.iusmentis.com/security/passphrasefaq/、https://xkcd.com/936/、https://en.wikipedia.org/wiki/Passphrase。
 
-新密钥的提交步骤请参见[新提交者步骤](https://docs.freebsd.org/en/articles/committers-guide/#commit-steps)。
+请保护好私钥与口令。如果私钥或口令可能已经泄露或被他人获取，应立即通知 [accounts@FreeBSD.org](mailto:accounts@FreeBSD.org) 并吊销该密钥。
 
-## 3. Kerberos 和 LDAP Web 密码用于 FreeBSD 集群
+提交新密钥的步骤见后文“新提交者操作步骤”一节。
 
-FreeBSD 集群需要 Kerberos 密码来访问某些服务。由于 LDAP 在集群中代理 Kerberos，Kerberos 密码也作为 LDAP Web 密码。一些需要此密码的服务包括：
+## 3. FreeBSD 集群的 Kerberos 与 LDAP Web 密码
+
+访问 FreeBSD 集群的某些服务需要 Kerberos 密码。该密码同时充当 LDAP Web 密码，因为集群中的 LDAP 会把认证请求代理给 Kerberos。需要此密码的服务包括：
 
 - [Bugzilla](https://bugs.freebsd.org/bugzilla)
 
-要在 FreeBSD 集群中创建一个新的 Kerberos 账户，或使用随机密码生成器重置现有账户的 Kerberos 密码：
+要在 FreeBSD 集群中新建 Kerberos 账户，或使用随机密码生成器重置已有账户的 Kerberos 密码：
 
 ```sh
 % ssh kpasswd.freebsd.org
@@ -118,9 +114,9 @@ FreeBSD 集群需要 Kerberos 密码来访问某些服务。由于 LDAP 在集�
 
 > **注意**
 >
->必须从 FreeBSD.org 集群外部的机器执行此操作。
+>此操作必须在 FreeBSD.org 集群之外的机器上执行。
 
-也可以通过登录 `freefall.FreeBSD.org` 并运行以下命令手动设置 Kerberos 密码：
+也可以登录 `freefall.FreeBSD.org` 后手动设置 Kerberos 密码：
 
 ```sh
 % kpasswd
@@ -128,147 +124,152 @@ FreeBSD 集群需要 Kerberos 密码来访问某些服务。由于 LDAP 在集�
 
 > **注意**
 >
-> 如果之前未使用过 FreeBSD.org 集群的 Kerberos 认证服务，则会显示 `Client unknown` 错误。此错误意味着必须先使用上面显示的 `ssh kpasswd.freebsd.org` 方法初始化 Kerberos 账户。
+>如果此前从未使用过 FreeBSD.org 集群中需要 Kerberos 认证的服务，会显示 `Client unknown`。该错误表示必须先用上文介绍的 `ssh kpasswd.freebsd.org` 方式初始化 Kerberos 账户。
 
 ## 4. 提交权限类型
 
-FreeBSD 仓库包含多个组件，这些组件合并后支持基本操作系统源代码、文档、第三方应用 Port 基础设施和各种维护的工具。当分配 FreeBSD 提交权限时，会指定可以使用该权限的树区域。通常，权限所在的区域反映了谁授权分配该提交权限。以后可能会添加额外的权限区域：当这种情况发生时，提交者应遵循该区域的正常提交权限分配程序，向相关实体寻求批准，并可能在该区域获得一段时间的导师支持。
+FreeBSD 仓库由若干部分组成，它们共同支撑基础操作系统源代码、文档、第三方应用 Ports 基础设施以及各种受维护的工具。分配 FreeBSD 提交权限时，会指明该权限可用于代码树的哪些区域。通常，与某项权限关联的区域反映了是谁批准了这项提交权限的分配。之后还可能追加新的授权区域：出现这种情况时，提交者应针对该代码树区域遵循常规的提交权限分配流程，向相应的负责机构申请批准，并可能需要在一段时间内由该区域的导师指导。
 
-| *提交者类型* | *负责*     | *树区域组件*             |
-| ------- | -------- | ------------------- |
-| src     | srcmgr@  | src/                |
-| doc     | doceng@  | doc/，ports/，src/ 文档 |
-| ports   | portmgr@ | ports/              |
+在“授权区域”这一概念出现之前分配的提交权限，可能适用于代码树的许多部分。然而，常识要求：此前未在某个代码树区域工作过的提交者，应在提交前申请评审、向相应的负责方申请批准，和/或与导师合作。由于代码维护规则因代码树区域而异，这样做既有利于在陌生区域工作的提交者，也有利于在该代码树上工作的其他人。
 
-在开发区域权限概念之前分配的提交权限可能适用于树的许多部分。然而，常识表明，提交者如果未曾在某个区域工作过，应在提交前寻求审查，向适当的责任方寻求批准，并/或与导师合作。由于不同区域的代码维护规则不同，这既有助于提交者在不熟悉的区域工作，也有助于树上的其他人。
+无论工作发生在代码树的哪个区域，都鼓励提交者把为工作申请评审作为常规开发流程的一部分。
 
-鼓励提交者在开发过程中寻求审查，无论工作发生在哪个区域。
+### 4.1. 在其他代码树中活动的策略
 
-### 4.1. 提交者在其他树区域活动的政策
+提交者在本职区域之外工作时，应当依靠良好的判断力。[跨仓库提交策略](https://www.freebsd.org/internal/cross-repo-commits/) 描述了整体框架。以下准则适用：
 
-- 所有提交者都可以修改 **src/share/misc/committers-*.dot**，**src/usr.bin/calendar/calendars/calendar.freebsd** 和 **ports/astro/xearth/files**。
-- doc 提交者可以在没有 src 提交者批准的情况下提交文档更改，例如手册页、README 文件、fortune 数据库、日历文件以及注释修复，前提是提交时遵循正常的审查和管理程序。
-- 所有提交者都可以在拥有适当权限的非导师提交者批准的情况下对一切其他区域进行更改。导师提交者可以提供 `Reviewed by` 但不能提供 `Approved by`。
-- 提交者可以通过通常的流程获得附加的权限，寻找导师并由导师向 core、doceng 或 portmgr 提交提案，获批后将被加入到 `access` 并进入正常的导师期，在此期间会持续提供 `Approved by`。
+#### 4.1.1. 一般准则
 
-#### 4.1.1. 文档隐式（普遍）批准
+以下改动不需要目标仓库中提交者的评审或批准：
 
-某些类型的修复被文档工程团队（[doceng@FreeBSD.org](mailto:doceng@FreeBSD.org)）授予了“普遍批准”，允许所有提交者修复这些类别的问题，而不需要文档提交者的批准或审查。
+- 所有提交者都可以修改 **src/share/misc/committers-\*.dot**、**src/usr.bin/calendar/calendars/calendar.freebsd** 与 **ports/astro/xearth/files**。
+- 所有提交者都可以提交 **src** 中文件上的文档改动，例如手册页、README、fortune 数据库、日历文件以及注释修正，但须遵循提交的一般注意事项。
+- 明显的琐碎修正——拼写错误、失效链接及类似的简单更正——任何提交者都可以提交到任何仓库（另见后文“文档的隐式（一揽子）批准”一节）。
+- 如果你最近引入了易于解决的构建中断，可以直接修复；不过对于任何非琐碎的问题，回滚并做完整评审通常更好。
 
-普遍批准适用于以下类型的修复：
+#### 4.1.2. 非显而易见的改动
 
-- 错别字
-- 微小修复
-  诸如标点、URL、日期、路径和文件名的错误信息等常见错误，这些错误可能使读者困惑。
+对于本节所述之外的改动，提交者应向目标仓库中持有相应权限的提交者申请评审。拿不准时就申请评审，即使你在该仓库已有提交权限。务必测试构建并试运行，或阅读受改动影响的文件。
 
-多年来，某些隐式批准已经在文档树中获得。这些最常见的情况包括：
+#### 4.1.3. 获取额外的提交权限
 
-- 更改 **documentation/content/en/books/porters-handbook/versions/_index.adoc**
-  [__FreeBSD_version 值（Porter's Handbook）](https://docs.freebsd.org/en/books/porters-handbook/versions/)，主要用于 src 提交者。
-- 更改 **doc/shared/contrib-additional.adoc**
-  [Additional FreeBSD Contributors](https://docs.freebsd.org/en/articles/contributors/#contrib-additional) 维护。
-- 所有 [新提交者步骤](https://docs.freebsd.org/en/articles/committers-guide/#commit-steps)，文档相关。
-- 安全通告；错误通告；发布；
-  由安全官团队 [security-officer@FreeBSD.org](mailto:security-officer@FreeBSD.org) 和发布工程团队 [re@FreeBSD.org](mailto:re@FreeBSD.org) 使用。
-- 更改 **website/content/en/donations/donors.adoc**
-  用于捐赠联络办公室 [donations@FreeBSD.org](mailto:donations@FreeBSD.org)。
+提交者可以按常规流程获取额外权限：找到一位导师，由导师视情况向 srcmgr、doceng 或 portmgr 推荐。
 
-在提交前，必须进行构建测试；有关更多信息，请参见 [FreeBSD 文档项目初学者指南](https://docs.freebsd.org/en/books/fdp-primer/) 中的“概述”和“FreeBSD 文档构建过程”部分。
+#### 4.1.4. 文档的隐式（一揽子）批准
+
+某些类型的修正拥有 `doceng` 团队的“一揽子批准”，任何提交者都可以在 doc 代码树的任何部分修复这类问题。如果作者没有 doc 提交权限，这些修正也不需要 doc 提交者的批准或评审。
+
+一揽子批准适用于以下类型的修正：
+
+- 拼写错误
+- 琐碎修正：标点、URL、日期、路径与文件名中的过时或错误信息，以及其他可能使读者困惑的常见错误。
+
+多年来，doc 代码树中也曾给过一些隐式批准。下面列出最常见的情况：
+
+- **documentation/content/en/books/porters-handbook/versions/_index.adoc** 的改动：主要是 src 提交者在维护 [FreeBSD_version 取值（Porter's Handbook）](https://docs.freebsd.org/en/books/porters-handbook/versions/)。
+- **doc/shared/contrib-additional.adoc** 的改动：维护[其他 FreeBSD 贡献者](https://docs.freebsd.org/en/articles/contributors/#contrib-additional)。
+- “新提交者操作步骤”一节中与 doc 相关的内容。
+- 安全公告、勘误通知与发布公告：由安全官（Security Officer）与发布工程（Release Engineering）团队使用。
+- **website/content/en/donations/donors.adoc** 的改动：由捐赠团队使用。
+
+提交前必须做构建测试；详见 [FreeBSD 新贡献者文档项目入门](https://docs.freebsd.org/en/books/fdp-primer/) 中“概述”与“FreeBSD 文档构建流程”两节。
 
 ## 5. Git 入门
 
 ### 5.1. Git 基础
 
-当搜索 “Git Primer” 时，会出现很多优秀的资源。Daniel Miessler 的 [A git primer](https://danielmiessler.com/study/git/) 和 Willie Willus 的 [Git - Quick Primer](https://gist.github.com/williewillus/068e9a8543de3a7ef80adb2938657b6b) 都是很好的概述。Git 书籍虽然更长一些，但也非常完整：[https://git-scm.com/book/en/v2](https://git-scm.com/book/en/v2)。如果你需要关于 Git 的常见问题和陷阱的指导，可以参考这个网站 [https://dangitgit.com/](https://dangitgit.com/)。最后，一篇面向计算机科学家的 [Git 介绍](https://eagain.net/articles/git-for-computer-scientists/) 也对一些人解释 Git 的世界观有所帮助。
+搜索“Git Primer”会得到不少不错的入门材料。Daniel Miessler 的 [A git primer](https://danielmiessler.com/study/git/) 与 Willie Willus 的 [Git - Quick Primer](https://gist.github.com/williewillus/068e9a8543de3a7ef80adb2938657b6b) 都是很好的概览。Git 官方书籍内容完整，但篇幅长得多：https://git-scm.com/book/en/v2。另有网站 https://dangitgit.com/ 汇总 Git 常见的坑与陷阱，需要时可依其指导修复问题。最后，一篇[面向计算机科学专业读者的介绍](https://eagain.net/articles/git-for-computer-scientists/)在解释 Git 的世界观方面对不少人很有帮助。
 
-本文档假设你已经阅读过这些内容，并尽量不重复基础知识（尽管会简要介绍）。
+本文假定你已读过上述材料，并尽量不赘述基础内容（但仍会简要涉及）。
 
 ### 5.2. Git 简明入门
 
-这份入门指南的范围比旧的 Subversion 入门指南小，但应该涵盖基本的操作。
+这份入门材料的范围不及旧的 Subversion 入门材料，但应当覆盖基础内容。
 
-#### 5.2.1. 范围
+#### 5.2.1. 适用范围
 
-如果你想下载 FreeBSD，编译源代码，并通过这种方式保持更新，那么这份指南适合你。它涵盖了获取源代码、更新源代码、二分搜索，并简要讲解如何处理一些本地更改。它主要覆盖基础内容，并在需要时提供深入学习的好指引。当读者觉得基础内容不足时，其他部分的指南会涉及更高级的贡献主题。
+如果你想下载 FreeBSD、从源码编译并以此方式保持更新，这份材料正适合你。它涵盖获取源码、更新源码、二分查找，并简要涉及如何处理少量本地改动。它只讲基础，并尽量给出深入材料的指引，供读者在基础不足时参考。本指南的其他章节涵盖与参与项目贡献有关的进阶主题。
 
-本节的目标是突出 Git 中跟踪源代码所需的功能。假设你对 Git 有基本了解。互联网上有许多 Git 入门资料，但 [Git 书籍](https://git-scm.com/book/en/v2) 提供了较为全面的介绍。
+本节的目标是点明跟踪源码所需的那些 Git 功能。这些内容假设读者对 Git 有基本了解。网上有大量 Git 入门材料，但 [Git Book](https://git-scm.com/book/en/v2) 讲解得比较好。
 
 #### 5.2.2. 开发者入门
 
-本节介绍了提交者如何推送开发者或贡献者的提交。
+本节说明提交者（committer）如何获得读写权限，以推送来自开发者或贡献者的提交。
 
 ##### 5.2.2.1. 日常使用
 
 > **注意**
 >
->以下示例中，替换 `${repo}` 为所需的 FreeBSD 仓库名称：`doc`、`ports` 或 `src`。
+> 下例中请把 `${repo}` 替换为所需的 FreeBSD 仓库名：`doc`、`ports` 或 `src`。
 
 - 克隆仓库：
 
-  ```sh
-  % git clone -o freebsd --config remote.freebsd.fetch='+refs/notes/*:refs/notes/*' https://git.freebsd.org/${repo}.git
-  ```
+   ```sh
+   % git clone -o freebsd --config remote.freebsd.fetch='+refs/notes/*:refs/notes/*' https://git.freebsd.org/${repo}.git
+   ```
 
-  然后你应该会看到官方镜像作为远程源：
+  此后你的远端应当指向官方镜像：
 
-  ```sh
-  % git remote -v
-  freebsd  https://git.freebsd.org/${repo}.git (fetch)
-  freebsd  https://git.freebsd.org/${repo}.git (push)
-  ```
+   ```sh
+   % git remote -v
+   freebsd  https://git.freebsd.org/${repo}.git (fetch)
+   freebsd  https://git.freebsd.org/${repo}.git (push)
+   ```
 
-- 配置 FreeBSD 提交者数据：
-  在 `repo.freebsd.org` 上的提交钩子会检查 `Commit` 字段是否与 FreeBSD.org 上的提交者信息匹配。最简单的方式是通过执行 **/usr/local/bin/gen-gitconfig.sh** 脚本获取推荐的配置：
+- 配置 FreeBSD 提交者信息：
 
-  ```sh
-  % gen-gitconfig.sh
-  [...]
-  % git config user.name (your name in gecos)
-  % git config user.email (your login)@FreeBSD.org
-  ```
+  repo.freebsd.org 上的提交钩子会检查“Commit”字段是否与该提交者在 FreeBSD.org 的信息一致。取得推荐配置最简单的办法是在 freefall 上执行 **/usr/local/bin/gen-gitconfig.sh** 脚本：
+
+   ```sh
+   % gen-gitconfig.sh
+   [...]
+   % git config user.name (your name in gecos)
+   % git config user.email (your login)@FreeBSD.org
+   ```
 
 - 设置推送 URL：
 
-  ```sh
-  % git remote set-url --push freebsd git@gitrepo.freebsd.org:${repo}.git
-  ```
+   ```sh
+   % git remote set-url --push freebsd git@gitrepo.freebsd.org:${repo}.git
+   ```
 
-  然后你应该会看到分开的 fetch 和 push URL，这是最有效的配置：
+  此后抓取与推送使用不同的 URL，这是最高效的配置：
 
-  ```sh
-  % git remote -v
-  freebsd  https://git.freebsd.org/${repo}.git (fetch)
-  freebsd  git@gitrepo.freebsd.org:${repo}.git (push)
-  ```
+   ```sh
+   % git remote -v
+   freebsd  https://git.freebsd.org/${repo}.git (fetch)
+   freebsd  git@gitrepo.freebsd.org:${repo}.git (push)
+   ```
 
-  再次注意，`gitrepo.freebsd.org` 已被规范化为 `repo.freebsd.org`。
+  再次提醒，`gitrepo.freebsd.org` 已被规范化为 `repo.freebsd.org`。
 
-- 安装提交消息模板钩子：
-  对于 doc 仓库：
+- 安装提交信息模板钩子：
 
-  ```sh
-  % cd .git/hooks
-  % ln -s ../../.hooks/prepare-commit-msg
-  ```
+  doc 仓库：
 
-  对于 ports 仓库：
+   ```sh
+   % cd .git/hooks
+   % ln -s ../../.hooks/prepare-commit-msg
+   ```
 
-  ```sh
-  % git config --add core.hooksPath .hooks
-  ```
+  ports 仓库：
 
-  对于 src 仓库：
+   ```sh
+   % git config --add core.hooksPath .hooks
+   ```
 
-  ```sh
-  % cd .git/hooks
-  % ln -s ../../tools/tools/git/hooks/prepare-commit-msg
-  ```
+  src 仓库：
 
-##### 5.2.2.2. `admin` 分支
+   ```sh
+   % cd .git/hooks
+   % ln -s ../../tools/tools/git/hooks/prepare-commit-msg
+   ```
 
-`access` 和 `mentors` 文件存储在每个仓库的孤立分支 `internal/admin` 中。
+##### 5.2.2.2. “admin”分支
 
-以下是如何将 `internal/admin` 分支检出到本地名为 `admin` 的分支的示例：
+每个仓库中的 `access` 与 `mentors` 文件存放在一个孤立分支 `internal/admin` 上。
+
+下例演示如何把 `internal/admin` 分支检出为名为 `admin` 的本地分支：
 
 ```sh
 % git config --add remote.freebsd.fetch '+refs/internal/*:refs/internal/*'
@@ -276,79 +277,81 @@ FreeBSD 仓库包含多个组件，这些组件合并后支持基本操作系统
 % git checkout -b admin internal/admin
 ```
 
-或者，你可以为 `admin` 分支添加一个工作树：
+另一种做法是为 `admin` 分支添加工作树：
 
 ```sh
 git worktree add -b admin ../${repo}-admin internal/admin
 ```
 
-要在 Web 上浏览 `internal/admin` 分支：[https://cgit.freebsd.org/${repo}/log/?h=internal/admin](https://cgit.freebsd.org/${repo}/log/?h=internal/admin)
+在 Web 上浏览 `internal/admin` 分支：
 
-推送时，指定完整的 refspec：
+`https://cgit.freebsd.org/${repo}/log/?h=internal/admin`
+
+推送时需指定完整的 refspec：
 
 ```sh
 git push freebsd HEAD:refs/internal/admin
 ```
 
-#### 5.2.3. 保持与 FreeBSD src 树同步
+#### 5.2.3. 与 FreeBSD src 树保持同步
 
-第一步：克隆树。此操作将下载整个树。下载有两种方式。大多数人会选择对仓库进行深度克隆。但是，有时你可能希望进行浅克隆。
+第一步：克隆源码树。这会下载整棵树。下载方式有两种：多数人需要完整克隆（deep clone）仓库；但有时你可能只想浅克隆（shallow clone）。
 
-##### 5.2.3.1. 分支名称
+##### 5.2.3.1. 分支名
 
 FreeBSD-CURRENT 使用 `main` 分支。
 
 `main` 是默认分支。
 
-对于 FreeBSD-STABLE，分支名称包括 `stable/12` 和 `stable/13`。
+对 FreeBSD-STABLE，分支名包括 `stable/{rel-latest-major}` 与 `stable/{rel-legacy-major}`。
 
-对于 FreeBSD-RELEASE，发布工程分支名称包括 `releng/12.4` 和 `releng/13.2`。
+对 FreeBSD-RELEASE，发布工程分支名包括 `releng/{rel-latest}` 与 `releng/{rel-legacy}`。
 
-[https://www.freebsd.org/releng/](https://www.freebsd.org/releng/) 上显示：
+https://www.freebsd.org/releng/ 显示：
 
-- `main` 和 `stable/⋯` 分支是开放的
-- `releng/⋯` 分支在发布标签时会被冻结。
+- 开放的 `main` 与 `stable/⋯` 分支；
+- `releng/⋯` 分支，每个分支在打上发布标签后即冻结。
 
 示例：
 
-- 在 [releng/13.1](https://cgit.freebsd.org/src/log/?h=releng/13.1) 分支上标记 [release/13.1.0](https://cgit.freebsd.org/src/tag/?h=release/13.1.0)
-- 在 [releng/13.2](https://cgit.freebsd.org/src/log/?h=releng/13.2) 分支上标记 [release/13.2.0](https://cgit.freebsd.org/src/tag/?h=release/13.2.0)。
+- 标签 [release/{rel-latest}.0](https://cgit.freebsd.org/src/tag/?h=release/{rel-latest}.0) 位于 [releng/{rel-latest}](https://cgit.freebsd.org/src/log/?h=releng/{rel-latest}) 分支上；
+- 标签 [release/{rel-legacy}.0](https://cgit.freebsd.org/src/tag/?h=release/{rel-legacy}.0) 位于 [releng/{rel-legacy}](https://cgit.freebsd.org/src/log/?h=releng/{rel-legacy}) 分支上。
 
 ##### 5.2.3.2. 仓库
 
-请参见 [管理详情](https://docs.freebsd.org/en/articles/committers-guide/#admin) 获取最新的 FreeBSD 源代码获取地址。`$URL` 可以从该页面获取。
+关于获取 FreeBSD 源码的最新信息，参见本指南的“管理细节”一节。下文的 `$URL` 可从那页取得。
 
-注意：该项目不使用子模块，因为子模块与我们的工作流程和开发模型不太契合。如何跟踪第三方应用程序的变化在其他地方有讨论，通常对普通用户来说并不重要。
+注意：本项目不使用子模块，因为它与我们的工作流程和开发模式契合度很差。第三方应用变更的跟踪方式在别处讨论，通常与普通用户关系不大。
 
-##### 5.2.3.3. 深度克隆
+##### 5.2.3.3. 完整克隆
 
-深度克隆会拉取整个树，以及所有历史和分支。这是最容易操作的方式。它还允许你使用 Git 的 worktree 功能，将所有活跃分支签出到不同的目录，但只有一个仓库副本。
+完整克隆会拉取整棵树以及全部历史与分支，操作最简单。它还让你能用 Git 的工作树功能把所有活动分支检出到各自目录，而仓库只有一份副本。
 
 ```sh
 % git clone -o freebsd $URL -b branch [<directory>]
 ```
 
-— 这将创建一个深度克隆。`branch` 应该是前面列出的分支之一。如果没有指定 `branch`，将使用默认分支 (`main`)。如果没有指定 `<directory>`，新目录的名称将与仓库的名称（**doc**、**ports** 或 **src**）匹配。
+上述命令会创建完整克隆。`branch` 应取上一节列出的分支之一。若未指定 `branch`，则使用默认分支（`main`）。若未指定 `<directory>`，新目录名将与仓库名相同（**doc**、**ports** 或 **src**）。
 
-如果你对历史感兴趣，计划进行本地更改，或者计划在多个分支上工作，那么你会需要一个深度克隆。它也是最容易保持更新的方式。如果你对历史有兴趣，但只在一个分支上工作并且空间有限，你还可以使用 `--single-branch` 仅下载一个分支（尽管一些合并提交将不会引用已合并的分支，这对某些关注详细历史的用户可能很重要）。
+如果你关心历史、打算做本地改动，或计划同时在多个分支上工作，就需要完整克隆；它也是最容易保持更新的做法。若你关心历史但只在一个分支上工作且磁盘空间紧张，也可以用 `--single-branch` 只下载该分支（不过有些合并提交不会引用被合并的分支，这对关注详细历史版本的少数用户可能很重要）。
 
 ##### 5.2.3.4. 浅克隆
 
-浅克隆仅复制当前的代码，而不会下载历史。这在你需要构建特定版本的 FreeBSD 时非常有用，或者当你刚开始并计划全面跟踪树时。你还可以使用它来限制历史版本的数量。然而，下面会提到这种方法的一个重要限制。
+浅克隆只复制最新的代码，几乎不含历史。当你需要构建 FreeBSD 的某个特定修订，或刚开始接触并计划日后更完整地跟踪该树时，它很有用。你也可以用它把历史限制在若干修订之内。不过这种做法有一个重要限制，见下文。
 
 ```sh
 % git clone -o freebsd -b branch --depth 1 $URL [dir]
 ```
 
-这将克隆仓库，但只包含最新版本，其余历史不会下载。如果你之后改变主意，可以使用 `git fetch --unshallow` 来获取旧的历史。
+这条命令克隆仓库，但仓库中只有最新版本，其余历史不会下载。若日后改变主意，可执行 `git fetch --unshallow` 取得旧历史。
 
 > **警告**
 >
->当你进行浅克隆时，`uname` 输出中将不会显示提交计数。这可能使得在发布安全公告时，判断系统是否需要更新变得更困难。
+> 做浅克隆会使 `uname` 输出中丢失提交计数。当发布安全公告时，这会让你更难判断系统是否需要更新。
 
 ##### 5.2.3.5. 构建
 
-下载完成后，构建过程按照手册中的描述进行，例如：
+下载之后，按手册所述进行构建，例如：
 
 ```sh
 % cd src
@@ -358,33 +361,33 @@ FreeBSD-CURRENT 使用 `main` 分支。
 % make installworld
 ```
 
-因此，这里不再深入讨论。
+因此这里不再深入展开。
 
-如果你想构建自定义内核，FreeBSD 手册中的 [内核配置部分](https://docs.freebsd.org/en/books/handbook/#kernelconfig) 建议在 **sys/${ARCH}/conf** 下创建一个文件 MYKERNEL，针对 GENERIC 进行修改。为了让 Git 忽略 MYKERNEL，可以将它添加到 `.git/info/exclude`。
+若要构建定制内核，FreeBSD 手册的[内核配置一节](https://docs.freebsd.org/en/books/handbook/kernelconfig/#kernelconfig)建议在 **sys/${ARCH}/conf** 下创建 MYKERNEL 文件，写入相对 GENERIC 的改动。要让 Git 忽略 MYKERNEL，可将其加入 **.git/info/exclude**。
 
 ##### 5.2.3.6. 更新
 
-更新两种类型的树使用相同的命令。这会拉取自上次更新以来的所有修改。
+更新两种克隆方式得到的树使用相同的命令。它会拉入自上次更新以来的所有修订。
 
 ```sh
 % git pull --ff-only
 ```
 
-这将更新树。在 Git 中，"fast forward" 合并是指仅需要设置新的分支指针，而不需要重新创建提交。通过始终执行快速前进合并/拉取，你将确保拥有 FreeBSD 树的准确副本。如果你希望维护本地补丁，这一点非常重要。
+上述命令会更新该树。在 Git 中，“快进”（fast forward）合并只需移动分支指针，无需重建提交。始终采用快进合并或拉取，可确保你拥有 FreeBSD 树的一份精确副本。若你要维护本地补丁，这一点很重要。
 
-见下文如何管理本地更改。最简单的方法是使用 `--autostash` 选项与 `git pull` 命令一起使用，但也有更复杂的选项可用。
+本地改动的管理方法见下文。最简单的做法是在 `git pull` 命令上使用 `--autostash`，但也有更精细的选项。
 
 #### 5.2.4. 选择特定版本
 
-在 Git 中，`git checkout` 用于检出分支和特定版本。Git 的版本是长哈希值，而不是顺序编号。
+在 Git 中，`git checkout` 既能检出分支，也能检出特定版本。Git 的版本是长哈希值，而非顺序编号。
 
-当你检出特定版本时，只需在命令行中指定你想要的哈希值（`git log` 命令可以帮助你决定要选择哪个哈希值）：
+检出特定版本时，只需在命令行指定想要的哈希（`git log` 命令可帮助你确定该用哪个哈希）：
 
-```
+```sh
 % git checkout 08b8197a74
 ```
 
-然后你就会检出该版本。你将看到类似如下的消息：
+该版本即被检出。你会看到类似下面的提示：
 
 ```sh
 Note: checking out '08b8197a742a96964d2924391bf9fdfeb788865d'.
@@ -401,29 +404,29 @@ do so (now or later) by using -b with the checkout command again. Example:
 HEAD is now at 08b8197a742a hook gpiokeys.4 to the build
 ```
 
-其中最后一行是由你检出的哈希值生成的，提交消息的第一行来自该版本的提交。哈希值可以缩写为最短的唯一长度。Git 本身对于显示的数字长度并不一致。
+其中最后一行由你正在检出的哈希与该修订提交信息的第一行生成。哈希可缩写到最短唯一长度。Git 自身在显示位数上并不一致。
 
-#### 5.2.5. 二分查找（Bisect）
+#### 5.2.5. 二分查找
 
-有时，事情出了问题。最后一个版本工作正常，但你刚刚更新的版本不行。开发人员可能会要求你通过二分查找来追踪是哪个提交导致了回归问题。
+有时会出问题：上一版本正常，刚更新到的版本却不行。开发者可能请你对该问题做二分查找，以定位引入回归的提交。
 
-Git 通过强大的 `git bisect` 命令使得二分查找变得容易。以下是如何使用它的简要概述。你可以查看 [https://www.metaltoad.com/blog/beginners-guide-git-bisect-process-elimination](https://www.metaltoad.com/blog/beginners-guide-git-bisect-process-elimination) 或 [https://git-scm.com/docs/git-bisect](https://git-scm.com/docs/git-bisect) 获取更多详细信息。`git bisect` 手册页面非常适合描述可能出错的情况，如何处理无法构建的版本，何时使用除 'good' 和 'bad' 之外的术语等，这里不再涉及。
+Git 通过强大的 `git bisect` 命令让二分查找变得容易。下面简要说明用法。更多细节可参阅 [Beginner's Guide to Git Bisect](https://www.metaltoad.com/blog/beginners-guide-git-bisect-process-elimination) 或 [git-bisect 文档](https://git-scm.com/docs/git-bisect)。man 手册页 git-bisect 很好地说明了可能出错的情况、版本无法构建时怎么办、想用“good”“bad”以外的术语时怎么办等，这些此处都不涉及。
 
-`git bisect start --first-parent` 将开始二分查找过程。接下来，你需要告诉 Git 要遍历的版本范围。`git bisect good XXXXXX` 会告诉它工作版本，`git bisect bad XXXXX` 会告诉它坏版本。坏版本通常是 HEAD（即你当前检出的版本）。好的版本是你上次检出的版本。`--first-parent` 参数是必需的，以确保后续的 `git bisect` 命令不会试图检出缺少完整 FreeBSD 源代码树的供应商分支。
+`git bisect start --first-parent` 会启动二分查找过程。接着需要告诉它要遍历的范围：`git bisect good XXXXXX` 指定可用的版本，`git bisect bad XXXXX` 指定有问题的版本。有问题的版本几乎总是 HEAD（表示当前检出内容的特殊标签），可用的版本则是你上次检出的那个。`--first-parent` 参数是必需的，这样后续 `git bisect` 命令才不会去检出缺少完整 FreeBSD 源码树的第三方分支。
 
 > **技巧**
 >
-> 如果你想知道上次检出的版本，可以使用
+> 若想知道上次检出的是哪个版本，应使用 `git reflog`：
 >
->```sh
->5ef0bd68b515 (HEAD -> main, freebsd/main, freebsd/HEAD) HEAD@{0}: pull --ff-only: Fast-forward
->a8163e165c5b (upstream/main) HEAD@{1}: checkout: moving from b6fb97efb682994f59b21fe4efb3fcfc0e5b9eeb to main
->...
->```
+> ```sh
+> 5ef0bd68b515 (HEAD -> main, freebsd/main, freebsd/HEAD) HEAD@{0}: pull --ff-only: Fast-forward
+> a8163e165c5b (upstream/main) HEAD@{1}: checkout: moving from b6fb97efb682994f59b21fe4efb3fcfc0e5b9eeb to main
+> ...
+> ```
 >
->显示我将工作树移动到 `main` 分支（a816…），然后从上游更新（到 5ef0…）。在这种情况下，坏版本是 HEAD（或 5ef0bd68b515），好版本是 a8163e165c5b。正如你从输出中看到的，`HEAD@{1}` 通常也有效，但如果在更新后做了其他操作再发现需要进行二分查找时，它并不总是可靠的。
+> 上例显示我把工作树移到 `main` 分支（a816...），然后从上游更新（到 5ef0...）。此例中有问题的版本是 HEAD（即 5ef0bd68b515），可用版本是 a8163e165c5b。从输出可见，HEAD@{1} 通常也有效，但如果你在更新之后、发现需要二分查找之前又对 Git 树做了其他操作，它就不一定可靠了。
 
-首先设置“好”版本，然后设置“坏”版本（尽管顺序无关紧要）。当你设置坏版本时，它会提供有关过程的统计信息：
+先设定“可用”版本，再设定有问题的版本（顺序并无影响）。设定有问题的版本时，它会给出过程统计：
 
 ```sh
 % git bisect start --first-parent
@@ -433,17 +436,17 @@ Bisecting: 1722 revisions left to test after this (roughly 11 steps)
 [c427b3158fd8225f6afc09e7e6f62326f9e4de7e] Fixup r361997 by balancing parens.  Duh.
 ```
 
-然后，你需要构建并安装该版本。如果它是好的，输入 `git bisect good`；如果它是坏的，输入 `git bisect bad`。如果该版本无法编译，输入 `git bisect skip`。每一步之后你都会看到类似的消息。完成后，将坏版本报告给开发人员（或自己修复 bug 并提交补丁）。`git bisect reset` 会结束该过程，并将你带回到你开始的地方（通常是 `main` 的顶端）。同样，`git bisect` 手册（如上所述）是处理错误或特殊情况时的良好资源。
+然后构建并安装该版本。若正常就输入 `git bisect good`，否则输入 `git bisect bad`。若该版本无法编译，输入 `git bisect skip`。每一步之后你都会看到类似上面的提示。完成后，把有问题的版本报告给开发者（或自行修复并发送补丁）。`git bisect reset` 会结束该过程并回到起点（通常是 `main` 的顶端）。再次提醒，上文链接的 git-bisect 手册在出错或遇到特殊情况时是很好的参考。
 
-#### 5.2.6. 使用 GnuPG 签名提交、标签和推送
+#### 5.2.6. 使用 GnuPG 为提交、标签与推送签名
 
-Git 知道如何签名提交、标签和推送。当你签名 Git 提交或标签时，你可以证明提交的代码来自你，并且在传输过程中没有被更改。你还可以证明是你提交了代码，而不是别人。
+Git 支持对提交、标签与推送签名。为 Git 提交或标签签名后，你可以证明所提交的代码来自你本人，且在传输过程中未被改动；也可以证明提交代码的是你而非他人。
 
-关于签名提交和标签的更详细文档可以在 [Git Tools - Signing Your Work](https://git-scm.com/book/en/v2/Git-Tools-Signing-Your-Work) 章节中找到。
+关于为提交与标签签名的更详细文档，见 Git 书中的 [Git Tools - Signing Your Work](https://git-scm.com/book/en/v2/Git-Tools-Signing-Your-Work) 一章。
 
-签名推送的原因可以在 [引入此功能的提交](https://github.com/git/git/commit/a85b377d0419a9dfaca8af2320cc33b051cbed04) 中找到。
+推送签名背后的理由见[引入该功能的提交](https://github.com/git/git/commit/a85b377d0419a9dfaca8af2320cc33b051cbed04)。
 
-最好的方法是告诉 Git，你总是希望签名提交、标签和推送。你可以通过设置以下几个配置变量来实现：
+最好的做法是直接告诉 Git，你始终希望对提交、标签与推送签名。设置几个配置变量即可：
 
 ```sh
 % git config --add user.signingKey LONG-KEY-ID
@@ -454,79 +457,79 @@ Git 知道如何签名提交、标签和推送。当你签名 Git 提交或标�
 
 > **注意**
 >
-> 为了避免可能的冲突，确保给 Git 提供一个长密钥 ID。你可以通过以下命令获得长 ID：`gpg --list-secret-keys --keyid-format LONG`。
+> 为避免可能的冲突，请确保传给 Git 的是长密钥 ID。可用 `gpg --list-secret-keys --keyid-format LONG` 取得长 ID。
 
 > **技巧**
 >
-> 如果要使用特定的子密钥，而不让 GnuPG 解析为主密钥，可以在密钥后加上 `!`。例如，要使用子密钥 `DEADBEEF` 进行加密，使用 `DEADBEEF!`。
+> 若要使用特定子密钥，而不让 GnuPG 把子密钥解析为主密钥，可在密钥后附加 `!`。例如，要对子密钥 `DEADBEEF` 加密，使用 `DEADBEEF!`。
 
-#### 5.2.6.1. 验证签名
+##### 5.2.6.1. 验证签名
 
-提交签名可以通过运行 `git verify-commit <commit hash>` 或 `git log --show-signature` 来验证。
+可运行 `git verify-commit <commit hash>` 或 `git log --show-signature` 验证提交签名。
 
-标签签名可以通过 `git verify-tag <tag name>` 或 `git tag -v <tag name>` 来验证。
+可用 `git verify-tag <tag name>` 或 `git tag -v <tag name>` 验证标签签名。
 
-#### 5.2.7. Ports 考虑事项
+#### 5.2.7. Ports 相关注意事项
 
-ports 树的操作方式相同，分支名称不同，且仓库的位置也不同。
+Ports 树的工作方式相同，只是分支名不同、仓库位置不同。
 
-用于浏览器的 cgit 仓库 Web 界面位于 [https://cgit.FreeBSD.org/ports/](https://cgit.FreeBSD.org/ports/)。生产 Git 仓库位于 [https://git.FreeBSD.org/ports.git](https://git.FreeBSD.org/ports.git) 和 ssh://anongit@git.FreeBSD.org/ports.git（或 `anongit@git.FreeBSD.org:ports.git`）。
+供浏览器使用的 cgit 仓库 Web 界面位于 https://cgit.FreeBSD.org/ports/。生产 Git 仓库位于 https://git.FreeBSD.org/ports.git 与 `ssh://anongit@git.FreeBSD.org/ports.git`（或 `anongit@git.FreeBSD.org:ports.git`）。
 
-GitHub 上也有一个镜像，查看 [外部镜像](https://docs.freebsd.org/en/books/handbook/mirrors/#mirrors) 以了解概况。*最新*分支是 `main`。*季度*分支命名为 `yyyyQn`，其中 `yyyy` 为年份，`n` 为季度。
+GitHub 上还有镜像，概览见 FreeBSD 手册的[外部镜像](https://docs.freebsd.org/en/books/handbook/mirrors/#mirrors)一节。*最新*分支为 `main`。*季度*分支命名为 `yyyyQn`，其中 `yyyy` 为年份、`n` 为季度序号。
 
 ##### 5.2.7.1. 提交信息格式
 
-在 ports 仓库中，有一个钩子帮助你编写提交信息，位于 [.hooks/prepare-commit-message](https://cgit.freebsd.org/ports/tree/.hooks/prepare-commit-msg)。你可以通过运行 `git config --add core.hooksPath .hooks` 来启用它。
+ports 仓库中有一个钩子，可帮助你按 **.hooks/prepare-commit-message** 的格式撰写提交信息。运行 `git config --add core.hooksPath .hooks` 即可启用。
 
-提交信息应格式化如下：
+要点是提交信息应按以下格式书写：
 
 ```sh
-category/port: 总结。
+category/port: Summary.
 
-描述你为什么做成这些修改。
+Description of why the changes where made.
 
-PR:      12345
+PR:	    12345
 ```
 
 > **重要**
 >
-> 第一行是提交的主题，包含了更改的 port 以及提交的总结。它应该包含 50 个字符或更少。
+> 第一行是提交的主题，包含改动了哪个 port 以及本次提交的摘要。该行应不超过 50 个字符。
 >
->提交信息的其余部分应该在 72 个字符的边界处换行。
+> 主题与提交信息其余部分之间应有一个空行。
 >
->应该有一个空行将它与提交信息的其余部分分开。
+> 提交信息的其余部分应在 72 个字符处换行。
 >
->如果有任何元数据字段，它们应该与提交信息之间有另一个空行，以便容易区分。
+> 若还有元数据字段，应再加一个空行，以便与提交信息正文明显区分。
 
-#### 5.2.8. 管理本地更改
+#### 5.2.8. 管理本地改动
 
-本节讨论跟踪本地更改。如果你没有本地更改，可以跳过本节。
+本节讨论如何跟踪本地改动。若你没有本地改动，可跳过本节。
 
-重要的一点是：所有的更改在推送之前都是本地的。与 Subversion 不同，Git 使用的是分布式模型。对于用户而言，大多数操作几乎没有区别。然而，如果你有本地更改，你可以使用相同的工具来管理它们，就像你使用相同的工具来拉取 FreeBSD 的更改一样。所有你尚未推送的更改都是本地的，可以轻松修改（如 `git rebase`，稍后会讨论）。
+有一点对以下所有方法都很重要：在推送之前，所有改动都是本地的。与 Subversion 不同，Git 采用分布式模型。对用户而言，多数情况下两者差别很小。不过，如果你有本地改动，可以用与从 FreeBSD 拉取改动相同的工具来管理它们。所有未推送的改动都是本地的，可以随意修改（下文的 `git rebase` 就是做这件事）。
 
-##### 5.2.8.1. 保留本地更改
+##### 5.2.8.1. 保留本地改动
 
-保留本地更改（尤其是微小更改）最简单的方法是使用 `git stash`。在最简单的形式下，你可以使用 `git stash` 来记录更改（这会将它们推送到暂存栈）。大多数人使用它来在更新树之前保存更改。然后，他们使用 `git stash apply` 将它们重新应用到树上。stash 是一个更改栈，可以通过 `git stash list` 查看。更多细节可以参考 `git-stash` 手册页 ([https://git-scm.com/docs/git-stash](https://git-scm.com/docs/git-stash))。
+保留本地改动（尤其是琐碎的改动）最简单的方式是用 `git stash`。最简单的用法是用 `git stash` 记录改动（把它们压入 stash 栈）。多数人在按前文所述更新源码树之前用它保存改动，之后用 `git stash apply` 把它们重新应用到树中。stash 是一个改动栈，可用 `git stash list` 查看。细节见 git-stash 手册页（https://git-scm.com/docs/git-stash）。
 
-这种方法适用于你对树所做的小改动。当你有一些不那么微小的更改时，最好还是保留一个本地分支并进行 rebase。`git stash` 也与 `git pull` 命令集成：只需在命令行上添加 `--autostash` 即可。
+该方法适合对源码树做微小调整。若改动不那么琐碎，保留本地分支并变基通常更好。stash 也已集成进 `git pull` 命令：在命令行加上 `--autostash` 即可。
 
 ##### 5.2.8.2. 保留本地分支
 
-与 Subversion 不同，Git 保留本地分支更为简便。在 Subversion 中，你需要合并提交并解决冲突。虽然这可以管理，但可能导致历史记录变得复杂，在上游提交时可能困难重重，或者如果你需要重新创建该过程时也很麻烦。Git 也允许合并，存在相同的问题。这是管理分支的一种方式，但它的灵活性最差。
+用 Git 保留本地分支比 Subversion 容易得多。在 Subversion 中，你需要合并该提交并解决冲突。这虽然可行，但可能产生错综复杂的历史，日后需要时难以推入上游，或难以复现。Git 也允许合并，问题同样存在。这是管理分支的一种方式，但灵活性最差。
 
-除了合并，Git 还支持“变基”的概念，这可以避免这些问题。`git rebase` 命令会将一个分支的所有提交重新播放到父分支的新位置。我们将覆盖使用它时最常见的场景。
+除合并外，Git 还支持“变基”（rebase）的概念，可避免这些问题。`git rebase` 命令会把分支上的所有提交在父分支上较新的位置重放一遍。下面介绍使用它时最常见的场景。
 
 ###### 5.2.8.2.1. 创建分支
 
-假设你想对 FreeBSD 的 `ls` 命令做一个更改，让它永远不显示颜色。做这个更改有很多原因，但我们用这个作为示例。FreeBSD 的 `ls` 命令会时不时地更新，你需要应对这些变化。幸运的是，使用 Git rebase 通常是自动完成的。
+假设你想修改 FreeBSD 的 ls 命令，让它永远不再输出颜色。这样做的理由很多，本例仅以此为基础。FreeBSD 的 ls 命令会不时变动，你需要应对这些变动。幸运的是，用 Git 变基通常是自动的。
 
 ```sh
 % cd src
 % git checkout main
 % git checkout -b no-color-ls
 % cd bin/ls
-% vi ls.c     # 进行更改
-% git diff    # 查看更改
+% vi ls.c     # 在此处改出所需修改
+% git diff    # 查看改动
 diff --git a/bin/ls/ls.c b/bin/ls/ls.c
 index 7378268867ef..cfc3f4342531 100644
 --- a/bin/ls/ls.c
@@ -539,15 +542,15 @@ index 7378268867ef..cfc3f4342531 100644
  #ifdef COLORLS
  #include <termcap.h>
  #include <signal.h>
-% # 这些更改看起来不错，进行提交...
+% # 这些看起来没问题，可以提交了……
 % git commit ls.c
 ```
 
-提交会让你进入编辑器描述你所做的更改。完成后，你就有了一个 **本地** 分支。按照手册中的说明，像往常一样构建并安装它。Git 与其他版本控制系统的不同之处在于，你必须显式告诉它哪些文件需要提交。我在提交命令行上选择了文件，但你也可以使用 `git add` 来进行提交，许多更深入的教程会涉及到这一点。
+提交时编辑器会弹出，供你描述所做的改动。填写完成后，你就拥有了 Git 仓库中自己的**本地**分支。按手册的说明像平常那样构建并安装。Git 与其他版本控制系统的不同之处在于，你必须显式告诉它要提交哪些文件。我选择在提交命令行中指定，你也可以用 `git add`，许多更深入的教程都有介绍。
 
-###### 5.2.8.2.2. 更新时
+###### 5.2.8.2.2. 该更新了
 
-当需要引入新版本时，操作几乎与没有分支时一样。你会像上面那样更新，但在更新之前会有一个额外的命令，在更新后也有一个额外的命令。以下假设你从未修改过树。开始 rebase 操作时，必须确保树是干净的（Git 要求如此）。
+到了引入新版本的时候，做法与没有本地分支时几乎相同。你按前文所述更新，只是更新前多一条命令，更新后也多一条。以下假设你从一棵未修改的树开始。开始变基操作时源码树必须干净（Git 要求如此）。
 
 ```sh
 % git checkout main
@@ -555,13 +558,13 @@ index 7378268867ef..cfc3f4342531 100644
 % git rebase -i main no-color-ls
 ```
 
-这会打开一个编辑器，列出所有提交。对于这个示例，不要做任何更改。这通常是在更新基线时所做的（尽管你也可以使用 Git rebase 命令来整理分支中的提交）。
+这会打开一个编辑器，列出其中的所有提交。本例中完全不要改动它。更新基线时通常就是这样做（不过你也用 `git rebase` 命令整理分支中的提交）。
 
-完成上述操作后，你需要将 ls.c 文件中的提交从旧版本的 FreeBSD 移动到新版本中。
+完成上述步骤后，你需要把与 ls.c 相关的提交从旧版 FreeBSD 移到新版之上。
 
-有时会出现合并冲突。这是正常的，不用恐慌。你只需像处理任何其他合并冲突一样处理它们。为了简化起见，我将描述一个可能出现的常见问题。完整的处理方式可以在本节末尾找到。
+有时会出现合并冲突。这没关系，不必慌张，按处理其他任何合并冲突的方式处理即可。为简明起见，这里只描述一种常见问题，本节末尾给出了完整处理的参考。
 
-假设包括文件发生了变化，且进行了一个彻底的转换，改用了 terminfo，并且选项名称发生了变化。当你更新时，可能会看到如下内容：
+假设上游对 include 做了激进改动，转向 terminfo，同时还改了选项名。更新时你可能会看到类似下面的内容：
 
 ```sh
 Auto-merging bin/ls/ls.c
@@ -574,10 +577,12 @@ To abort and get back to the state before "git rebase", run "git rebase --abort"
 Could not apply 646e0f9cda11... no color ls
 ```
 
-这看起来可能很吓人。如果你打开编辑器，你会看到这是一个典型的三方合并冲突解决方法，你可能已经熟悉了来自其他源代码管理系统的冲突处理（其余的 ls.c 被省略）：
+这看起来挺吓人。
+
+打开编辑器，你会看到这是常见的三方合并冲突处理，与其他源码管理系统中的情形类似（省略 ls.c 的其余部分）：
 
 ```sh
-<<<<<<< HEAD
+ <<<<<<< HEAD
  #ifdef COLORLS_NEW
  #include <terminfo.h>
  =======
@@ -585,110 +590,105 @@ Could not apply 646e0f9cda11... no color ls
  #ifdef COLORLS
  #include <termcap.h>
  >>>>>>> 646e0f9cda11... no color ls
-....
 ```
 
 新代码在前，你的代码在后。
 
-正确的修复方法是：在 `#ifdef` 之前添加 `#undef COLORLS_NEW`，然后删除旧的更改：
-
-
+正确的修法是：在 `#ifdef` 之前加上 `#undef COLORLS_NEW`，然后删除旧改动：
 
 ```sh
 #undef COLORLS_NEW
 #ifdef COLORLS_NEW
 #include <terminfo.h>
-....
 ```
 
-保存文件后，rebase 操作被中断，因此你需要完成它：
+保存文件。
 
-
+变基被中断，因此需要完成它：
 
 ```sh
 % git add ls.c
 % git rebase --continue
-....
 ```
 
-这告诉 Git `ls.c` 已经修复，继续进行 rebase 操作。如果有冲突，你会被带入编辑器来更新提交信息。如果提交信息仍然准确，只需退出编辑器。
+这告诉 Git，ls.c 已修好，可以继续变基操作。由于出现过冲突，你会被带入编辑器，以便必要时更新提交信息。若提交信息仍然准确，直接退出编辑器即可。
 
-如果你在 rebase 时遇到困难，不用恐慌。运行 `git rebase --abort` 会将你带回到干净的状态。重要的是，开始时树必须是未修改的。顺便说一句，前面提到的 `git reflog` 在这里非常有用，因为它会列出所有（中间）提交，你可以查看或检查它们，或进行 cherry-pick。
+变基过程中若卡住，不必慌张。`git rebase --abort` 会带你回到干净状态。不过，从一棵未修改的树开始很重要。顺带一提，前文提到的 `git reflog` 在这里很有用，它列出了所有（中间）提交，你可以查看、检视或拣选。
 
-有关此主题的更多信息，参考 [https://www.freecodecamp.org/news/the-ultimate-guide-to-git-merge-and-git-rebase/](https://www.freecodecamp.org/news/the-ultimate-guide-to-git-merge-and-git-rebase/)，它提供了相当全面的介绍。对于偶尔出现但本指南中未涉及的问题，它是一个很好的资源。
+关于该主题，[这篇文章](https://www.freecodecamp.org/news/the-ultimate-guide-to-git-merge-and-git-rebase/)作了相当详尽的讨论，是处理偶发但过于冷僻问题的好资料。
 
-##### 5.2.8.3. 切换到另一个 FreeBSD 分支
+##### 5.2.8.3. 切换到其他 FreeBSD 分支
 
-如果你希望从 `stable/12` 切换到当前分支。如果你有一个深度克隆，以下命令即可：
+若想从 `stable/{rel-latest-major}` 切换到 current 分支，且你用的是完整克隆，下面的命令就够了：
 
 ```sh
 % git checkout main
-% # 在此构建并安装...
+% # 在此处构建并安装……
 ```
 
-但是，如果你有本地分支，则有一两个注意事项。首先，`rebase` 会重写历史，因此你可能需要采取措施保存它。其次，切换分支通常会导致更多的冲突。如果我们假设上述示例相对于 `stable/12`，然后切换到 `main`，我建议执行以下操作：
+但若你有本地分支，则有一两点需要注意。第一，变基会重写历史，因此你大概需要设法保存它。第二，跨分支切换往往带来更多冲突。假设上例是相对 `stable/{rel-latest-major}` 的，那么要移到 `main`，我建议如下操作：
 
 ```sh
 % git checkout no-color-ls
-% git checkout -b no-color-ls-stable-12   # 为该分支创建另一个名称
-% git rebase -i stable/12 no-color-ls --onto main
+% git checkout -b no-color-ls-stable-{rel-latest-major}   # 为该分支另建一个名字
+% git rebase -i stable/{rel-latest-major} no-color-ls --onto main
 ```
 
-上述操作会执行以下步骤：首先检出 `no-color-ls` 分支。然后创建一个新名称（`no-color-ls-stable-12`），以防你需要返回它。接着，你将进行 `rebase`，并将其应用到 `main` 分支上。这会查找所有当前 `no-color-ls` 分支中的提交（直到与 `stable/12` 分支合并的地方），然后将它们重新应用到 `main` 分支上，从而在 `main` 分支上创建一个新的 `no-color-ls` 分支（这就是为什么我让你创建一个占位名称）。
+上述命令先检出 no-color-ls，再为它另建一个名字（`no-color-ls-stable-{rel-latest-major}`），以备需要回到原处。然后把它变基到 `main` 分支上。这会找出当前 no-color-ls 分支上的所有提交（回溯到它与 `stable/{rel-latest-major}` 分支的交汇点），再把它们重放到 `main` 分支上，在那里生成新的 no-color-ls 分支（这就是我让你先建一个占位名字的原因）。
 
-### 5.3. MFC（从当前合并）流程
+### 5.3. MFC（Merge From Current）流程
 
-#### 5.3.1. 概述
+#### 5.3.1. 摘要
 
-MFC 工作流可以总结为 `git cherry-pick -x` 加 `git commit --amend` 来调整提交信息。对于多个提交，使用 `git rebase -i` 将它们压缩到一起并编辑提交信息。
+MFC 流程可以概括为 `git cherry-pick -x` 加上 `git commit --amend` 以调整提交信息。若有多个提交，用 `git rebase -i` 把它们压缩到一起并编辑提交信息。
 
-#### 5.3.2. 单个提交 MFC
+#### 5.3.2. 单提交 MFC
 
 ```sh
-% git checkout stable/X
+% git checkout stable/{rel-latest-major}
 % git cherry-pick -x $HASH --edit
 ```
 
-对于 MFC 提交，例如供应商导入，你需要为 cherry-pick 操作指定一个父提交。通常情况下，这将是你从中进行 cherry-pick 的分支的“第一个父”：
+对于 MFC 提交，例如第三方导入，需要为拣选指定一个父提交。通常取你从中拣选的分支的“第一个父提交”，即：
 
 ```sh
-% git checkout stable/X
+% git checkout stable/{rel-latest-major}
 % git cherry-pick -x $HASH -m 1 --edit
 ```
 
-如果出现问题，你需要通过 `git cherry-pick --abort` 中止 cherry-pick 操作，或者修复问题后执行 `git cherry-pick --continue`。
+若出问题，要么用 `git cherry-pick --abort` 中止拣选，要么修好之后执行 `git cherry-pick --continue`。
 
-完成 cherry-pick 后，使用 `git push` 推送。如果由于提交竞争失败而导致错误，使用 `git pull --rebase` 并重新尝试推送。
+拣选完成后，用 `git push` 推送。若因提交竞争而报错，先执行 `git pull --rebase`，然后重新推送。
 
 #### 5.3.3. MFC 到 RELENG 分支
 
-向需要批准的分支执行 MFC 时需要更加小心。无论是典型的合并操作还是特殊的直接提交，过程相同：
+向需要审批的分支做 MFC 要多加小心。无论是常规合并还是例外的直接提交，流程相同。
 
-- 首先将合并或直接提交到适当的 `stable/X` 分支，然后再合并到 `releng/X.Y` 分支。
-- 使用 `stable/X` 分支中的哈希值执行 MFC 到 `releng/X.Y` 分支。
-- 在提交信息中保留两个 "cherry picked from" 行。
-- 在编辑器中确保添加 `Approved by:` 行。
+- 先合并或直接提交到相应的 `stable/X` 分支，再合并到 `releng/X.Y` 分支。
+- 向 `releng/X.Y` 分支做 MFC 时，使用 `stable/X` 分支中的哈希。
+- 在提交信息中保留两行“cherry picked from”。
+- 在编辑器中务必加上 `Approved by:` 一行。
 
 ```sh
-% git checkout releng/13.0
+% git checkout releng/{rel-latest-next}
 % git cherry-pick -x $HASH --edit
 ```
 
-如果忘记添加 `Approved by:` 行，可以通过 `git commit --amend` 编辑提交信息，然后再推送更改。
+若忘了加 `Approved by:` 一行，可在推送前用 `git commit --amend` 编辑提交信息。
 
-#### 5.3.4. 多个提交 MFC
+#### 5.3.4. 多提交 MFC
 
 ```sh
 % git checkout -b tmp-branch stable/X
 % for h in $HASH_LIST; do git cherry-pick -x $h; done
 % git rebase -i stable/X
-# 将每个提交（除了第一个）标记为 'squash'
-# 如果需要，更新提交信息以反映所有提交的元素。
-# 确保保留 "cherry picked from" 行。
+# 把第一个之后的每个提交标记为“squash”
+# 必要时更新提交信息，以反映该提交的所有要素。
+# 务必保留“cherry picked from”各行。
 % git push freebsd HEAD:stable/X
 ```
 
-如果由于提交竞争失败而导致推送失败，执行 rebase 并重新尝试：
+若推送因提交竞争而失败，先变基再重试：
 
 ```sh
 % git checkout stable/X
@@ -698,115 +698,115 @@ MFC 工作流可以总结为 `git cherry-pick -x` 加 `git commit --amend` 来�
 % git push freebsd HEAD:stable/X
 ```
 
-MFC 完成后，你可以删除临时分支：
+MFC 完成后，可以删除临时分支：
 
 ```sh
 % git checkout stable/X
 % git branch -d tmp-branch
 ```
 
-#### 5.3.5. MFC 供应商导入
+#### 5.3.5. MFC 第三方导入
 
-供应商导入是唯一会在 `main` 分支中创建合并提交的操作。将合并提交 cherry-pick 到 `stable/XX` 时会遇到额外的困难，因为合并提交有两个父提交。通常，你会希望选择第一个父提交的差异，因为它是与 `main` 的差异（尽管也可能有一些例外）。
+第三方导入是源码树中唯一会在 `main` 分支上产生合并提交的东西。把合并提交拣选到 stable/XX 会额外带来一个困难：合并提交有两个父提交。通常你要的是第一个父提交的差异，因为那才是相对 `main` 的差异（可能有少数例外）。
 
 ```sh
 % git cherry-pick -x -m 1 $HASH
 ```
 
-通常这就是你需要的命令。这将告诉 cherry-pick 应用正确的差异。
+通常就是你要的命令。它会告诉 cherry-pick 应用正确的差异。
 
-有一些情况（希望是少数）可能是 `main` 分支被转换脚本反向合并了。如果是这种情况（虽然我们还没有遇到过这种情况），你应该将上述命令中的 `-m 1` 改为 `-m 2`，以获取正确的父提交。操作如下：
+在少数（但愿罕见的）情况下，转换脚本可能把 `main` 分支反向合并了。若真如此（目前尚未发现），就把上面的 `-m 1` 改成 `-m 2` 以取正确的父提交。执行：
 
 ```sh
 % git cherry-pick --abort
 % git cherry-pick -x -m 2 $HASH
 ```
 
-`--abort` 会清理第一次失败的尝试。
+即可。`--abort` 会清理失败的那次尝试。
 
-#### 5.3.6. 重新执行 MFC
+#### 5.3.6. 重做 MFC
 
-如果执行了 MFC 操作并且结果非常糟糕，你希望重新开始，最简单的方式是使用 `git reset --hard`，如下所示：
+若做了 MFC 之后彻底出错并想重来，最简单的办法是用 `git reset --hard`：
 
 ```sh
-% git reset --hard freebsd/stable/12
+% git reset --hard freebsd/stable/{rel-latest-major}
 ```
 
-不过，如果你希望保留某些提交，而舍弃其他提交，使用 `git rebase -i` 更为合适。
+不过，如果你有想保留的修订，也有不想保留的，用 `git rebase -i` 更好。
 
-#### 5.3.7. MFC 时的注意事项
+#### 5.3.7. 做 MFC 时的考量
 
-在将源代码提交到 stable 和 releng 分支时，我们有以下目标：
+把源码改动提交到 stable 与 releng 分支时，我们有以下目标：
 
-- 清晰地区分直接提交与从其他分支合并的提交。
-- 避免在 stable 和 releng 分支中引入已知的破坏性更改。
-- 允许开发者确定哪些更改已经从一个分支合并到另一个分支，哪些没有。
+- 清楚区分直接提交与从其他分支落地的提交。
+- 避免把已知的破坏引入 stable 与 releng 分支。
+- 让开发者能判断哪些改动已在分支间落地、哪些尚未落地。
 
-在 Subversion 中，我们使用以下做法来实现这些目标：
+使用 Subversion 时，我们靠以下做法实现这些目标：
 
-- 使用 `MFC` 和 `MFS` 标签来标记从其他分支合并的提交。
-- 在合并更改时，将修复提交压缩到主要提交中。
-- 记录合并信息，以便 `svn mergeinfo --show-revs` 可以工作。
+- 用 `MFC` 与 `MFS` 标签标记从其他分支合并改动的提交。
+- 合并改动时把修补性提交压缩进主提交。
+- 记录 mergeinfo，使 `svn mergeinfo --show-revs` 可用。
 
-在 Git 中，我们需要采用不同的策略来实现相同的目标。本文件旨在定义在使用 Git 合并源代码提交时的最佳实践，以实现这些目标。一般来说，我们更倾向于使用 Git 的原生支持来实现这些目标，而不是强制执行基于 Subversion 模型的做法。
+使用 Git 时，我们需要用不同的策略来实现这些目标。本文旨在定义使用 Git 合并源码提交时达成这些目标的最佳实践。总体而言，我们力求借助 Git 原生支持来达成目标，而非强制沿用基于 Subversion 模式的做法。
 
-一项通用说明：由于 Git 与 Subversion 存在技术差异，我们将不会在 stable 或 releng 分支中使用 Git“合并提交”（通过 `git merge` 创建的提交）。相反，当本文件提到“合并提交”时，它指的是最初在 `main` 分支上创建的提交，并通过某种方式使用 `git cherry-pick` 被复制或“落地”到 stable 分支，或者从 stable 分支复制到 releng 分支的提交。
+一点总体说明：由于与 Git 的技术差异，我们不会在 stable 或 releng 分支上使用 Git 的“合并提交”（由 `git merge` 生成）。本文所说的“合并提交”，指的是最初提交到 `main`、之后被复制或“落地”到 stable 分支的提交，或用某种形式的 `git cherry-pick` 从 stable 分支复制到 releng 分支的提交。
 
-#### 5.3.8. 查找合适的哈希以进行 MFC
+#### 5.3.8. 查找可 MFC 的哈希
 
-Git 提供了内建支持，使用 `git cherry` 和 `git log --cherry` 命令。这些命令比较提交的原始差异（但不比较其他元数据，如日志消息），以确定两个提交是否相同。当每个提交从 `main` 分支单独合并到稳定分支时，这些命令非常有效，但如果从 `main` 分支合并多个提交并将它们合并为一个提交到稳定分支时，这种方法就会失效。为了绕过这些困难，项目广泛使用 `git cherry-pick -x` 保留所有行，并且正在开发自动化工具以利用这一点。
+Git 通过 `git cherry` 与 `git log --cherry` 命令提供了一定的内建支持。这两个命令比较提交的原始差异（而不比较日志信息等其他元数据），以判断两个提交是否相同。当 `main` 上的每个提交都以单个提交的形式落地到 stable 分支时，这种方法效果很好；但如果 `main` 上的多个提交被压缩成 stable 分支上的单个提交，它就会失效。项目大量使用 `git cherry-pick -x` 并保留所有相关行来绕开这些困难，同时正在开发自动化工具以利用这一点。
 
-#### 5.3.9. 提交消息标准
+#### 5.3.9. 提交信息规范
 
 ##### 5.3.9.1. 标记 MFC
 
-项目采用了以下标记 MFC 的做法：
+项目采用以下做法标记 MFC：
 
-- 使用 `git cherry-pick` 的 `-x` 标志。这会在提交消息中添加一行，包含合并时原始提交的哈希。由于这是 Git 直接添加的，提交者在合并时不需要手动编辑提交日志。
+- 在 `git cherry-pick` 中使用 `-x` 选项。合并时，它会在提交信息中加上一行，包含原提交的哈希。由于该行由 Git 直接添加，提交者无需在合并时手动编辑提交日志。
 
-当合并多个提交时，保留所有的 `cherry picked from` 行。
+合并多个提交时，保留所有“cherry picked from”行。
 
-##### 5.3.9.2. 是否修剪元数据？
+##### 5.3.9.2. 是否裁剪元数据？
 
-在 Subversion（甚至 CVS）中，并未清晰记录如何为 MFC 提交格式化日志消息中的元数据。应该保留原始提交的元数据不变，还是应该修改以反映 MFC 提交本身的信息？
+使用 Subversion（乃至 CVS）时，有一处从未明确记录：MFC 提交的日志信息中元数据应如何格式化。是原样保留原提交的元数据，还是修改它来反映 MFC 提交本身的信息？
 
-历史做法有所不同，尽管某些差异与字段有关。例如，涉及 PR 的 MFC 通常会在 MFC 中包含 PR 字段，以便将 MFC 提交包含在 bug 跟踪器的审核历史中。其他字段则不太明确。例如，Phabricator 显示的是最后一个提交与评审标签相关的 diff，因此如果在 MFC 中包含 Phabricator URL，会替换主提交为已落地的提交。审查人列表也不明确。如果审查人批准了对 `main` 的更改，这是否意味着他们也批准了 MFC 提交？如果是完全相同的代码或者仅做了微小修改，那么答案可能是肯定的。但对于更复杂的修改来说，这显然不成立。即使代码完全相同，若提交没有冲突但引入了 ABI 更改，审查人可能会因为 ABI 改变而批准 `main` 提交，但可能不会批准相同的提交。对此，必须根据具体情况做出判断，直到能够就清晰的指南达成一致。
+历史上的做法并不统一，部分差异还因字段而异。例如，与 PR 相关的 MFC 通常会在 MFC 中带上 PR 字段，以便 MFC 提交出现在缺陷跟踪系统的审计记录中。其他字段则不那么明确。例如，Phabricator 会显示最后标记到某次审查的提交的差异，因此带上 Phabricator URL 会让落地后的提交取代主提交。审查者列表同样不明确：若某审查者批准了 `main` 上的改动，是否意味着他批准了 MFC 提交？仅在代码完全相同、或只有琐碎改写时成立吗？对于更大幅度的改写显然不成立。即便代码完全相同，若该提交不冲突却引入了 ABI 变化呢？审查者可能因 ABI 破坏而认可某个 `main` 上的提交，但未必同意原样合并同一提交。在达成明确准则之前，只能靠个人最佳判断。
 
-对于由 re@ 管理的 MFC，增加了新的元数据字段，如 `Approved by` 标签，用于批准的提交。这些新元数据必须通过 `git commit --amend` 或类似命令添加，在原始提交经过审核和批准后添加。我们也可能希望将一些元数据字段保留在 MFC 提交中，比如 Phabricator URL，以便将来由 re@ 使用。
+对由 re@ 管理的 MFC，会新增元数据字段，例如已批准提交的 Approved by 标签。这些新元数据必须在原提交通过审查和批准之后，用 `git commit --amend` 或类似方式添加。我们可能还希望在 MFC 提交中保留某些元数据字段（如 Phabricator URL），供 re@ 日后使用。
 
-保留现有元数据提供了一种非常简单的工作流。开发者使用 `git cherry-pick -x`，无需编辑日志消息。
+保留现有元数据的工作流程非常简单：开发者使用 `git cherry-pick -x`，无需编辑日志信息。
 
-如果我们选择调整 MFC 中的元数据，开发者将需要显式地通过使用 `git cherry-pick --edit` 或 `git commit --amend` 来编辑日志消息。然而，与 SVN 相比，至少现有的提交消息可以预先填充，并且可以在不重新输入整个提交消息的情况下添加或删除元数据字段。
+反之，如果选择调整 MFC 中的元数据，开发者就必须通过 `git cherry-pick --edit` 或 `git commit --amend` 显式编辑日志信息。不过与 svn 相比，至少现有提交信息可以预填，增删元数据字段时无需重新输入整条提交信息。
 
-总的来说，开发者可能需要为非平凡的 MFC 提交整理其提交消息。
+归根结底，对于不那么简单的 MFC，开发者大概需要自行整理提交信息。
 
-### 5.4. 使用 Git 进行供应商导入
+### 5.4. 使用 Git 做第三方导入
 
-本节详细介绍了使用 Git 进行供应商导入的过程。
+本节详细介绍使用 Git 做第三方导入的流程。
 
 #### 5.4.1. 分支命名约定
 
-所有供应商分支和标签都以 `vendor/` 开头。这些分支和标签默认是可见的。
+所有第三方分支与标签都以 `vendor/` 开头。这些分支与标签默认可见。
 
 > **注意**
 >
-> 本章遵循的约定是，`freebsd` 为官方 FreeBSD Git 仓库的源名称。如果你使用不同的约定，请在以下示例中将 `freebsd` 替换为你使用的名称。
+> 本章沿用这样的约定：`freebsd` 这个 origin 是 FreeBSD 官方 Git 仓库的 origin 名。若你使用其他约定，请在下例中以你实际使用的名字替换 `freebsd`。
 
-我们将以更新 NetBSD 的 mtree 为例，说明其在我们树中的供应商分支。该供应商分支为 `vendor/NetBSD/mtree`。
+我们以一个位于我们源码树中的 NetBSD mtree 的更新为例。它对应的第三方分支是 `vendor/NetBSD/mtree`。
 
-#### 5.4.2. 更新旧的供应商导入
+#### 5.4.2. 更新旧的第三方导入
 
-供应商树通常只包含适合 FreeBSD 的第三方软件子集。这些树通常比 FreeBSD 树要小得多。因此，Git 工作树非常小且快速，且是推荐使用的方法。确保所选目录（例如 `../mtree`）尚不存在。
+第三方树通常只包含适合 FreeBSD 的那部分第三方软件，与 FreeBSD 树相比往往很小。因此 Git 工作树也相当小且快，是推荐做法。请确保下文选用的目录（**../mtree**）当前不存在。
 
 ```sh
 % git worktree add ../mtree vendor/NetBSD/mtree
 ```
 
-#### 5.4.3. 更新供应商分支中的源代码
+#### 5.4.3. 更新第三方分支中的源码
 
-准备一个完整、干净的供应商源代码树。导入所有内容，但只合并所需的部分。
+准备一棵完整、干净的第三方源码树。导入全部内容，但只合并所需部分。
 
-以下示例假设 NetBSD 源代码已从其 GitHub 镜像克隆到 `~/git/NetBSD`。请注意，“上游”可能已经添加或删除了文件，因此我们要确保删除操作也被传播。`[net/rsync](https://cgit.freebsd.org/ports/tree/net/rsync/)` 通常已安装，因此我将使用它。
+本例假设 NetBSD 源码已从其 GitHub 镜像检出到 **~/git/NetBSD**。注意“上游”可能新增或删除了文件，因此我们要确保删除也被同步。net/rsync 通常已安装，所以我用它。
 
 ```sh
 % cd ../mtree
@@ -822,119 +822,119 @@ Git 提供了内建支持，使用 `git cherry` 和 `git log --cherry` 命令。
 % git tag -a vendor/NetBSD/mtree/20201211
 ```
 
-至关重要的是验证你正在导入的源代码来自可信的来源。许多开源项目使用加密签名来签署代码更改、Git 标签和/或源代码 tarball。始终验证这些签名，并使用诸如 Jail、chroot 等隔离机制，结合专用的、非特权用户账户，该账户与你日常使用的账户不同（有关详细信息，请参阅下文的"更新 FreeBSD 源树"部分），直到你确信所导入的源代码是安全的。跟踪上游开发并偶尔检查上游代码更改，有助于提高代码质量并使所有参与者受益。导入到供应商区域之前，检查 `git diff` 结果也是一个好主意。
+务必确认所导入的源码来自可信来源。许多开源项目使用密码学签名来签署代码改动、git 标签和/或源码 tar 包。始终验证这些签名，并使用隔离机制（如 Jail、chroot），配合一个专用的、非特权的用户账号（与你日常使用的账号不同），直到你确信所导入的源码看起来安全为止（更多细节见下文“更新 FreeBSD 源码树”一节）。跟进上游开发并偶尔审查上游的代码改动，对提升代码质量大有帮助，也惠及所有参与者。在把 git diff 结果导入第三方区域之前先加以检查，也是好习惯。
 
-始终运行 `git diff` 和 `git status` 命令，并仔细检查结果。如有疑问，使用 `git annotate` 查看供应商分支或上游 Git 仓库，了解是谁做了更改以及为什么。
+始终运行 `git diff` 与 `git status` 并仔细检查结果。遇到疑问时，对第三方分支或上游 git 仓库执行 `git annotate` 很有用，可看清是谁、为何做了某项改动。
 
-上面的示例中我们使用了 `-m` 来说明，但你应该在编辑器中撰写适当的消息（使用提交消息模板）。
+上例中用 `-m` 只是为了演示，实际应在编辑器中（使用提交信息模板）撰写规范的提交信息。
 
-同样，重要的是使用 `git tag -a` 创建一个注解标签，否则推送将被拒绝。只有注解标签才能被推送。注解标签使你有机会输入提交消息，输入你导入的版本以及该版本中的任何重要新特性或修复。
+同样重要的是用 `git tag -a` 创建附注标签，否则推送会被拒绝。只允许推送附注标签。附注标签让你有机会填写提交信息：写明正在导入的版本，以及该版本中值得一提的新特性或修复。
 
-#### 5.4.4. 更新 FreeBSD 副本
+#### 5.4.4. 更新 FreeBSD 中的副本
 
-此时，你可以将导入的供应商代码推送到我们的仓库中的 `vendor` 分支。
+此时可以把导入推送到我们仓库的 `vendor`。
 
 ```sh
 % git push --follow-tags freebsd vendor/NetBSD/mtree
 ```
 
-`--follow-tags` 告诉 `git push` 也推送与本地提交版本相关联的标签。
+`--follow-tags` 让 `git push` 同时推送与本地已提交修订相关的标签。
 
-#### 5.4.5. 更新 FreeBSD 源树
+#### 5.4.5. 更新 FreeBSD 源码树
 
-现在你需要更新 FreeBSD 中的 mtree。源代码位于 `contrib/mtree` 目录下，因为它是上游软件。
+现在需要更新 FreeBSD 中的 mtree。由于它是上游软件，源码位于 **contrib/mtree**。
 
-有时，我们可能需要对贡献的代码进行更改，以更好地满足 FreeBSD 的需求。尽可能地，请尝试将本地更改贡献回上游项目，这有助于它们更好地支持 FreeBSD，也节省了将来导入更新时解决冲突的时间。
+我们有时需要修改引入的代码，以更好地满足 FreeBSD 的需求。只要可能，请尽量把本地改动回馈给上游项目，这有助于它们更好地支持 FreeBSD，也能省下你日后导入更新时解决冲突的时间。
 
 ```sh
 % cd ../src
 % git subtree merge -P contrib/mtree vendor/NetBSD/mtree
 ```
 
-这将生成一个子树合并提交，将 `contrib/mtree` 与本地的 `vendor/NetBSD/mtree` 分支合并。检查合并结果的 diff 和上游分支的内容。如果合并减少了本地更改，仅保留了空行或缩进更改等琐碎差异，请尝试修改本地更改以减少与上游的差异，或尝试将剩余的更改贡献回上游项目。如果有冲突，你需要在提交之前解决它们。在合并提交消息中包含有关合并更改的详细信息。
+这会生成一个把 **contrib/mtree** 与本地 `vendor/NetBSD/mtree` 分支合并的子树合并提交。检查合并结果的差异与上游分支的内容。如果合并把我们本地的改动缩减为更琐碎的差异（如空行或缩进变化），试着修改本地改动以减少与上游的差异，或把剩余改动回馈给上游项目。若有冲突，需要在提交前解决。在合并提交信息中写明所合并改动的细节。
 
-一些开源软件包含 `configure` 脚本，用于生成定义如何构建代码的文件；通常，这些生成的文件（如 `config.h`）应在导入过程中更新。在执行此操作时，始终记住这些脚本是在当前用户的凭据下运行的可执行代码。此过程应始终在隔离环境中运行，理想情况下是在没有网络访问权限的 Jail 内，并使用非特权账户；或者，至少使用与你日常使用的账户不同的专用账户，这样可以最大限度地减少遇到可能导致数据丢失或更严重的恶意代码的风险。使用隔离的 Jail 还可以防止 `configure` 脚本检测到本地安装的软件包，从而避免出现意外结果。
+有些开源软件带有 `configure` 脚本，用于生成定义代码构建方式的文件；这类生成文件（如 `config.h`）通常应在导入过程中一并更新。做这件事时务必牢记：这些脚本是以当前用户身份运行的可执行代码。此过程应始终在隔离环境中进行，理想情况是在无网络访问的 Jail 内，使用非特权账号；或至少使用一个与你日常使用或用于推送 FreeBSD 源码仓库的账号不同的专用账号。这能把遇到导致数据丢失的缺陷、乃至更糟的恶意植入代码的风险降到最低。使用隔离的 Jail 还能防止 configure 脚本探测本地已安装的软件包，否则可能产生意外结果。
 
-在测试你的更改时，首先在 chroot 或 Jail 环境中运行，甚至可以先在虚拟机中测试，尤其是对于内核或库的修改。这种方法有助于防止与工作环境发生不良交互。对于许多基本系统组件都使用的库修改，这尤其有益。
+测试改动时，先在 chroot 或 Jail 环境、乃至虚拟机中运行它们，对内核或库的修改尤其如此。这有助于避免与你的工作环境发生不良交互。对许多基本系统组件都会用到的库所做的改动，这样做尤其有益。
 
-#### 5.4.6. 将你的更改与最新的 FreeBSD 源树重新基准化
+#### 5.4.6. 将改动变基到最新 FreeBSD 源码树
 
-由于当前的政策建议避免使用合并，如果在你有机会推送之前，FreeBSD 的 `main` 已经向前移动，那么你将不得不重新执行合并。
+由于现行政策不建议使用合并，如果上游 FreeBSD 的 `main` 在你推送之前已经前进，你就得重做这次合并。
 
-常规的 `git rebase` 或 `git pull --rebase` 无法像合并提交那样重新基准化，因此你需要重新创建该提交。
+普通的 `git rebase` 或 `git pull --rebase` 不知道如何把合并提交**作为合并提交**来变基，因此你只能重建该提交。
 
-以下步骤应帮助你轻松地重新创建合并提交，就好像 `git rebase --merge-commits` 正常工作一样：
+可按以下步骤轻松重建合并提交，效果如同 `git rebase --merge-commits` 正常工作：
 
-- 进入仓库的顶层目录
-- 创建一个包含已合并树内容的旁支 `XXX`
-- 更新旁支 `XXX`，使其与 FreeBSD 的 `main` 分支合并并保持最新。
-  - 在最坏的情况下，你仍然需要解决合并冲突（如果有的话），但这种情况应该非常罕见。
-  - 解决冲突，并在需要时将多个提交压缩为 1 个提交（如果没有冲突，则不需要压缩）
-- 切换到 `main` 分支
-- 创建一个分支 `YYY`（如果出现问题，可以更容易地撤销）
-- 重新进行子树合并
-- 在子树合并中解决冲突之前，切换到 `XXX` 分支，将其内容覆盖到当前的 `main` 分支上。
-  - 末尾的 `.` 是很重要的，且要确保处于仓库的顶层目录。
-  - 而不是切换到 `XXX` 分支，它会将 `XXX` 的内容覆盖到仓库顶部。
-- 使用之前的提交消息提交结果（假设 `XXX` 分支只有一次合并提交）。
-- 确保这两个分支的内容是相同的。
-- 根据需要进行任何审查，包括让其他人检查一下，如果你认为这是必要的。
-- 推送提交，如果再次遇到推送竞争失败，只需重新执行这些步骤（参见下文的操作步骤）。
-- 提交到上游之后，删除这些分支，它们只是临时的。
+- 切换到仓库顶层。
+- 用合并后树的**内容**创建一个侧分支 `XXX`。
+- 把这个侧分支 `XXX` 更新到可合并、且与 FreeBSD 的 `main` 分支同步的状态。
+  - 最坏情况下你仍需解决合并冲突（如果有的话），但这应当非常罕见。
+  - 解决冲突，必要时把多个提交压缩成 1 个（没有冲突则无需压缩）。
+- 检出 `main`。
+- 创建分支 `YYY`（万一出错时便于回退）。
+- 重做子树合并。
+- 不要处理子树合并产生的任何冲突，而是把 XXX 的内容检出到其上。
+  - 结尾的 `.` 很重要，位于仓库顶层也很重要。
+  - 这不是切换到 XXX 分支，而是把 XXX 的内容铺到仓库之上。
+- 用先前的提交信息提交结果（本例假设 XXX 分支上只有一次合并）。
+- 确保两个分支内容相同。
+- 做你需要的任何审查，包括在你认为必要时请他人检出检查。
+- 推送该提交；若你再次“输掉竞争”，就再重复这些步骤（下文有现成做法）。
+- 提交进入上游后删除这些分支，它们是一次性的。
 
-以下是使用 `mtree` 示例时，执行上述操作的命令（`#` 后面的部分是注释，用于帮助将命令与上面的描述对应起来）：
-
-```sh
-% cd ../src			# 进入仓库顶层目录
-% git checkout -b XXX		# 为合并创建一个新的临时 XXX 分支
-% git fetch freebsd		# 获取来自上游的更改
-% git merge freebsd/main	# 合并更改并解决冲突
-% git checkout -b YYY freebsd/main # 创建一个新的临时 YYY 分支以重新操作
-% git subtree merge -P contrib/mtree vendor/NetBSD/mtree # 重新进行子树合并
-% git checkout XXX .		# XXX 分支包含了解决冲突的内容
-% git commit -c XXX~1		# -c 使用重新基准化之前的提交消息
-% git diff XXX YYY		# 应该为空
-% git show YYY			# 应该只包含你想要的更改，并且是来自供应商分支的合并提交
-```
-
-注意：如果提交出现问题，你可以通过重新执行创建分支的命令，并使用 `-B` 参数来重置 `YYY` 分支，以便从头开始：
+以上面 mtree 的例子为基础，可使用的命令如下（`#` 起注释，用以把命令与上面的描述对应起来）：
 
 ```sh
-% git checkout -B YYY freebsd/main # 如果重新开始更容易，可以创建一个新的临时 YYY 分支
+% cd ../src			# 切换到源码树顶层
+% git checkout -b XXX		# 为合并新建一次性 XXX 分支
+% git fetch freebsd		# 从上游获取改动
+% git merge freebsd/main	# 合并改动并解决冲突
+% git checkout -b YYY freebsd/main # 为重做新建一次性 YYY 分支
+% git subtree merge -P contrib/mtree vendor/NetBSD/mtree # 重做子树合并
+% git checkout XXX .		# XXX 分支含有冲突解决方案
+% git commit -c XXX~1		# -c 复用变基之前那个提交的提交信息
+% git diff XXX YYY		# 结果应当为空
+% git show YYY			# 应当只含你想要的改动，且是来自第三方分支的合并提交
 ```
 
-#### 5.4.7. 推送更改
-
-当你认为更改已经准备好时，可以将其推送到 GitHub 或 GitLab 上的 fork 以供他人审查。Git 的一个优点是它允许你发布草稿供其他人查看。虽然 Phabricator 很适合内容审查，但发布更新后的供应商分支和合并提交使得其他人可以查看详细信息，因为这些更改最终将出现在仓库中。
-
-经过审查后，当你确信这是一个好的更改时，你可以将其推送到 FreeBSD 仓库：
+注意：若提交出了问题，可以用 `-B` 重新执行当初创建 `YYY` 分支的检出命令，以重置该分支重来：
 
 ```sh
-% git push freebsd YYY:main	# 将提交推送到上游的 'main' 分支
-% git branch -D XXX		# 删除临时的 XXX 分支
-% git branch -D YYY		# 删除临时的 YYY 分支
+% git checkout -B YYY freebsd/main # 若重来更省事，就新建一次性 YYY 分支
 ```
 
-注意：我使用 `XXX` 和 `YYY` 是为了使它们显得明显，它们是糟糕的名称，应该只在你的机器上使用。如果你将这样的名称用于其他工作，那么你需要选择不同的名称，否则可能会丢失其他工作。这些名称并没有什么神奇之处。上游不会允许你推送它们，但无论如何，请注意上述命令。某些命令的语法与常规用法略有不同，而这种不同的行为对这个食谱的成功至关重要。
+#### 5.4.7. 推送改动
 
-#### 5.4.8. 如果需要重做操作
+当你认为一组改动已经不错，可以把它推送到 GitHub 或 GitLab 上的派生仓库供他人审查。Git 的一个好处是允许你发布工作的粗稿供他人审查。Phabricator 适合做内容审查，而发布更新后的第三方分支与合并提交，则能让别人按它们最终出现在仓库中的样子检查细节。
 
-如果你尝试在上一节中进行推送并且失败，那么你应执行以下操作来“重做”事情。这个序列会保持提交消息始终为 `XXX~1`，以便简化提交过程。
+审查之后，当你确信这是一处好改动，就可以推送到 FreeBSD 仓库：
 
 ```sh
-% git checkout -B XXX YYY	# 重新创建临时分支 XXX 并切换到它
-% git merge freebsd/main	# 合并更改并解决冲突
-% git checkout -B YYY freebsd/main # 重新创建新的临时分支 YYY 以重新操作
-% git subtree merge -P contrib/mtree vendor/NetBSD/mtree # 重新进行子树合并
-% git checkout XXX .		# XXX 分支包含了解决冲突的内容
-% git commit -c XXX~1		# -c 重新使用重新基准化之前的提交消息
+% git push freebsd YYY:main	# 把该提交放到上游的 main 分支上
+% git branch -D XXX		# 丢弃这些一次性分支。
+% git branch -D YYY
 ```
 
-然后，像之前一样检查并推送。
+注意：我用 `XXX` 与 `YYY` 是为了让人一眼看出这些名字很糟，不应该离开你的机器。若你把这类名字用于其他工作，就需要另选名字，否则有丢失其他工作的风险。这些名字本身没有任何魔力。上游不允许你推送它们。尽管如此，请务必留意上面这些确切的命令：有些命令所用语法与常见用法只有细微差别，而正是这种差别对这套流程能否奏效至关重要。
 
-### 5.5. 创建一个新的供应商分支
+#### 5.4.8. 需要时如何重做
 
-有多种方式可以创建一个新的供应商分支。推荐的方式是创建一个新的仓库，然后将其与 FreeBSD 合并。如果要将 `glorbnitz` 导入到 FreeBSD 树中，版本为 3.1415。为了简单起见，我们不对该版本进行修剪。它是一个简单的用户命令，可以将 `nitz` 设备置于不同的魔法 `glorb` 状态，且其足够小，修剪不会节省太多空间。
+如果你在上一节尝试推送而失败，就按下面的做法“重做”。这一串命令始终把带有提交信息的提交保持在 XXX~1，以便提交更容易。
+
+```sh
+% git checkout -B XXX YYY	# 重建那个一次性分支 XXX 并切换过去
+% git merge freebsd/main	# 合并改动并解决冲突
+% git checkout -B YYY freebsd/main # 为重做重建新的一次性 YYY 分支
+% git subtree merge -P contrib/mtree vendor/NetBSD/mtree # 重做子树合并
+% git checkout XXX .		# XXX 分支含有冲突解决方案
+% git commit -c XXX~1		# -c 复用变基之前那个提交的提交信息
+```
+
+然后像上面那样检查，准备好后按上面的方式推送。
+
+### 5.5. 创建新的第三方分支
+
+创建新第三方分支的方法有多种。推荐做法是新建一个仓库，再把它与 FreeBSD 合并。假设要把 `glorbnitz`（3.1415 版）导入 FreeBSD 树。为简单起见，我们不对该版本做裁剪。它只是一个简单的用户命令，能把 nitz 设备置入各种神奇的 glorb 状态，体积小到裁剪也省不了多少。
 
 #### 5.5.1. 创建仓库
 
@@ -946,30 +946,30 @@ Git 提供了内建支持，使用 `git cherry` 和 `git log --cherry` 命令。
 % git checkout -b vendor/glorbnitz
 ```
 
-此时，你已创建了一个新的仓库，所有新的提交都将在 `vendor/glorbnitz` 分支上进行。
+此时你有了一个新仓库，所有新提交都会进入 `vendor/glorbnitz` 分支。
 
-如果你更熟悉，可以直接在 FreeBSD 克隆中执行此操作，使用 `git checkout --orphan vendor/glorbnitz`。
+Git 老手如果更习惯，也可以直接在自己的 FreeBSD 克隆中执行 `git checkout --orphan vendor/glorbnitz` 来完成。
 
-#### 5.5.2. 将源代码复制进去
+#### 5.5.2. 复制源码进来
 
-由于这是一个新的导入，你可以直接使用 `cp`、`tar` 或甚至 `rsync` 将源代码复制进去，如上所示。假设没有点文件，我们将添加所有内容。
+由于这是全新导入，直接复制源码进去即可，也可以用 tar，甚至如上所示用 rsync。我们将添加所有内容，假设没有点文件。
 
 ```sh
 % cp -r ~/glorbnitz/* .
 % git add *
 ```
 
-此时，你应该有一个干净的 `glorbnitz` 复制，准备提交。
+此时你应当有了一份干净的 glorbnitz 副本，可供提交。
 
 ```sh
 % git commit -m "Import GlorbNitz frobnosticator revision 3.1415"
 ```
 
-如上所示，我使用了 `-m` 选项以简化操作，但实际上你应该创建一个解释什么是 Glorb，以及为什么要使用 Nitz 来获得它的提交消息。并非每个人都会知道，因此在实际提交时，你应该遵循 [提交日志消息](https://docs.freebsd.org/en/articles/committers-guide/#commit-log-message) 部分，而不是模仿这里使用的简短风格。
+如上所述，我用 `-m` 只是为了简便，但你最好写一条提交信息，说明 Glorb 是什么、为什么要用 Nitz 来取得它。并非人人都懂，所以实际提交时请遵循本指南“提交日志信息”一节的写法，而不要照搬这里的简略写法。
 
-#### 5.5.3. 现在将其导入到我们的仓库
+#### 5.5.3. 现在把它导入我们的仓库
 
-现在，你需要将分支导入到我们的仓库。
+现在需要把该分支导入我们的仓库。
 
 ```sh
 % cd /path/to/freebsd/repo/src
@@ -977,60 +977,60 @@ Git 提供了内建支持，使用 `git cherry` 和 `git log --cherry` 命令。
 % git fetch glorbnitz vendor/glorbnitz
 ```
 
-请注意，`vendor/glorbnitz` 分支已添加到仓库中。此时，**/some/where/glorbnitz** 可以删除，如果你愿意的话。它只是为了达到某个目的而存在。
+注意 `vendor/glorbnitz` 分支已在仓库中。此时若你愿意，可以删除 **/some/where/glorbnitz**，它只是达到目的的手段。
 
 #### 5.5.4. 打标签并推送
 
-从这里开始的步骤与更新供应商分支时类似，只是没有更新供应商分支的步骤。
+此后的步骤与更新第三方分支时大致相同，只是没有更新第三方分支这一步。
 
 ```sh
 % git worktree add ../glorbnitz vendor/glorbnitz
 % cd ../glorbnitz
 % git tag --annotate vendor/glorbnitz/3.1415
-# 确保提交正确，可以使用 "git show" 查看
+# 用 git show 确认提交无误
 % git push --follow-tags freebsd vendor/glorbnitz
 ```
 
-“正确”意味着：
+这里的“好”是指：
 
-1. 所有正确的文件都存在
-2. 没有错误的文件存在
-3. 供应商分支指向一个合理的地方
-4. 标签看起来很好，且是注释的
-5. 标签的提交消息简要概述自上次标签以来的新变化
+1. 该有的文件都在。
+2. 不该有的文件都没有。
+3. 第三方分支指向合理的位置。
+4. 标签看起来正常，且为附注标签。
+5. 标签的提交信息简要说明了自上次标签以来的新变化。
 
-#### 5.5.5. 最终将其合并到主树中
+#### 5.5.5. 终于可以合并进基本树了
 
-```
+```sh
 % cd ../src
 % git subtree add -P contrib/glorbnitz vendor/glorbnitz
-# 确保提交正常，可以使用 "git show"
-% git commit --amend   # 最后的提交消息检查
+# 用 git show 确认提交无误
+% git commit --amend   # 最后再检查一遍提交信息
 % git push freebsd
 ```
 
-这里“正常”意味着：
+这里的“好”是指：
 
-1. 所有正确的文件，并且没有错误的文件，已合并到 `contrib/glorbnitz` 中。
-2. 树中没有其他更改。
-3. 提交消息看起来[正常](https://docs.freebsd.org/en/articles/committers-guide/#commit-log-message)。应该包含自上次向 FreeBSD `main` 分支合并以来的更改总结以及任何警告。
-4. 如果有任何重要的用户可见更改、升级注意事项等，应更新 `RELNOTES` 和 `UPDATING` 文件。
+1. 该有的文件都已合并进 **contrib/glorbnitz**，不该有的一个也没有。
+2. 树中没有其他改动。
+3. 提交信息符合本指南“提交日志信息”一节的要求。其中应包含自上次合并到 FreeBSD `main` 分支以来的改动摘要，以及任何注意事项。
+4. 若有值得一提的内容（如用户可见的变化、重要升级注意事项等），应更新 `RELNOTES` 与 `UPDATING`。
 
 > **注意**
 >
->这还没有将 `glorbnitz` 连接到构建中。如何做到这一点取决于被导入的软件，超出了本教程的范围。
+> 这还没有把 `glorbnitz` 接入构建。如何接入取决于所导入的软件，超出本教程范围。
 
-##### 5.5.5.1. 保持更新
+##### 5.5.5.1. 保持同步
 
-随着时间的推移，现在是更新树以包含最新的上游更改的时刻。切换到 `main` 分支时，确保没有差异。在执行以下操作之前，最好先将更改提交到一个分支（或使用 `git stash`）。
+时间流逝，现在该把上游最新改动更新到树里了。检出 `main` 时请确保没有未提交的差异。在做下面的操作之前，先把这些改动提交到某个分支（或使用 `git stash`）会省事得多。
 
-如果你习惯使用 `git pull`，我们强烈建议使用 `--ff-only` 选项，并将其设置为默认选项。或者，如果你在 `main` 分支上有暂存的更改，`git pull --rebase` 会更有用。
+如果你习惯用 `git pull`，我们强烈建议加上 `--ff-only` 选项，并进一步把它设为默认选项。另外，若你在 `main` 分支上已有暂存的改动，`git pull --rebase` 会很有用。
 
 ```sh
 % git config --global pull.ff only
 ```
 
-如果你只希望此设置应用于当前仓库，可能需要省略 `--global`。
+若想该设置只对本仓库生效，可以省略 `--global`。
 
 ```sh
 % cd freebsd-src
@@ -1038,9 +1038,9 @@ Git 提供了内建支持，使用 `git cherry` 和 `git log --cherry` 命令。
 % git pull (--ff-only|--rebase)
 ```
 
-有一个常见的陷阱，`git pull` 组合命令会尝试执行合并，这有时会创建一个以前不存在的合并提交。这个过程可能更难恢复。
+有一个常见的坑：`git pull` 这个组合命令会尝试执行合并，有时会凭空产生此前不存在的合并提交，事后更难恢复。
 
-我们也推荐使用更长的命令形式。
+更冗长的写法也值得推荐。
 
 ```sh
 % cd freebsd-src
@@ -1049,39 +1049,39 @@ Git 提供了内建支持，使用 `git cherry` 和 `git log --cherry` 命令。
 % git merge --ff-only freebsd/main
 ```
 
-这些命令会将你的树重置为 `main` 分支，然后从你最初拉取的源更新它。在执行此操作之前，切换到 `main` 非常重要，这样它才能向前推进。现在，是时候将更改推进：
+这些命令把你的树切换到 `main` 分支，再从最初的拉取来源更新它。先切换到 `main` 很重要，这样该分支才能前进。接下来把改动前移：
 
 ```sh
 % git rebase -i main working
 ```
 
-这将弹出一个交互式屏幕，你可以在其中更改默认设置。现在，直接退出编辑器即可。一切应该顺利应用。如果没有，你需要解决冲突。[这篇 GitHub 文档](https://docs.github.com/en/free-pro-team@latest/github/using-git/resolving-merge-conflicts-after-a-git-rebase)可以帮助你解决这个问题。
+这会打开一个交互界面供修改默认设置。目前直接退出编辑器即可，一切都应当顺利应用。若不然，你需要解决差异。[这份 GitHub 文档](https://docs.github.com/en/free-pro-team@latest/github/using-git/resolving-merge-conflicts-after-a-git-rebase)可帮你理清这一过程。
 
-##### 5.5.5.2. 将更改推送到上游
+##### 5.5.5.2. 该把改动推送到上游了
 
-首先，确保推送 URL 已正确配置为上游仓库。
+首先，确认上游仓库的推送 URL 配置正确。
 
 ```sh
 % git remote set-url --push freebsd ssh://git@gitrepo.freebsd.org/src.git
 ```
 
-然后，验证你的用户名和电子邮件是否配置正确。我们要求它们与 FreeBSD 集群中的 `passwd` 条目完全匹配。
+然后验证用户名与邮箱配置正确。我们要求它们与 FreeBSD 集群中的 passwd 条目完全一致。
 
-在 `freefall.freebsd.org` 上使用
+在 freefall.freebsd.org 上执行：
 
 ```sh
 freefall% gen-gitconfig.sh
 ```
 
-可以获得你可以直接使用的配方，前提是 **/usr/local/bin** 在 PATH 中。
+即可得到一份可直接使用的配置方案，前提是 **/usr/local/bin** 在 `PATH` 中。
 
-下面的命令会将 `working` 分支合并到上游的 `main` 分支。重要的是在执行此操作之前，你要确保你的更改完全符合 FreeBSD 源仓库中的要求。这种语法会将 `working` 分支推送到 `main`，将 `main` 分支推进。只有当这导致 `main` 的线性更改时（例如，没有合并）时，你才可以执行此操作。
+下面的命令把 `working` 分支合并到上游的 `main` 分支。动手之前，务必把改动整理成你希望它们出现在 FreeBSD 源码仓库中的样子。该语法把 `working` 分支推送到 `main`，使 `main` 分支前移。只有当这构成对 `main` 的线性改动（即没有合并）时，推送才能成功。
 
 ```sh
 % git push freebsd working:main
 ```
 
-如果由于提交竞争导致你的推送被拒绝，请在重新尝试之前重新基准化你的分支：
+若推送因提交竞争被拒绝，先变基再重试：
 
 ```sh
 % git checkout working
@@ -1090,9 +1090,9 @@ freefall% gen-gitconfig.sh
 % git push freebsd working:main
 ```
 
-##### 5.5.5.3. 将更改推送到上游（替代方法）
+##### 5.5.5.3. 该把改动推送到上游了（另一种做法）
 
-有些人发现，在推送到远程仓库之前，将更改合并到本地 `main` 分支上会更容易。此外，`git arc stage` 会将更改从分支移到本地 `main`，当你只需要做分支的子集时。操作与之前部分类似：
+有些人觉得先把改动合并到本地 `main`，再推送到远端仓库更省事。另外，当你需要某个分支的一个子集时，`git arc stage` 会把改动从分支移到本地 `main`。步骤与上一节类似：
 
 ```sh
 % git checkout main
@@ -1100,134 +1100,141 @@ freefall% gen-gitconfig.sh
 % git push freebsd
 ```
 
-如果你输了比赛，那么再试一次，尝试以下操作：
+若你输掉了竞争，就用下面的命令重试：
 
 ```sh
 % git pull --rebase
 % git push freebsd
 ```
 
-这些命令会获取最新的 `freebsd/main`，然后将本地的 `main` 更改基准化到其上，这是当你丢失提交竞争时所需要的。注意：使用此技巧无法合并供应商分支的提交。
+这些命令会抓取最新的 `freebsd/main`，然后把本地 `main` 的改动变基到其上，这正是你在提交竞争中落败时想要的效果。注意：这种手法不适用于合并第三方分支的提交。
 
-##### 5.5.5.4. 查找 Subversion 修订版
+##### 5.5.5.4. 查找 Subversion 修订号
 
-你需要确保已获取备注（有关详细信息，请参阅 [日常使用](https://docs.freebsd.org/en/articles/committers-guide/#git-mini-daily-use)）。获取这些备注后，它们将在 `git log` 命令中显示，如下所示：
+需要确保已抓取 notes（细节见前文“日常使用”一节）。抓取之后，`git log` 命令的输出中会显示这些 notes，如下所示：
 
 ```sh
 % git log
 ```
 
-如果你有特定版本，可以使用以下构造命令：
+若你心里有特定版本，可用下面的写法查找该修订：
 
 ```sh
 % git log --grep revision=XXXX
 ```
 
-这样可以找到特定的修订版。`commit` 后的十六进制数字是你可以用来引用此提交的哈希值。
+`commit` 之后的十六进制数就是可用于引用该提交的哈希。
 
 ### 5.6. Git 常见问题
 
-本节提供了许多可能会经常出现的问题的针对性答案，适用于用户和开发人员。
+本节针对用户和开发者可能经常提出的问题给出若干具体解答。
 
 > **注意**
 >
-> 我们使用 FreeBSD 仓库的常规约定，源为 `freebsd`，而不是默认的 `origin`，以便让人们将其用于自己的开发，并最小化将更改错误推送到错误仓库的风险。
+> 我们采用常见约定，把 FreeBSD 仓库的 origin 命名为 `freebsd` 而非默认的 `origin`，以便大家把它用于自己的开发，并尽量减少把改动误推到错误仓库的“哎呀”事故。
 
 #### 5.6.1. 用户
 
-##### 5.6.1.1. 如何用一个仓库副本跟踪 `-current` 和 `-stable`？
+##### 5.6.1.1. 只有一份仓库副本时，如何同时跟踪 -current 与 -stable？
 
-**Q:** 尽管磁盘空间不是大问题，但使用仓库副本更高效。在 SVN 镜像中，我可以从同一个仓库签出多个树。如何用 Git 来实现？
+**问：** 虽然磁盘空间不是大问题，但只用一份仓库副本更高效。用 SVN 镜像时，我可以从同一个仓库检出多棵树。用 Git 该怎么做？
 
-**A:** 你可以使用 Git 工作树。这里有多种方法可以做到，但最简单的方法是使用克隆来跟踪 `-current`，并使用工作树来跟踪稳定版本。虽然使用“裸仓库”作为一种应对方法已被提出，但它更为复杂，且不在此文档中介绍。
+**答：** 可以使用 Git 工作树。做法有多种，最简单的是用一个克隆跟踪 -current，用工作树跟踪 stable 发布分支。也有人提出用“裸仓库”（bare repository）来应对，但那样更复杂，本文不予介绍。
 
-首先，你需要克隆 FreeBSD 仓库，以下示例中将其克隆到 `freebsd-current` 以减少混淆。`$URL` 是适合你的镜像源：
+首先需要克隆 FreeBSD 仓库。为减少混淆，这里克隆到 `freebsd-current`。`$URL` 取对你来说最好用的镜像：
 
 ```sh
 % git clone -o freebsd --config remote.freebsd.fetch='+refs/notes/*:refs/notes/*' $URL freebsd-current
 ```
 
-克隆完成后，你可以简单地从中创建一个工作树：
+克隆完成后，从中创建工作树即可：
 
 ```sh
 % cd freebsd-current
 % git worktree add ../freebsd-stable-12 stable/12
 ```
 
-这将把 `stable/12` 签出到名为 `freebsd-stable-12` 的目录，它与 `freebsd-current` 目录平行。创建后，更新工作树的方式与预期类似：
+这会把 `stable/12` 检出到名为 `freebsd-stable-12` 的目录，与 `freebsd-current` 目录同级。创建之后，更新方式与你的预期非常相似：
 
 ```sh
 % cd freebsd-current
 % git checkout main
 % git pull --ff-only
-# 从上游的更改现在已本地化，并且当前树已更新
+# 上游改动已在本地，当前树已更新
 % cd ../freebsd-stable-12
 % git merge --ff-only freebsd/stable/12
-# 现在你的 stable/12 也已更新
+# 你的 stable/12 也已更新
 ```
 
-我建议使用 `--ff-only`，因为它更安全，可以避免意外进入“合并噩梦”，其中树中会有额外的更改，从而迫使你进行复杂的合并，而不是简单的合并。
+我建议使用 `--ff-only`，这样更安全，也能避免意外陷入“合并噩梦”——树里多出一处改动，迫使你进行复杂的合并而非简单的合并。
 
-这里有一篇 [详细的写作](https://adventurist.me/posts/00296)，可以更深入地探讨此话题。
+这里有一篇[更详细的说明](https://adventurist.me/posts/00296)。
 
-#### 5.6.2. 开发人员
+#### 5.6.2. 开发者
 
-##### 5.6.2.1. 哎呀！我不小心提交到了 `main` 分支，而不是另一个分支
+##### 5.6.2.1. 糟糕！我提交到了 `main`，而不是别的分支
 
-**Q:** 有时，我会犯错，不小心提交到了 `main` 分支。我该怎么办？
+**问：** 我偶尔会搞错，误提交到 `main` 分支。该怎么办？
 
-**A:** 首先，不要惊慌。
+**答：** 第一，别慌。
 
-其次，不要推送。实际上，如果你没有推送，几乎所有问题都可以解决。本节的所有答案假设没有进行推送。
+第二，别推送。事实上，只要没推送，几乎任何问题都能补救。本节所有解答都假设尚未推送。
 
-以下解答假设你已经提交到了 `main` 分支，并且想创建一个名为 `issue` 的分支：
+下面的解答假设你提交到了 `main`，并想创建一个名为 `issue` 的分支：
 
 ```sh
-% git branch issue                # 创建 'issue' 分支
-% git reset --hard freebsd/main   # 将 'main' 重置回官方的提交
-% git checkout issue              # 回到原先的地方
+% git checkout -b issue              # 创建 issue 分支
+% git checkout -B main freebsd/main  # 把 main 重置到上游
+% git checkout issue                 # 回到原处
 ```
 
-##### 5.6.2.2. 哎呀！我不小心提交到了错误的分支
+##### 5.6.2.2. 我把改动提交到了错误的分支
 
-**Q:** 我正在 `wilma` 分支上开发一个功能，但不小心在 `wilma` 中提交了与 `fred` 分支相关的更改。我该怎么办？
+**问：** 我在 `wilma` 分支上开发某功能，却误把与 `fred` 分支相关的改动提交到了 wilma 上。该怎么办？
 
-**A:** 这个解答与之前类似，不过是使用了 `cherry-pick`。假设 `wilma` 分支上只有一次提交，但这种方法也可以推广到更复杂的情况。假设这是 `wilma` 上的最后一次提交（因此使用 `wilma` 在 `git cherry-pick` 命令中），但这也可以推广。
+**答：** 办法与上一问类似，只是要用拣选。这里假设 wilma 上只有一个提交，但可以推广到更复杂的情况；也假设它是 wilma 上的最后一个提交（因此在 `git cherry-pick` 命令中直接写了 wilma），这一点同样可以推广。
 
 ```sh
-# 我们在 wilma 分支上
-% git checkout fred		# 切换到 fred 分支
-% git cherry-pick wilma		# 复制误提交的提交
+# 当前位于 wilma 分支
+% git checkout fred		# 切到 fred 分支
+% git cherry-pick wilma		# 复制放错位置的提交
 % git checkout wilma		# 回到 wilma 分支
-% git reset --hard HEAD^	# 将 wilma 回退到上一个提交
+% git reset --hard HEAD^	# 把 wilma 指向的提交回退 1 个
 ```
 
-Git 专家通常会先将 `wilma` 分支回退 1 次提交，然后切换到 `fred`，然后使用 `git reflog` 查看被删除的提交是什么，再将其 `cherry-pick` 到 `fred` 分支。
-
-**Q:** 如果我想将一些更改提交到 `main`，但出于某些原因保留其余的更改在 `wilma` 中，怎么办？
-
-**A:** 上面相同的技巧也适用于你想将当前分支的一部分更改提交到 `main`，而保留分支其余部分（例如发现了一个不相关的拼写错误或修复了一个偶然的 bug）。你可以将这些更改 `cherry-pick` 到 `main`，然后推送到上游仓库。完成后，清理工作也非常简单：只需要使用 `git rebase -i`。Git 会注意到你已经这样做了，并自动跳过相同的更改（即使你更改了提交消息或稍微调整了提交）。你无需返回 `wilma` 分支来调整它：只需执行 rebase 操作即可！
-
-**Q:** 我想将 `wilma` 分支的一些更改拆分到 `fred` 分支中，怎么做？
-
-**A:** 更一般的答案与之前相同。你需要先检出或创建 `fred` 分支，逐一 `cherry-pick` 需要的更改，然后对 `wilma` 分支进行 rebase，移除你已 `cherry-pick` 到 `fred` 分支的更改。使用 `git rebase -i main wilma` 会打开编辑器，你可以删除与 `fred` 分支中已复制提交对应的 `pick` 行。如果一切顺利，且没有冲突，那么操作完成。如果遇到冲突，你需要在过程中解决它们。
-
-另一种做法是先检出 `wilma`，然后创建 `fred` 分支，使其指向树中的相同位置。然后，你可以对这两个分支执行 `git rebase -i`，在编辑器中保留要放入 `fred` 或 `wilma` 分支的更改 `pick` 行，删除其他行。一些人会在开始拆分之前创建一个名为 `pre-split` 的标签/分支，以防拆分过程中出现问题。万一需要撤销拆分操作，可以执行以下步骤：
+若它不是最后一个提交，你可以把那一处改动从 wilma 拣选到 fred，再用 `git rebase -i` 把它从 wilma 中删除。
 
 ```sh
-% git checkout pre-split	# 回到起点
-% git branch -D fred		   # 删除 fred 分支
-% git checkout -B wilma		# 重置 wilma 分支
-% git branch -d pre-split	# 假装什么也没发生
+# 当前位于 wilma 分支
+% git checkout fred			# 切到 fred 分支
+% git cherry-pick HASH_OF_CHANGE	# 复制放错位置的提交
+% git rebase -i main wilma		# 丢弃已拣选的改动
 ```
 
-最后一步是可选的。如果你打算重新尝试拆分，你可以省略此步骤。
+**问：** 但如果我想把其中几处改动提交到 `main`，而由于某种原因把其余留在 `wilma`，该怎么办？
 
-**Q:** 但我在阅读时没有看到你的建议，没创建分支，现在 `fred` 和 `wilma` 已经完全搞乱了。我该如何找回 `wilma` 在开始之前的状态？我不知道我做了多少次更改。
+**答：** 若你想在分支其余部分就绪之前，把分支上的部分改动“落地”到 `main`（比如发现了一处无关的拼写错误，或修复了一个顺带发现的 bug），上面的手法同样适用。你可以把这些改动拣选进 `main`，再推送到父仓库。做完之后，清理再简单不过：只要 `git rebase -i`。Git 会察觉你已做过合并，自动跳过共同的改动（即便你改过提交信息或对提交做了微调）。无需切回 wilma 去调整，直接变基即可！
 
-**A:** 一切尚未丢失。只要不久之前做的更改太多（几百次提交的话），你依然可以找回之前的状态。
+**问：** 我想把 `wilma` 分支上的部分改动拆分到 `fred` 分支。
 
-假设我创建了一个 `wilma` 分支并提交了一些更改，然后决定将其拆分成 `fred` 和 `wilma`。如果在拆分过程中没有出现问题，一切应该顺利。但假设有些不正常的事情发生了，你可以使用 `git reflog` 来查看做过的更改：
+**答：** 更一般的答案与上一问相同。你会检出或创建 `fred` 分支，把 `wilma` 上想要的改动逐条拣选过来，再对 `wilma` 做变基，去掉已拣选的那些改动。`git rebase -i main wilma` 会把你带入编辑器，删掉对应已复制到 `fred` 的提交的那些 `pick` 行。若一切顺利、没有冲突，就完成了；若有冲突，则需边做边解决。
+
+另一种做法是检出 `wilma`，再创建指向树中同一位置的 `fred` 分支，然后对这两个分支分别执行 `git rebase -i`，在编辑器中保留想在 `fred` 或 `wilma` 中拥有的 `pick` 行、删除其余。有些人会在开始前创建一个名为 `pre-split` 的标签或分支，以防拆分出错。可以用下面的命令序列撤销：
+
+```sh
+% git checkout pre-split	# 回退
+% git branch -D fred		# 删除 fred 分支
+% git checkout -B wilma		# 重置 wilma 分支
+% git branch -d pre-split	# 当作什么都没发生
+```
+
+最后一步可选。若打算再次尝试拆分，就省略它。
+
+**问：** 我边读边操作，没看到你在末尾才给的建议——先建一个分支——现在 `fred` 与 `wilma` 全乱了。我怎么找回开始之前的 `wilma`？我已经记不清来回折腾了多少次。
+
+**答：** 并非无药可救。只要隔得不太久，或提交数量不太多（几百个以内），你就能查出来。
+
+我建了一个 wilma 分支，往里面提交了几样东西，然后决定把它拆成 fred 与 wilma。做这些时没出什么怪事，但就假设出了。查看你做过什么的办法是用 `git reflog`：
 
 ```sh
 % git reflog
@@ -1244,16 +1251,18 @@ a6a5094 (fred) HEAD@{4}: rebase -i (pick): Encourage contributions
 %
 ```
 
-在这里，我们可以看到做过的更改。你可以通过这些信息找出哪里出错了。我想指出几点：首先，`HEAD@{X}` 是一个“提交点”，因此可以将它作为命令的参数。虽然如果该命令对仓库做了提交操作，X 的数字会发生变化。你也可以使用哈希值（第一列）。
+这里能看到我做过的改动，你可以用它判断哪里出了错。下面只点出几点。第一，`HEAD@{X}` 是“类提交”（commitish）的东西，可以作为命令的参数使用；不过如果该命令向仓库提交了什么，X 的编号就会变化。你也可以用哈希（第一列）。
 
-接下来，“Encourage contributions” 是我在决定拆分之前提交到 `wilma` 的最后一次提交。你也可以看到这个哈希值在我创建 `fred` 分支时也出现了。我从 `fred` 开始执行 rebase 操作，可以看到“开始”步骤、每个步骤以及完成步骤。虽然我们在这里不需要这个信息，但它可以帮助你清楚了解发生了什么。幸运的是，修复这个问题的方法是按照之前解答中的步骤执行，但使用哈希值 `869cbd3` 代替 `pre-split`。虽然这种方法看起来有点冗长，但由于你是一次处理一件事，记住它很容易。你还可以将操作堆叠在一起：
+其次，“Encourage contributions”是我决定拆分之前对 `wilma` 做的最后一个提交。你也能看到，我为此创建 `fred` 分支时出现的是同一个哈希。我先对 `fred` 变基，于是能看到该过程的“start”、每一步以及“finish”。虽然这里用不着，但你能据此准确还原发生了什么。
+
+好在要修复的话，可以照上一问的步骤做，只是把 `pre-split` 换成哈希 `869cbd3`。虽然这看起来有点啰嗦，但因为你一次只做一件事，所以容易记住。也可以连着写：
 
 ```sh
 % git checkout -B wilma 869cbd3
 % git branch -D fred
 ```
 
-这样，你就准备好重新尝试了。使用 `checkout -B` 并指定哈希值结合了检出和为其创建分支的操作。使用 `-B` 而非 `-b` 会强制移动已经存在的分支。这两种方式都可以使用，这正是 Git 强大（也有时让人头疼）的原因之一。我更倾向于使用 `git checkout -B xxxx hash` 来避免先检出哈希值后再创建/移动分支，因为那样会出现令人不安的“分离头”状态警告：
+之后就可以重新尝试了。带哈希的 `checkout -B` 把检出与创建分支合二为一；用 `-B` 而非 `-b` 会强制移动已存在的分支。两种方式都行，这正是 Git 的妙处（也是糟处）。我倾向于用 `git checkout -B xxxx hash`，而不是先检出哈希再创建或移动分支，纯粹是为了避开那条关于分离头指针的略令人不适的提示：
 
 ```sh
 % git checkout 869cbd3
@@ -1273,82 +1282,82 @@ HEAD is now at 869cbd3 Encourage contributions
 % git checkout -B wilma
 ```
 
-这将产生相同的效果，但我需要阅读更多内容，而“分离头”状态不是我喜欢思考的图像。
+效果相同，只是我得多读不少内容，而“断头”这种意象我并不愿多想。
 
-##### 5.6.2.3. 哎呀！我执行了 `git pull` 却创建了一个合并提交，该怎么办？
+##### 5.6.2.3. 糟糕！我执行了 `git pull`，它生成了一个合并提交，怎么办？
 
-**问：** 我习惯性地对自己的开发树执行了 `git pull`，结果在 `main` 上创建了一个合并提交。我该如何恢复？
+**问：** 我一时走神，对开发树执行了 `git pull`，结果在 `main` 上生成了一个合并提交。怎么恢复？
 
-**答：** 当你在检出开发分支时调用 pull，就会出现这种情况。
+**答：** 在当前检出的开发分支上执行拉取时，就可能发生这种情况。
 
-许多开发者使用 `git pull --rebase` 来避免这种情况。
+许多开发者用 `git pull --rebase` 来避免。
 
-在 pull 之后，你将检出新的合并提交。Git 支持 `HEAD^#` 语法来查看合并提交的父提交：
+拉取之后，新生成的合并提交会处于检出状态。Git 支持 `HEAD^#` 语法来查看合并提交的父提交：
 
 ```sh
-git log --oneline HEAD^1   # 查看第一个父提交的提交
-git log --oneline HEAD^2   # 查看第二个父提交的提交
+git log --oneline HEAD^1   # 查看第一个父提交的提交记录
+git log --oneline HEAD^2   # 查看第二个父提交的提交记录
 ```
 
-从这些日志中，你可以轻松识别哪个提交是你的开发工作。然后，只需将分支重置为相应的 `HEAD^#`：
+从这些日志中，你能轻松判断哪个提交是你的开发工作。然后只需把分支重置到相应的 `HEAD^#`：
 
 ```sh
 git reset --hard HEAD^1
 ```
 
-此外，在此阶段执行 `git pull --rebase` 会将你的更改 rebase 到最新的 `freebsd/main`。
+另外，在此阶段执行 `git pull --rebase`，会把你在 `main` 上的改动变基到最新的 `freebsd/main` 上。
 
-**问：** 但我还需要修复 `main` 分支。我该怎么做？
+**问：** 但我还需要修正自己的 `main` 分支，该怎么做？
 
-**答：** Git 在 `freebsd/` 命名空间中跟踪远程仓库分支。要修复 `main` 分支，只需让它指向远程的 `main`：
+**答：** Git 在 `freebsd/` 命名空间中跟踪远端仓库的分支。要修正 `main` 分支，只需让它指向远端的 `main`：
 
 ```sh
 git branch -f main freebsd/main
 ```
 
-Git 中的分支并没有什么神奇之处：它们只是图上的标签，通过提交自动向前移动。因此上述操作可行，因为你只是移动了一个标签。分支没有需要保留的元数据。
+Git 中的分支没有什么神秘之处：它们只是图上的标签，会随着提交自动前移。所以上面的做法之所以有效，只是因为你移动了一个标签。这样做不需要保留分支的任何元数据。
 
-##### 5.6.2.4. 混合和匹配分支
+##### 5.6.2.4. 混合与匹配分支
 
-**问：** 我有两个分支 `worker` 和 `async`，我想把它们合并成一个名为 `feature` 的分支，同时保留两个分支中的提交记录，应该怎么做？
+**问：** 我有 `worker` 与 `async` 两个分支，想把它们合并成一个名为 `feature` 的分支，同时保留两者的提交。
 
-**答：** 这可以通过 `cherry pick` 来实现。
+**答：** 这是拣选的活儿。
 
 ```sh
 % git checkout worker
-% git checkout -b feature	# 创建一个新的分支
-% git cherry-pick main..async	# 将变更引入
+% git checkout -b feature	# 新建分支
+% git cherry-pick main..async	# 引入改动
 ```
 
-现在你就有了一个新的分支 `feature`。这个分支结合了两个分支的提交。你可以通过 `git rebase` 进一步修改它。
+现在你有了一个名为 `feature` 的新分支，它汇集了两个分支的提交。你还可以用 `git rebase` 进一步整理。
 
-**问：** 我有一个名为 `driver` 的分支，我想将其拆分为 `kernel` 和 `userland`，这样我就可以分别独立演进它们，并在每个分支准备好时提交它们。
+**问：** 我有一个名为 `driver` 的分支，想把它拆成 `kernel` 与 `userland`，以便分别演进，并各自就绪时分别提交。
 
-**答：** 这需要一些准备工作，但 `git rebase` 可以完成大部分工作。
+**答：** 这需要一点准备工作，但繁重的工作由 `git rebase` 完成。
 
 ```sh
-% git checkout driver		# 检出 driver 分支
+% git checkout driver		# 检出 driver
 % git checkout -b kernel	# 创建 kernel 分支
 % git checkout -b userland	# 创建 userland 分支
 ```
 
-现在你有了两个相同的分支。接下来是将提交拆分到这两个分支中的过程。我们假设 `driver` 中的所有提交都进入 `kernel` 或 `userland`，而不是两个分支。
+现在你有了两个完全相同的分支，接下来该分离提交。先假设 `driver` 中的所有提交都归入 `kernel` 或 `userland` 其中之一，而不同时归入两者。
 
 ```sh
 % git rebase -i main kernel
 ```
 
-在编辑器中，保留你想要的提交（通过 `p` 或 `pick` 行），删除不需要的提交（这看起来很吓人，但如果出错了，你可以通过 `driver` 分支重新开始，因为你还没有修改它）。
+只保留你想要的改动（对应 `p` 或 `pick` 行），删除不需要的提交（听起来吓人，但万一不行，你可以把这些全丢掉、用 `driver` 分支重来，因为你还没动过它）。
 
 ```sh
 % git rebase -i main userland
 ```
 
-对 `userland` 分支做同样的事。
+再对 `userland` 分支做与 `kernel` 分支相同的操作。
 
-**问：** 哇！我按照上述操作了，但忘记了 `kernel` 分支的一个提交。如何恢复这个提交？
+**问：** 太好了！我照着上面的做了，但漏掉了 `kernel` 分支里的一个提交。怎么补回？
 
-**答：** 你可以通过 `driver` 分支找到缺失提交的哈希，并将其 `cherry-pick` 到 `kernel` 分支。
+**答：** 可以用 `driver` 分支找出漏掉的那个提交的哈希，然后拣选它。
 
 ```sh
 % git checkout kernel
@@ -1356,47 +1365,47 @@ Git 中的分支并没有什么神奇之处：它们只是图上的标签，通�
 % git cherry-pick $HASH
 ```
 
-**问：** 好的。我的情况和上面一样，但我的提交都混在一起了。我需要将一个提交的部分内容放到一个分支，剩余部分放到另一个分支。事实上，我有好几个这样的提交。你提到的选择提交的 `rebase` 方法看起来有点棘手。
+**问：** 好。情况与上面相同，但我的提交混在一起了。我需要把一个提交的一部分分到某个分支，其余分到另一个分支。事实上我有好几个这样的提交。你说的用变基来挑选听起来挺棘手。
 
-**答：** 在这种情况下，你最好先整理原始分支，将提交拆分开来，然后使用上述方法将分支拆分。
+**答：** 这种情况下，更好的做法是先整理原始分支、把提交分开，再用上面的方法拆分分支。
 
-假设现在只有一个干净的提交。你可以使用 `git rebase` 中的 `edit` 选项，或者直接在当前提交上使用该操作。无论哪种方式，步骤都一样。首先，我们需要备份一个提交，并将更改留在工作区：
+假设只有一个提交，且树是干净的。你可以用 `git rebase` 加上 `edit` 行，也可以直接对顶端的提交操作，两种方式步骤相同。首先要回退一个提交，同时把改动留在树中不提交：
 
 ```sh
 % git reset HEAD^
 ```
 
-注意：此时不要加上 `--hard`，因为那样会将工作区的更改删除。
+注意：不要，再说一次，不要在这里加 `--hard`，因为它会把改动从树中一并删除。
 
-现在，如果你幸运的话，需要拆分的更改完全是基于文件的。在这种情况下，你可以像平常一样使用 `git add` 来将每组文件提交一次。注意：当你执行重置操作时，提交消息会丢失，所以如果需要保存消息，应该先保存一份副本（不过，你可以通过 `git log $HASH` 恢复提交消息）。
+如果运气好，需要拆分的改动完全按文件划分，那么对每组文件照常执行 `git add`，再 `git commit` 即可。注意：这样做时，重置会丢掉原来的提交信息，所以若你需要它，应先另存一份（不过 `git log $HASH` 也能找回）。
 
-如果不幸运，可能需要将文件拆分开来。这时你可以使用以下工具逐个处理文件：
+如果运气不好，就需要拆分文件内部。另有一个工具可以做到，你可以一次处理一个文件。
 
 ```sh
 git add -i foo/bar.c
 ```
 
-这将逐步显示差异，并提示你是否包含或排除每个变更块。完成后，使用 `git commit` 提交剩余的更改。如果有多个文件需要处理，你可以多次运行这个命令，通常我发现一次处理一个文件并使用 `git rebase -i` 将相关提交合并会更简单些。
+它会逐块遍历差异，逐个询问你是纳入还是排除该 hunk。处理完后执行 `git commit`，剩余的改动会留在树中。你也可以多次运行它，甚至跨多个文件运行（不过我觉得一次处理一个文件，再用 `git rebase -i` 把相关提交折叠到一起更省事）。
 
 ##### 5.6.2.5. 加入 FreeBSD GitHub 组织
 
-**问：** 我如何加入 FreeBSD GitHub 组织？
+**问：** 如何加入 FreeBSD GitHub 组织？
 
-**答：** 请参见 [我们的 GitHub Wiki 信息](https://wiki.freebsd.org/GitHub#Joining_the_Organisation) 页面了解详情。简而言之，所有 FreeBSD 提交者都可以加入。非提交者申请加入的，将根据具体情况进行审核。
+**答：** 详见[我们的 GitHub Wiki 说明](https://wiki.freebsd.org/GitHub#Joining_the_Organisation)。简言之，所有 FreeBSD 提交者都可加入；非提交者提出申请将逐案审议。
 
-#### 5.6.3. 克隆和镜像
+#### 5.6.3. 克隆与镜像
 
-**问：** 我想镜像整个 Git 仓库，怎么做？
+**问：** 我想镜像整个 Git 仓库，该怎么做？
 
-**答：** 如果你只是想镜像仓库，可以使用以下命令：
+**答：** 若你只想镜像，那么
 
 ```sh
 % git clone --mirror $URL
 ```
 
-但如果你希望用它做其他事情，那么你会需要重新克隆仓库。
+就够了。不过，如果你要把这份镜像用于“日后再重新克隆”以外的用途，它有两个缺点。
 
-首先，这会创建一个 "bare 仓库"，即只有仓库数据库，而没有已检出的工作区。这对于镜像非常好，但对于日常工作来说就不太合适了。你可以通过 `git worktree` 来解决这个问题：
+第一，这是“裸仓库”，只有仓库数据库，没有检出的工作树。这对镜像很好，对日常工作则很糟。可以用 `git worktree` 绕开：
 
 ```sh
 % git clone --mirror https://git.freebsd.org/ports.git ports.git
@@ -1406,43 +1415,43 @@ git add -i foo/bar.c
 % cd ../ports
 ```
 
-但是，如果你不打算将镜像用于进一步的本地克隆，那它就不太适合了。
+但如果你不打算用这份镜像再做本地克隆，那它就不合适了。
 
-第二个缺点是，Git 通常会重写上游的引用（如分支名、标签等），使得你的本地引用可以独立于上游发展。这意味着，如果你在该仓库中提交更改，除非是私人项目的分支，否则你会丢失更改。
+第二个缺点是，Git 通常会把上游的 refs（分支名、标签等）重写为本地形式，使本地 refs 可以独立于上游演进。这意味着，如果你在该仓库上向私有项目分支以外的地方提交，改动会丢失。
 
-**问：** 那我应该怎么办？
+**问：** 那我改用什么办法？
 
-**答：** 你可以将所有上游仓库的引用放入本地仓库的私有命名空间。Git 是通过 'refspec' 来克隆所有内容的，默认的 refspec 是：
+**答：** 你可以把上游仓库的所有 refs 塞进本地仓库的一个私有命名空间。Git 通过“refspec”克隆全部内容，默认的 refspec 是：
 
 ```sh
-fetch = +refs/heads/*:refs/remotes/freebsd/*
+        fetch = +refs/heads/*:refs/remotes/freebsd/*
 ```
 
-这意味着它只会获取分支的引用。
+它表示只抓取分支 refs。
 
-然而，FreeBSD 仓库包含了很多其他内容。你可以为每个引用命名空间添加显式的 refspec，或者选择获取所有内容。要设置你的仓库来执行这一操作：
+但 FreeBSD 仓库中还有不少其他内容。要看到它们，可以为每个 ref 命名空间显式添加 refspec，也可以抓取全部内容。按如下方式配置你的仓库：
 
 ```sh
 git config --add remote.freebsd.fetch '+refs/*:refs/freebsd/*'
 ```
 
-这会将上游仓库中的所有内容放入本地仓库的 `refs/freebsd/` 命名空间。请注意，这也会获取所有未转换的 vendor 分支，并且它们关联的引用数量非常庞大。
+这会把上游仓库中的一切放入本地仓库的 `refs/freebsd/` 命名空间。请注意，这也会抓取所有未转换的第三方分支，与之相关的 refs 数量相当大。
 
-你需要使用完整的名称来引用这些 "refs"，因为它们不在 Git 的常规命名空间中。
+引用这些 refs 时需要使用全名，因为它们不在 Git 的常规命名空间内。
 
 ```sh
 git log refs/freebsd/vendor/zlib/1.2.10
 ```
 
-上述命令会查看 zlib 的 vendor 分支日志，从 1.2.10 开始。
+会查看 zlib 第三方分支从 1.2.10 开始的日志。
 
-### 5.7. 与他人合作
+### 5.7. 与他人协作
 
-在像 FreeBSD 这样的大型项目中，良好的合作能力是软件开发的关键之一。在 FreeBSD 项目的 Git 仓库中，当前不允许用户创建的分支被推送到仓库中。因此，如果你希望与他人共享你的更改，你必须使用其他机制，例如托管的 GitLab 或 GitHub 来共享用户生成的分支。
+在 FreeBSD 这样庞大的项目上做好软件开发，关键之一是在把改动推入源码树之前能与人协作。FreeBSD 项目的 Git 仓库目前还不允许推送用户创建的分支，因此若想与他人分享改动，必须借助其他机制（如自建的 GitLab 或 GitHub）来共享用户生成分支中的改动。
 
-以下是如何创建一个基于 FreeBSD `main` 分支的用户生成分支，并将其推送到 GitHub 的步骤。
+下面的说明演示如何基于 FreeBSD 的 `main` 分支建立用户生成分支，并推送到 GitHub。
 
-在开始之前，确保你的本地 Git 仓库是最新的，并且设置了正确的远程源 [如上所示](https://docs.freebsd.org/en/articles/committers-guide/#keeping_current)。
+开始之前，请确保本地 Git 仓库已更新，并按前文所述设置了正确的 origins。
 
 ```sh
 % git remote -v
@@ -1450,9 +1459,9 @@ freebsd https://git.freebsd.org/src.git (fetch)
 freebsd ssh://git@gitrepo.freebsd.org/src.git (push)
 ```
 
-第一步是按照这些 [指南](https://docs.github.com/en/github/getting-started-with-github/fork-a-repo) 在 GitHub 上创建一个 [FreeBSD](https://github.com/freebsd/freebsd-src) 的 fork。这个 fork 的目标应该是你的个人 GitHub 账户（比如我的是 gvnn3）。
+第一步是在 GitHub 上按[这些指引](https://docs.github.com/en/github/getting-started-with-github/fork-a-repo)为 [FreeBSD](https://github.com/freebsd/freebsd-src) 创建派生仓库。派生目标应是你个人的 GitHub 账号（我的是 gvnn3）。
 
-然后，在本地系统上添加一个指向你 fork 的远程源：
+现在在本地系统中添加一个指向你派生仓库的远端：
 
 ```sh
 % git remote add github git@github.com:gvnn3/freebsd-src.git
@@ -1463,13 +1472,13 @@ freebsd	https://git.freebsd.org/src.git (fetch)
 freebsd	ssh://git@gitrepo.freebsd.org/src.git (push)
 ```
 
-现在，你可以创建一个分支 [如上所示](https://docs.freebsd.org/en/articles/committers-guide/#keeping_a_local_branch)。
+有了这些，就可以按前文所述创建分支。
 
 ```sh
 % git checkout -b gnn-pr2001-fix
 ```
 
-在你的分支中进行任何修改。完成后，进行构建和测试，当你准备好与他人合作时，就可以将你的更改推送到托管的分支了。在推送之前，你需要设置适当的上游分支，因为第一次尝试推送到 GitHub 时，Git 会提示你：
+在分支中随意修改。构建、测试，等准备好与他人协作时，就该把改动推送到你在托管平台上的分支。推送之前必须先设置合适的上游，正如你第一次尝试推送到 `github` 远端时 Git 会告诉你的：
 
 ```sh
 % git push github
@@ -1479,7 +1488,7 @@ To push the current branch and set the remote as upstream, use
     git push --set-upstream github gnn-pr2001-fix
 ```
 
-按照 Git 的建议设置推送上游分支后，推送就会成功：
+按 `git` 的建议设置推送即可成功：
 
 ```sh
 % git push --set-upstream github gnn-feature
@@ -1499,7 +1508,7 @@ To github.com:gvnn3/freebsd-src.git
 Branch 'gnn-feature' set up to track remote branch 'gnn-feature' from 'github'.
 ```
 
-之后对同一分支的更改将默认正确推送：
+此后对同一分支的改动默认会正确推送：
 
 ```sh
 % git push
@@ -1514,15 +1523,15 @@ To github.com:gvnn3/freebsd-src.git
    9e5243d7b659..cf6aeb8d7dda  gnn-feature -> gnn-feature
 ```
 
-此时，你的工作已推送到 GitHub 上的分支，并且你可以与其他协作者共享该链接。
+此时你的工作已在你 GitHub 上的分支中，可以把链接分享给其他协作者。
 
-### 5.8. 合并 GitHub Pull 请求
+### 5.8. 落地 GitHub 拉取请求
 
-本节介绍了如何将提交到 FreeBSD GitHub 镜像库的 GitHub Pull 请求合并到 FreeBSD 仓库。虽然这不是提交补丁的官方方式，但有时通过这种方式提交的修复非常有效，直接将它们合并到提交者的树上，再从那里推送到 FreeBSD 的树上是最简单的做法。类似的步骤也可以用于将其他仓库的分支合并进来。在合并他人的 Pull 请求时，特别需要小心检查所有更改，确保它们和提交时所展示的一致。
+本节说明如何落地针对 GitHub 上 FreeBSD Git 镜像提交的 GitHub 拉取请求。虽然目前这不是提交补丁的官方方式，但有时好的修复正是这样来的，最简便的做法就是把它弄进提交者的树中，再从那里推入 FreeBSD 的树。类似步骤也可用于从其他仓库拉取分支并落地。提交他人的拉取请求时，应格外仔细地检查所有改动，确保与所声称的完全一致。
 
-开始之前，确保本地 Git 仓库是最新的，并且正确设置了源仓库 [如上所示](https://docs.freebsd.org/en/articles/committers-guide/#keeping_current)。另外，请确保本地仓库有以下远程仓库设置：
+开始之前，请确保本地 Git 仓库已更新，并按前文所述设置了正确的 origins。此外，还要确保存在以下 origins：
 
-```
+```sh
 % git remote -v
 freebsd https://git.freebsd.org/src.git (fetch)
 freebsd ssh://git@gitrepo.freebsd.org/src.git (push)
@@ -1530,158 +1539,167 @@ github https://github.com/freebsd/freebsd-src (fetch)
 github https://github.com/freebsd/freebsd-src (fetch)
 ```
 
-Pull 请求通常很简单：请求只包含一个提交。在这种情况下，可以使用简化的方法，尽管上一节中介绍的方法也可以使用。这里，创建一个分支，将更改 cherry-pick（挑选提交），调整提交信息，进行测试后再推送。示例中使用了 `staging` 分支，但它可以是任何名称。该技术适用于 Pull 请求中任意数量的提交，尤其是当更改可以干净地应用到 FreeBSD 树时。当有多个提交时，特别是需要进行小调整时，使用 `git rebase -i` 比 `git cherry-pick` 更加有效。简而言之，这些命令会创建一个分支；从 Pull 请求中 cherry-pick 更改；测试；调整提交信息；并快进合并回 `main`。下面用 `$PR` 表示 PR 编号。在调整提交信息时，添加 `Pull Request: https://github.com/freebsd-src/pull/$PR`。所有提交到 FreeBSD 仓库的 Pull 请求都应至少由一人审查。审查者不必是提交者本人，但在这种情况下，提交者应当信任其他审查者的审查能力。在将 Pull 请求推送到仓库之前进行代码审查的提交者，应在提交中添加 `Reviewed by:` 行，因为在这种情况下审查并不是隐式的。还应将任何在 GitHub 上审查并批准该提交的人添加到 `Reviewed by:` 中。一如既往，应仔细检查更改是否完成了预期功能，并且不存在恶意代码。
+拉取请求往往很简单，只含一个提交。这种情况下可以用精简做法，上一节的做法同样可行。这里的做法是：新建分支、拣选改动、调整提交信息、做合理性检查，然后推送。本例使用 `staging` 分支，名字可任意。该手法适用于拉取请求中的任意数量提交，尤其是改动能干净地应用到 FreeBSD 树时。不过当有多个提交、尤其需要小幅调整时，`git rebase -i` 比 `git cherry-pick` 更好用。简言之，以下命令会新建分支、从拉取请求中拣选改动、进行测试、调整提交信息，再快进合并回 `main`。下文用 `$PR` 表示 PR 编号。调整信息时，加上 `Pull Request: https://github.com/freebsd-src/pull/$PR`。所有提交到 FreeBSD 仓库的拉取请求都应至少由一人审查。审查者不必是提交者本人，但若是本人提交，则应信任其他审查者有能力审查该提交。提交者在把拉取请求推入仓库之前做了代码审查的，应在提交中加上 `Reviewed by:` 一行，因为此时这并非默认隐含。在 GitHub 上审查并批准该提交的人也应加入 `Reviewed by:`。一如既往，应仔细确认改动确实实现了应有功能，且不含恶意代码。
 
 > **注意**
 >
->此外，请检查 Pull 请求的作者名称是否为匿名。GitHub 的 Web 编辑界面会生成类似如下的名称：
+> 另外，请检查拉取请求的作者名是否为匿名。GitHub 的 Web 编辑界面会生成这样的名字：
 >
->```sh
->Author:     github-user <38923459+github-user@users.noreply.github.com>
->```
+> ```sh
+> Author:     github-user <38923459+github-user@users.noreply.github.com>
+> ```
 >
->应礼貌地请求作者提供更好的名称和/或电子邮件。需格外小心，确保不引入风格问题或恶意代码。
+> 应当礼貌地请求作者提供更好的名字和/或邮箱。还应格外注意，确保不引入风格问题或恶意代码。
 
 ```sh
 % git fetch github pull/$PR/head:staging
-% git rebase -i main staging	# 将 staging 分支更新到最新，调整提交信息
-<进行必要的测试>
+% git rebase -i main staging	# 把 staging 分支前移，在此调整提交信息
+<在此按需测试>
 % git checkout main
-% git pull --ff-only		# 若时间已过，确保拉取最新的提交
+% git pull --ff-only		# 若已过了一段时间，取得最新内容
 % git checkout main
 % git merge --ff-only staging
-<再次测试如果需要>
+<如需要可再测试一次>
 % git push freebsd --push-option=confirm-author
 ```
 
-对于复杂的 Pull 请求，如果有多个提交并且有冲突，可以按照以下步骤进行：
+对于含多个提交、存在冲突的复杂拉取请求，按以下步骤操作。
 
-1. 检出 Pull 请求 `git checkout github/pull/XXX`
-2. 创建一个分支进行 rebase `git checkout -b staging`
-3. 将 `staging` 分支 rebase 到最新的 `main` 分支 `git rebase -i main staging`
-4. 解决冲突并进行必要的测试
-5. 将 `staging` 分支快进合并到 `main` 分支
-6. 最后的 sanity check，确保一切正常
-7. 推送到 FreeBSD 的 Git 仓库
+1. 检出该拉取请求：`git checkout github/pull/XXX`
+2. 创建用于变基的分支：`git checkout -b staging`
+3. 用 `git rebase -i main staging` 把 `staging` 分支变基到最新的 `main`
+4. 解决冲突，并进行所需的测试
+5. 按上面的方式把 `staging` 分支快进合并进 `main`
+6. 对改动做最后的合理性检查，确保一切正常
+7. 推送到 FreeBSD 的 Git 仓库。
 
-这些步骤同样适用于将其他地方开发的分支合并到本地树并提交。
+当把在别处开发的分支引入本地树以进行提交时，这套流程同样适用。
 
-完成 Pull 请求后，使用 GitHub 的 Web 界面关闭它。如果你的 `github` 原始库是通过 `https://` 配置的，那么你只需要 GitHub 账户来关闭该 Pull 请求。
+处理完拉取请求后，用 GitHub 的 Web 界面关闭它。值得一提的是，若你的 `github` origin 使用 `https://`，则整个过程中只有关闭拉取请求这一步需要 GitHub 账号。
 
 ## 6. 版本控制历史
 
-项目已经迁移到 [git](https://docs.freebsd.org/en/articles/committers-guide/#git-primer)。
+相关内容已迁至 [Git 入门](https://docs.freebsd.org/en/articles/committers-guide/#git-primer) 一节。
 
-FreeBSD 源代码仓库在 2008 年 5 月 31 日从 CVS 转移到 Subversion。第一个正式的 SVN 提交是 *r179447*。源代码仓库在 2020 年 12 月 23 日从 Subversion 转移到 Git。最后一个正式的 SVN 提交是 *r368820*，第一个正式的 Git 提交哈希是 *5ef5f51d2bef80b0ede9b10ad5b0e9440b60518c*。
+FreeBSD 源代码仓库于 2008 年 5 月 31 日从 CVS 切换到 Subversion。第一个真正的 SVN 提交是 *r179447*。源代码仓库于 2020 年 12 月 23 日从 Subversion 切换到 Git。最后一个真正的 svn 提交是 *r368820*。第一个真正的 git 提交哈希是 *5ef5f51d2bef80b0ede9b10ad5b0e9440b60518c*。
 
-FreeBSD `doc/www` 仓库在 2012 年 5 月 19 日从 CVS 转移到 Subversion。第一个正式的 SVN 提交是 *r38821*。文档仓库在 2020 年 12 月 8 日从 Subversion 转移到 Git。最后一个 SVN 提交是 *r54737*，第一个正式的 Git 提交哈希是 *3be01a475855e7511ad755b2defd2e0da5d58bbe*。
+FreeBSD `doc/www` 仓库于 2012 年 5 月 19 日从 CVS 切换到 Subversion。第一个真正的 SVN 提交是 *r38821*。文档仓库于 2020 年 12 月 8 日从 Subversion 切换到 Git。最后一个 SVN 提交是 *r54737*。第一个真正的 git 提交哈希是 *3be01a475855e7511ad755b2defd2e0da5d58bbe*。
 
-FreeBSD `ports` 仓库在 2012 年 7 月 14 日从 CVS 转移到 Subversion。第一个正式的 SVN 提交是 *r300894*。Ports 仓库在 2021 年 4 月 6 日从 Subversion 转移到 Git。最后一个 SVN 提交是 *r569609*，第一个正式的 Git 提交哈希是 *ed8d3eda309dd863fb66e04bccaa513eee255cbf*。
+FreeBSD `ports` 仓库于 2012 年 7 月 14 日从 CVS 切换到 Subversion。第一个真正的 SVN 提交是 *r300894*。Ports 仓库于 2021 年 4 月 6 日从 Subversion 切换到 Git。最后一个 SVN 提交是 *r569609*。第一个真正的 git 提交哈希是 *ed8d3eda309dd863fb66e04bccaa513eee255cbf*。
 
 ## 7. 设置、约定与传统
 
-作为新开发者，需要做一些准备工作。以下步骤仅适用于已获得提交权限的开发者。如果你没有提交权限，必须由导师来执行这些步骤。
+作为新开发者，有几件事需要处理。第一组步骤仅针对提交者。对于没有提交权限的人，这些步骤必须由导师完成。
 
-### 7.1. 对于新提交者
+### 7.1. 致新提交者
 
-已获得 FreeBSD 仓库提交权限的开发者，必须遵循以下步骤。
+获得 FreeBSD 各仓库提交权限的人必须遵循以下步骤。
 
-- 在提交每个更改之前，先获得导师的批准！
-- 所有 **src** 的提交首先必须提交到 FreeBSD-CURRENT，然后才能合并到 FreeBSD-STABLE。FreeBSD-STABLE 分支必须保持与该分支早期版本的 ABI 和 API 兼容性。不要合并破坏这种兼容性的更改。
+- 提交每一项此类改动之前，先取得导师批准！
+- 所有 **src** 的提交先进入 FreeBSD-CURRENT，之后才合并到 FreeBSD-STABLE。FreeBSD-STABLE 分支必须与该分支早期版本保持 ABI 与 API 兼容性。不要合并破坏这一兼容性的改动。
 
-**新提交者步骤**
+**新提交者的步骤**
 
 1. 添加作者条目
-   **doc/shared/authors.adoc** - 添加作者条目。后续步骤依赖于此条目，缺少此步骤会导致 **doc/** 构建失败。这是一个相对简单的任务，但仍然是测试版本控制技能的好方法。
 
-2. 更新开发者和贡献者列表
-   **doc/shared/contrib-committers.adoc** - 添加一条记录，这样就能在 [贡献者列表](https://docs.freebsd.org/en/articles/contributors/#staff-committers) 的“开发者”部分中看到它。条目按姓氏排序。
+   **doc/shared/authors.adoc**——添加作者条目。后续步骤依赖该条目，漏掉这一步会导致 **doc/** 构建失败。这项工作相对简单，但仍是检验版本控制技能的第一个好机会。
 
-   **doc/shared/contrib-additional.adoc** - *删除* 记录。条目按名字排序。
+2. 更新开发者与贡献者列表
 
-3. 添加新闻项
-   **doc/website/data/en/news/news.toml** - 添加一条记录。参考其他用于宣布新提交者的条目并遵循格式。使用提交权限批准邮件中的日期。
+   **doc/shared/contrib-committers.adoc**——添加一条记录，随后它会出现在[贡献者列表](https://docs.freebsd.org/en/articles/contributors/#staff-committers) 的“开发者”部分。条目按姓氏排序。
+
+   **doc/shared/contrib-additional.adoc**——*删除*该记录。条目按名字排序。
+
+3. 添加新闻条目
+
+   **doc/website/data/en/news/news.toml**——添加一条记录。参照其他宣布新提交者的条目，沿用其格式。使用提交权限批准邮件中的日期。
 
 4. 添加 PGP 密钥
-   Dag-Erling Smørgrav `des@FreeBSD.org` 已编写一个脚本 (**doc/documentation/tools/addkey.sh**) 使得此过程更简单。有关更多信息，请参见 [README](https://cgit.freebsd.org/doc/plain/documentation/static/pgpkeys/README) 文件。
 
-   使用 **doc/documentation/tools/checkkey.sh** 来验证密钥是否符合最低最佳实践标准。
+   Dag-Erling Smørgrav（`des@FreeBSD.org`）编写了 shell 脚本（**doc/documentation/tools/addkey.sh**）以简化这一操作。更多信息见 [README](https://cgit.freebsd.org/doc/plain/documentation/static/pgpkeys/README) 文件。
 
-   添加和检查密钥后，将更新后的文件添加到源控制并提交。此文件中的条目按姓氏排序。
+   用 **doc/documentation/tools/checkkey.sh** 验证密钥是否符合最低最佳实践标准。
+
+   添加并检查密钥后，把两份更新过的文件加入版本控制，然后提交。该文件中的条目按姓氏排序。
 
    > **注意**
    >
-   >确保在仓库中有一个当前的 PGP/GnuPG 密钥非常重要。这个密钥可能会被用来进行提交者的身份验证。例如，`FreeBSD Administrators <admins@FreeBSD.org>` 可能需要它来恢复账户。完整的 `FreeBSD.org` 用户密钥环可以从 [https://docs.FreeBSD.org/pgpkeys/pgpkeys.txt](https://docs.freebsd.org/pgpkeys/pgpkeys.txt) 下载。
+   > 在仓库中保有当前的 PGP/GnuPG 密钥非常重要。确认提交者身份时可能需要该密钥，例如 `FreeBSD Administrators <admins@FreeBSD.org>` 在账户恢复时可能需要它。`FreeBSD.org` 用户的完整密钥环可从 [https://docs.FreeBSD.org/pgpkeys/pgpkeys.txt](https://docs.FreeBSD.org/pgpkeys/pgpkeys.txt) 下载。
 
-5. 更新导师和学员信息
-   **src/share/misc/committers-<repository>.dot** - 向当前提交者部分添加一条记录，`repository` 是指 `doc`、`ports` 或 `src`，具体取决于授予的提交权限。
+5. 更新导师与学员信息
 
-   在底部部分为每个导师/学员关系添加一条记录。
+   **src/share/misc/committers-<repository>.dot**——在当前提交者部分添加一条记录，其中 *repository* 为 `doc`、`ports` 或 `src`，取决于所授予的提交权限。
+
+   在末尾部分为每一对导师/学员关系各添加一条记录。
 
 6. 更新 git mailmap 文件
-   **src/.mailmap**、**doc/.mailmap** 和 **ports/.mailmap** - 为你在成为 FreeBSD 提交者之前创建的提交添加一条记录。
 
-   将地址映射到你的 FreeBSD 地址，可以让我们更轻松地跟踪可能已经准备好获得提交权限的外部提交者。你也可以使用此功能来修正默认 `git log` 输出中的旧名称、拼写错误的名称等。
+   **src/.mailmap**、**doc/.mailmap** 与 **ports/.mailmap**——为你在成为 FreeBSD 提交者之前创建的提交添加一条记录。
+
+   把提交映射到你的 FreeBSD 地址，便于我们跟踪可能已经适合获得提交权限的外部提交者。你也可以借此修正默认 `git log` 输出中的旧姓名、拼写错误的姓名等。
 
 7. 生成 Kerberos 密码
-   请参阅 [Kerberos 和 LDAP Web 密码配置](https://docs.freebsd.org/en/articles/committers-guide/#kerberos-ldap)，为使用 FreeBSD 集群的其他服务（如 [bug-tracking 数据库](https://bugs.freebsd.org/bugzilla/)）生成或设置 Kerberos 账户（在此步骤中，你将获得 bug-tracking 账户）。
+
+   参见 [Kerberos 与 LDAP Web 密码](https://docs.freebsd.org/en/articles/committers-guide/#kerberos-ldap)，为使用 [bug 跟踪数据库](https://bugs.freebsd.org/bugzilla/)等其他 FreeBSD 服务生成或设置 Kerberos 账户（该步骤中你会获得一个 bug 跟踪账户）。
 
 8. 可选：启用 Wiki 账户
-   [FreeBSD Wiki](https://wiki.freebsd.org/) 账户 - Wiki 账户允许分享项目和想法。尚未拥有账户的人可以按照 [Wiki/About 页面](https://wiki.freebsd.org/Wiki/About) 上的说明获取账户。如果需要帮助，可以联系 [wiki-admin@FreeBSD.org](mailto:wiki-admin@FreeBSD.org)。
+
+   [FreeBSD Wiki](https://wiki.freebsd.org) 账户——Wiki 账户可用于分享项目与想法。尚无账户的人可按照 [Wiki/About 页面](https://wiki.freebsd.org/Wiki/About) 上的说明申请。若在 Wiki 账户方面需要帮助，请联系 [wiki-admin@FreeBSD.org](mailto:wiki-admin@FreeBSD.org)。
 
 9. 可选：更新 Wiki 信息
-   Wiki 信息 - 获得 Wiki 访问权限后，有些人会在 [How We Got Here](https://wiki.freebsd.org/HowWeGotHere)、[IRC Nicks](https://wiki.freebsd.org/IRC/Nicknames)、[Dogs of FreeBSD](https://wiki.freebsd.org/Community/Dogs) 或 [Cats of FreeBSD](https://wiki.freebsd.org/Community/Cats) 页面上添加条目。
+
+   Wiki 信息——获得 wiki 访问权限后，有人会在 [How We Got Here](https://wiki.freebsd.org/HowWeGotHere)、[IRC Nicks](https://wiki.freebsd.org/IRC/Nicknames)、[Dogs of FreeBSD](https://wiki.freebsd.org/Community/Dogs) 以及 [Cats of FreeBSD](https://wiki.freebsd.org/Community/Cats) 等页面上添加条目。
 
 10. 可选：在 Ports 中添加个人信息
-    **ports/astro/xearth/files/freebsd.committers.markers** 和 **src/usr.bin/calendar/calendars/calendar.freebsd** - 有些人会在这些文件中为自己添加条目，以显示自己所在的位置或生日日期。
+
+    **ports/astro/xearth/files/freebsd.committers.markers** 与 **src/usr.bin/calendar/calendars/calendar.freebsd**——有人会在这些文件中添加自己的条目，标明所在地或生日。
 
 11. 可选：避免重复邮件
-    订阅 [doc 仓库所有分支的提交消息](https://lists.freebsd.org/subscription/dev-commits-doc-all)、[ports 仓库所有分支的提交消息](https://lists.freebsd.org/subscription/dev-commits-ports-all) 或 [src 仓库所有分支的提交消息](https://lists.freebsd.org/subscription/dev-commits-src-all) 的用户，可能希望取消订阅，以避免接收到提交消息和后续邮件的重复副本。
 
-### 7.2. 对所有人的要求
+    订阅 [doc 仓库所有分支的提交消息](https://lists.FreeBSD.org/subscription/dev-commits-doc-all)、[Ports 仓库所有分支的提交消息](https://lists.FreeBSD.org/subscription/dev-commits-ports-all) 或 [src 仓库所有分支的提交消息](https://lists.FreeBSD.org/subscription/dev-commits-src-all) 的用户，可能希望退订，以免收到提交消息及后续邮件的重复副本。
 
-1. 向其他开发者介绍自己，否则没人知道你是谁，也不知道你在 FreeBSD 中的工作内容。介绍不需要是详尽的传记，只需要写一两段关于你是谁、你计划在 FreeBSD 中做什么以及你的导师是谁的内容。将此邮件发送到 FreeBSD 开发者邮件列表，这样你就可以开始了！
-2. 登录到 `freefall.FreeBSD.org` 并创建一个 **/var/forward/user** 文件（其中 *user* 是你的用户名），文件内容包含你希望将邮件转发到的电子邮件地址，邮件地址格式为 *你的用户名*@FreeBSD.org。此邮件包括所有提交消息以及任何发送到 FreeBSD 提交者邮件列表和 FreeBSD 开发者邮件列表的邮件。由于 `freefall` 上有些非常大的邮箱可能会在空间不足时未经警告被截断，因此请将其转发或保存到其他地方。
+### 7.2. 面向所有人
 
-   > **注意**
-   >
-   >如果你的电子邮件系统使用 SPF 严格规则，你应该将 `mx2.FreeBSD.org` 排除在 SPF 检查之外。
+1. 向其他开发者介绍自己，否则没人知道你是谁、在做什么。介绍不必是详尽传记，写一两段即可：你是谁、计划以开发者身份在 FreeBSD 中做什么、导师是谁。把邮件发送到 FreeBSD 开发者邮件列表，你就可以开始了。
 
-   由于处理垃圾邮件给中央邮件服务器带来的巨大负担，前端服务器会进行一些基本检查，并根据这些检查丢弃一些邮件。目前，唯一的检查是连接主机的 DNS 信息，但这可能会发生变化。一些人把这些检查归咎于导致有效邮件的丢失。要关闭这些检查，可以在 `freefall.FreeBSD.org` 上创建文件 **~/.spam_lover**。
+2. 登录 `freefall.FreeBSD.org`，创建一个 **/var/forward/user** 文件（其中 *user* 是你的用户名），内容为你希望接收发往 *yourusername*@FreeBSD.org 的邮件的地址。该地址会收到所有提交消息，以及发往 FreeBSD 提交者邮件列表和 FreeBSD 开发者邮件列表的其他邮件。在 `freefall` 上长期占位的超大邮箱在需要腾出空间时可能被无声截断，因此请转发或另存到别处。
 
    > **注意**
    >
-   >不是提交者但又是开发者的用户将无法订阅提交者或开发者邮件列表。订阅关系是依访问权限而定的。
+   > 如果你的邮件系统使用带严格规则的 SPF，应将 `mx2.FreeBSD.org` 排除在 SPF 检查之外。
+
+   处理垃圾邮件给负责邮件列表处理的中央邮件服务器带来沉重负担，因此前端服务器会做一些基本检查，并据检查结果丢弃部分邮件。目前唯一的检查是连接主机的 DNS 信息是否规范，但这一点可能会变。有人把这些检查当作有效邮件被退回的原因。若要为自己的邮件关闭这些检查，可在 `freefall.FreeBSD.org` 上创建名为 **~/.spam_lover** 的文件。
+
+   > **注意**
+   >
+   > 属于开发者但没有提交权限的人不会收到提交者或开发者邮件列表的订阅。订阅关系由访问权限决定。
 
 #### 7.2.1. SMTP 访问设置
 
-对于那些愿意通过 FreeBSD.org 基础设施发送电子邮件的人，请按照以下说明操作：
+若你希望通过 FreeBSD.org 的基础设施发送电子邮件，请按以下步骤操作：
 
 1. 将邮件客户端指向 `smtp.FreeBSD.org:587`。
 2. 启用 STARTTLS。
-3. 确保你的 `From:` 地址设置为 `你的用户名@FreeBSD.org`。
-4. 对于身份验证，你可以使用 FreeBSD Kerberos 用户名和密码（请参见 [Kerberos 和 LDAP Web 密码配置](https://docs.freebsd.org/en/articles/committers-guide/#kerberos-ldap)）。首选使用 `你的用户名/mail` 主体，因为它仅用于验证邮件资源。
+3. 确保你的 `From:` 地址设为 `_yourusername_@FreeBSD.org`。
+4. 身份验证可使用你的 FreeBSD Kerberos 用户名与密码（参见 [Kerberos 与 LDAP Web 密码](https://docs.freebsd.org/en/articles/committers-guide/#kerberos-ldap)）。首选 `_yourusername_/mail` 主体，因为它仅用于向邮件资源进行身份验证。
 
    > **注意**
    >
-   >在输入用户名时不要带 `@FreeBSD.org`。
-   > **注意**
+   > 输入用户名时不要包含 `@FreeBSD.org`。
    >
-   >额外说明：
+   > **补充说明**
    >
-   >- 只接受来自 `你的用户名@FreeBSD.org` 的邮件。如果你已作为某个用户认证，不允许你从另一个用户发送邮件。
-   >
-   >- 将附加一个包含 SASL 用户名的头部：（`认证发件人： 用户名`）。
-   >
-   >- 该主机对邮件发送有各种速率限制，以减少暴力攻击。
+   > - 只接受来自 `_yourusername_@FreeBSD.org` 的邮件。若你以某个用户身份通过验证，就不允许以另一个用户身份发信。
+   > - 会在头部附加 SASL 用户名：（`Authenticated sender: _username_`）。
+   > - 主机设有多种速率限制，以减少暴力破解尝试。
 
-##### 7.2.1.1. 使用本地 MTA 将电子邮件转发到 FreeBSD.org SMTP 服务
+##### 7.2.1.1. 使用本地 MTA 把邮件转发到 FreeBSD.org SMTP 服务
 
-也可以使用本地 MTA 将本地发送的邮件转发到 FreeBSD.org 的 SMTP 服务器。
+也可以使用本地 MTA，把本地发出的邮件转发到 FreeBSD.org 的 SMTP 服务器。
 
 **示例 1. 使用 Postfix**
 
-要告诉本地 Postfix 实例将来自 `你的用户名@FreeBSD.org` 的邮件转发到 FreeBSD.org 服务器，可以在 **main.cf** 文件中添加以下内容：
+要让本地 Postfix 实例把来自 `_yourusername_@FreeBSD.org` 的邮件转发到 FreeBSD.org 服务器，请在 **main.cf** 中添加：
 
 ```ini
 sender_dependent_relayhost_maps = hash:/usr/local/etc/postfix/relayhost_maps
@@ -1691,56 +1709,56 @@ smtp_sasl_password_maps = hash:/usr/local/etc/postfix/sasl_passwd
 smtp_use_tls = yes
 ```
 
-在 **/usr/local/etc/postfix/relayhost_maps** 中创建以下内容：
+创建 **/usr/local/etc/postfix/relayhost_maps**，内容如下：
 
 ```ini
-你的用户名@FreeBSD.org  [smtp.freebsd.org]:587
+yourusername@FreeBSD.org  [smtp.freebsd.org]:587
 ```
 
-在 **/usr/local/etc/postfix/sasl_passwd** 中创建以下内容：
+创建 **/usr/local/etc/postfix/sasl_passwd**，内容如下：
 
 ```ini
-[smtp.freebsd.org]:587          你的用户名:你的密码
+[smtp.freebsd.org]:587          yourusername:yourpassword
 ```
 
-如果邮件服务器被其他人使用，你可能希望防止他们从你的地址发送邮件。为此，可以在 **main.cf** 中添加以下内容：
+如果这台邮件服务器还有其他人使用，你可能需要防止他们以你的地址发信。为此，请在 **main.cf** 中添加：
 
 ```ini
 smtpd_sender_login_maps = hash:/usr/local/etc/postfix/sender_login_maps
 smtpd_sender_restrictions = reject_known_sender_login_mismatch
 ```
 
-在 **/usr/local/etc/postfix/sender_login_maps** 中创建以下内容：
+创建 **/usr/local/etc/postfix/sender_login_maps**，内容如下：
 
 ```ini
-你的用户名@FreeBSD.org 你的本地用户名
+yourusername@FreeBSD.org yourlocalusername
 ```
 
-其中 *你的本地用户名* 是用于连接到本地 Postfix 实例的 SASL 用户名。
+其中 *yourlocalusername* 是连接本地 Postfix 实例所用的 SASL 用户名。
 
 **示例 2. 使用 OpenSMTPD**
 
-要告诉本地 OpenSMTPD 实例将来自 `你的用户名@FreeBSD.org` 的邮件转发到 FreeBSD.org 服务器，可以在 **smtpd.conf** 中添加以下内容：
+要让本地 OpenSMTPD 实例把来自 `_yourusername_@FreeBSD.org` 的邮件转发到 FreeBSD.org 服务器，请在 **smtpd.conf** 中添加：
 
 ```ini
 action "freebsd" relay host smtp+tls://freebsd@smtp.freebsd.org:587 auth <secrets>
-match from any auth 你的本地用户名 mail-from "_你的用户名_@freebsd.org" for any action "freebsd"
+match from any auth yourlocalusername mail-from "_yourusername_@freebsd.org" for any action "freebsd"
 ```
 
-其中 *你的本地用户名* 是用于连接到本地 OpenSMTPD 实例的 SASL 用户名。
+其中 *yourlocalusername* 是连接本地 OpenSMTPD 实例所用的 SASL 用户名。
 
-在 **/usr/local/etc/mail/secrets** 中创建以下内容：
+创建 **/usr/local/etc/mail/secrets**，内容如下：
 
 ```ini
-freebsd	你的用户名:你的密码
+freebsd	yourusername:yourpassword
 ```
 
 **示例 3. 使用 Exim**
 
-要指示本地 Exim 实例将来自 `example@FreeBSD.org` 的所有邮件转发到 FreeBSD.org 服务器，可以在 Exim **配置文件** 中添加以下内容：
+要让本地 Exim 实例把来自 `_example_@FreeBSD.org` 的所有邮件转发到 FreeBSD.org 服务器，请在 Exim 配置文件中添加：
 
 ```ini
-Routers section: (在列表顶部)
+Routers section: (at the top of the list):
 freebsd_send:
    driver = manualroute
    domains = !+local_domains
@@ -1767,7 +1785,7 @@ freebsd_plain:
   client_condition = ${if eq{$host}{smtp.freebsd.org}}
 ```
 
-在 **/usr/local/etc/exim/freebsd_send** 中创建以下内容：
+创建 **/usr/local/etc/exim/freebsd_send**，内容如下：
 
 ```ini
 example@freebsd.org:smtp.freebsd.org::587
@@ -1775,164 +1793,185 @@ example@freebsd.org:smtp.freebsd.org::587
 
 ### 7.3. 导师
 
-所有新开发者在前几个月都会被分配一个导师。导师的职责是教导学员项目的规则和约定，并引导他们在开发者社区的初步步骤。导师还需要对学员在这一初期阶段的行为负责。
+所有新开发者在前几个月都会被分配导师。导师负责向学员传授项目的规则与约定，并引导其在开发者社区迈出第一步。导师还对该学员在这一初始阶段的行为负有个人责任。
 
-对于提交者：在没有得到导师批准的情况下，不能提交任何内容。提交信息中必须注明 `Approved by:` 行，记录导师的批准。
+对提交者而言：未先取得导师批准，不要提交任何内容。在提交信息中用 `Approved by:` 行记录该批准。
 
-当导师认为学员已经掌握了基础，并准备独立提交时，导师会在 **mentors** 文件中发布提交。这一文件位于每个代码库的 **admin** 孤立分支中。有关如何访问这些分支的详细信息，请参见 [admin](https://docs.freebsd.org/en/articles/committers-guide/#admin-branch)。
+当导师认为学员已掌握要领、可以独立提交时，会通过提交 **mentors** 文件来宣布这一点。该文件位于各仓库的 **admin** 孤立分支中。有关如何访问这些分支的详细信息，见 [admin 分支](https://docs.freebsd.org/en/articles/committers-guide/#admin-branch)。
 
 ## 8. 提交前审核
 
-代码审查是提高软件质量的一种方式。以下准则适用于对 `src` 仓库的 `main`（-CURRENT）分支的提交。其他分支以及 `ports` 和 `docs` 树有各自的审查政策，但这些准则一般适用于需要审查的提交：
+代码审核是提高软件质量的一种方式。以下准则适用于对 `src` 仓库 `main`（-CURRENT）分支的提交。其他分支以及 `ports` 与 `docs` 树各有自己的审核政策，但对需要审核的提交，这些准则通常适用：
 
-- 所有非琐碎的更改应在提交到仓库之前进行审核。
-- 审核可以通过电子邮件、Bugzilla、Phabricator 或其他机制进行。尽可能地，审核应当公开进行。
-- 负责代码更改的开发者同样负责进行所有必要的与审核相关的更改。
-- 代码审查是一个迭代过程，直到补丁准备好提交为止。具体来说，补丁发送到审查之后，在提交前应当收到明确的“看起来不错”反馈。在这点上，只要是明确的，可以采取任何适合的反馈形式。
-- 超时不能作为审查的替代。
+- 所有非琐碎的改动都应在提交到仓库之前经过审核。
+- 审核可通过电子邮件、在 Bugzilla 中、在 Phabricator 中或以其他方式进行。在可能的情况下，审核应当公开。
+- 负责某项代码改动的开发者，也负责完成所有与审核相关的必要修改。
+- 代码审核可以是反复迭代的过程，直到补丁可以提交为止。具体来说，补丁送审后应先得到明确的“看起来没问题”的结论，然后才能提交。只要表达明确，形式可依审核方式而定。
+- 超时不能代替审核。
 
-有时代码审查会比你预期的时间更长，尤其是对于大型功能。加速补丁审查的有效方法包括：
+有时代码审核的耗时会比你期望的更长，尤其是较大的特性。可采用的缩短补丁审核时间的做法有：
 
-- 审查他人的补丁。如果你提供帮助，其他人也更愿意为你提供帮助；良好的合作关系是我们的货币。
-- 提醒补丁。如果它很紧急，提供为什么这个补丁对你来说很重要的理由，并每隔几天提醒一次。如果不紧急，常见的礼貌提醒频率是每周一次。记住，你是在请求其他专业开发者宝贵的时间。
-- 在邮件列表、IRC 等平台寻求帮助。其他人可能能够直接帮助你，或者建议合适的审查者。
-- 将补丁分解成多个较小的补丁，这些补丁彼此依赖。补丁越小，别人快速审查它的概率越高。在做大范围更改时，从一开始就保持这一思路是有帮助的，因为事后将大改动拆分成小补丁通常很困难。
+- 审核他人的补丁。你乐于帮忙，别人也更愿意为你这样做；善意是我们最看重的资本。
+- 催促补丁。若事情紧急，说明为什么让该补丁合入对你很重要，并每隔几天催促一次。若不紧急，按惯例的礼貌频率是一周一次。记住，你占用的是其他专业开发者宝贵的时间。
+- 在邮件列表、IRC 等渠道求助。他人可能直接帮你，或推荐一位审核者。
+- 把补丁拆成若干个彼此依赖的较小补丁。补丁越小，有人愿意快速看一眼的可能性就越大。
 
-开发者应当作为审查者和被审查者参与代码审查。如果有人愿意审查你的代码，你也应该回报他人，审查他们的代码。需要注意的是，虽然任何人都可以审查并提供反馈，只有相关领域的专家才能批准更改。这通常是一个经常与相关代码一起工作的提交者。
+  进行大型改动时，从一开始就记住这一点很有帮助，因为事后把大改动拆小往往很困难。
 
-在某些情况下，可能没有相关领域的专家。在这种情况下，由经验丰富的开发者进行审查并结合适当的测试，通常也是足够的。
+开发者应既以审核者、也以被审核者的身份参与代码审核。如果有人愿意抽空审核你的代码，你也应对他人回报同样的善意。注意，任何人都可以审核补丁并给出反馈，但只有合适的领域专家才能批准改动。这通常是一位经常处理相关代码的提交者。
 
-## 9. 提交日志消息
+有时可能找不到领域专家。这种情况下，由有经验的开发者完成审核，并配合适当的测试即可。
 
-本节提供了一些关于提交日志格式的建议和传统。
+## 9. 提交后 LLM 审核
 
-### 9.1. 为什么提交信息很重要？
+srcmgr@ 运营 llm-postcr，由它审核 `src` 仓库的提交。它把每个提交交给大语言模型（LLM）以查找缺陷，目前经由 Claude Code 完成。它报告具体、可观察到的问题，而非风格问题。
 
-当你在 Git、Subversion 或其他版本控制系统（VCS）中提交更改时，你需要写一段描述该提交的文本——即提交信息。这个提交信息有多重要？是否应该花费一些精力来撰写它？如果你只是写了“修复了一个 bug”，真的有关系吗？
+llm-postcr 也会报告提交所涉代码中早已存在的缺陷。这类报告会标记为“pre-existing”，是否处理由提交者决定。例如，若某人修复了某个函数中的内存泄漏，该服务可能报告附近另一个函数中存在类似的泄漏，修复它显然是正确做法。反之，若缺陷影响很小，但修复它需要大量工作，那么搁置不处理也可能是合理选择。有疑问时，可向其他开发者或 srcmgr@ 求助。
 
-大多数项目有多个开发者，并且持续了一段时间。提交信息是与其他开发者进行沟通的重要方式，无论是当前开发者还是未来的开发者。
+该服务采用自愿加入机制。报告发给已加入的提交者，其余情况发给 srcmgr@。要加入，请在 `freefall.FreeBSD.org` 上创建 **~/.llm-postcr-opt-in** 文件。如果你的主目录不可被他人读取，请私下联系 srcmgr@。
 
-FreeBSD 拥有数百名活跃开发者和数十年的历史，涉及数十万次的提交。在这段时间里，开发者社区逐渐意识到好的提交信息有多么重要；有时候，这些经验是通过痛苦的教训获得的。
+报告由 LLM 撰写，可能有误。若某次提交修复了 llm-postcr 服务报告的缺陷，请在其日志消息中加入以下行：
 
-提交信息至少有三个目的：
+```sh
+Reported by:	llm-postcr
+```
+
+该服务不能替代提交前审核或测试。有关报告的反馈请发送给 srcmgr@。
+
+## 10. 提交日志消息
+
+本节给出关于提交日志格式的一些建议与惯例。
+
+### 10.1. 为什么提交信息重要？
+
+在 Git、Subversion 或其他版本控制系统（VCS）中提交改动时，系统会提示你写一段描述该提交的文字——提交信息。这条提交信息有多重要？值得花相当多的精力去写吗？如果只写一句 `fixed a bug`，真的会有影响吗？
+
+多数项目都有不止一位开发者，并会持续一段时间。提交信息是与现在和将来的其他开发者沟通的非常重要的手段。
+
+FreeBSD 有数百名活跃开发者，数十万个提交跨越数十年的历史。在此过程中，开发者社区认识到优秀提交信息的价值；其中有些是付出代价才学到的教训。
+
+提交信息至少有三种用途：
 
 - 与其他开发者沟通
-  FreeBSD 的提交会生成邮件发送到多个邮件列表。这些邮件包括提交信息和补丁本身的副本。提交信息还可以通过如 `git log` 等命令查看。这些信息有助于让其他开发者了解正在进行的更改；这些开发者可能希望测试该更改、对该主题有兴趣并希望更详细地审查，或者正在进行的项目可能会受益于与之的互动。
 
-- 使更改可发现
-  在一个拥有悠久历史的大型项目中，当调查某个问题或行为变化时，可能很难找到相关的更改。详细且冗长的提交信息可以使搜索与之相关的更改变得容易。例如，使用 `git log --since 1year --grep 'USB timeout'` 可以查找相关的历史更改。
+  FreeBSD 的提交会向多个邮件列表发送电子邮件，其中包含提交信息以及补丁本身的副本。提交信息也会通过 `git log` 之类的命令查看。这些方式让其他开发者了解正在进行的改动；对方可能想测试该改动，可能对该话题感兴趣并想更细致地审阅，也可能正在进行相关项目并希望借此交流获益。
 
-- 提供历史文档
-  提交信息为未来的开发者提供了更改的文档，也许是多年或几十年后。未来的开发者甚至可能是你，作为原作者。当今天看似显而易见的更改，可能在将来就变得不再那么明显了。
+- 让改动可被查找
 
-`git blame` 命令会标注源代码文件中的每一行，显示将其引入的更改（哈希值和主题行）。
+  在历史悠久的大型项目中，调查某个问题或行为变化时，可能很难找到所关注的改动。详尽细致的提交信息让检索可能相关的改动变得可行。例如 `git log --since 1year --grep 'USB timeout'`。
 
-在明确了提交信息的重要性之后，接下来是一个好的 FreeBSD 提交信息的要素：
+- 作为历史文档
 
-### 9.2. 从主题行开始
+  提交信息为将来的开发者记录改动，也许是数年或数十年之后。这位未来的开发者甚至可能就是原作者你。今天看起来显而易见的改动，很久之后未必如此。
 
-提交信息应以一行简短的主题开始，简要总结该更改。主题本身应该允许读者快速判断更改是否值得关注。
+`git blame` 命令会为源文件的每一行标注引入该行的改动（哈希与主题行）。
 
-### 9.3. 保持主题行简短
+说明重要性之后，以下是 FreeBSD 良好提交信息的要素：
 
-主题行应尽可能简短，同时保留必要的信息。这是为了使浏览 Git 日志更高效，并确保 `git log --oneline` 能在一个 80 列的行内显示短哈希和主题。一个好的经验法则是保持在 67 个字符以内，并尽可能控制在 50 个字符以内。
+### 10.2. 从主题行开始
 
-### 9.4. 如果适用，前缀主题行以组件名
+提交信息应以单行主题开头，简要概括改动。主题本身应让读者迅速判断该改动是否值得关注。
 
-如果更改涉及某个特定组件，主题行可以以该组件名称和冒号（`:`）为前缀。如果适用，请尝试使用与之前对相同文件提交时使用的前缀相同的前缀。
+### 10.3. 保持主题行简短
 
-✓ `foo: 添加 -k 选项以保持临时数据`
+主题行应在保留必要信息的前提下尽量简短。这样浏览 Git 日志更高效，`git log --oneline` 也能在 80 列的单行内显示短哈希与主题。一个经验法则是控制在 67 个字符以内，若有可能，争取 50 个字符以内。
 
-将前缀包含在建议的 67 字符限制内，以便 `git log --oneline` 不会换行。
+### 10.4. 如适用，为主题行加上组件前缀
 
-### 9.5. 主题行首字母大写
+若改动涉及特定组件，可在主题行前加上该组件名与冒号（:）。若适用，尽量沿用同一批文件此前提交所用的前缀。
 
-主题行的首字母应大写。前缀（如果有）除非必要，否则不需要大写（例如，`USB:` 需要大写）。
+✓ `foo: Add -k option to keep temporary data`
 
-### 9.6. 不要以标点符号结尾
+把该前缀计入上文建议的 67 字符限制，以便 `git log --oneline` 不至于换行。
 
-主题行不要以句号或其他标点符号结尾。在这方面，主题行像报纸头条一样。
+### 10.5. 主题首字母大写
 
-### 9.7. 使用空行分隔主题和正文
+主题本身的首字母应大写。前缀（如有）除非必要不大写（例如 `USB:` 仍大写）。
 
-主题和正文之间应使用空行进行分隔。
+### 10.6. 主题行不以标点结尾
 
-一些简单的提交不需要正文，只有主题。
+不要以句号或其他标点结尾。就此而言，主题行类似报纸标题。
 
-✓ `ls: 修复使用文本中的拼写错误`
+### 10.7. 用空行分隔主题与正文
 
-### 9.8. 限制消息的行宽为 72 列
+用空行把正文与主题分开。
 
-`git log` 和 `git format-patch` 会将提交信息缩进 4 个空格。限制在 72 列内能确保右侧有匹配的边距。将消息限制在 72 个字符以内还能够使提交信息在格式化补丁中低于 RFC 2822 提出的电子邮件行长度限制（78 字符）。这个限制对多种工具有良好的兼容性，避免了较长行长度带来的换行不一致问题。
+有些琐碎的提交不需要正文，只有主题。
 
-### 9.9. 使用现在时，命令式语气
+✓ `ls: Fix typo in usage text`
 
-这有助于简短的主题行，并保持一致性，包括自动生成的提交信息（例如，`git revert` 生成的提交信息）。当阅读一系列提交主题时，这一点尤为重要。将主题视作完成句子“当应用时，该更改将会……”的部分。
+### 10.8. 将消息限制在 72 列
 
-✓ `foo: 实现 -k（keep）选项`
-✗ `foo: 实现了 -k 选项`
-✗ `该更改在 foo 中实现了 -k 选项`
-✗ `添加了 -k 选项`
+`git log` 与 `git format-patch` 会把提交信息缩进四个空格。按 72 列换行可在右侧留出对称的边距。把消息限制在 72 个字符，还能让格式化补丁中的提交信息低于 RFC 2822 建议的电子邮件行长上限 78 个字符。该限制与多种可能渲染提交信息的工具都能很好地配合；行更长时换行可能不一致。
 
-### 9.10. 聚焦于“做了什么”和“为什么做”，而不是“如何做”
+### 10.9. 使用现在时、命令式语气
 
-解释更改实现了什么，以及为什么要做这个更改，而不是陈述具体如何实现。
+这有助于写出简短的主题行，并保持一致性，包括与自动生成的提交信息（例如 `git revert` 生成的）保持一致。在阅读一串提交主题时，这一点很重要。可以把主题看作补全“应用后，此改动将……”这句话。
 
-不要假设读者熟悉该问题。解释更改的背景和动机。如果有基准数据，提供这些数据。
+✓ `foo: Implement the -k (keep) option`
+✗ `foo: Implemented the -k option`
+✗ `This change implements the -k option in foo`
+✗ `-k option added`
 
-如果更改有任何限制或不完整的方面，在提交信息中描述它们。
+### 10.10. 关注做了什么和为什么，而非怎么做
 
-### 9.11. 考虑是否可以将提交信息中的某些部分写成代码注释
+说明改动达成了什么、为什么要做，而不是怎么做。
 
-有时在编写提交信息时，你可能会写下一两句话，解释某些复杂或令人困惑的更改。在这种情况下，考虑是否将这些解释作为代码中的注释，这样它们可以直接帮助未来的开发者（包括你自己）理解代码。
+不要假设读者熟悉该问题。解释改动的背景与动机。若你有基准测试数据，请一并给出。
 
-### 9.12. 为将来的自己编写提交信息
+若改动存在限制或未尽之处，请在提交信息中说明。
 
-当你为一个更改编写提交信息时，你心中已经掌握了所有相关背景——是什么促使了这次更改，考虑过并拒绝的其他方案、更改的限制等等。想象一下自己在一两年后再次查看这个更改时，写提交信息的方式应该包含所有这些必要的背景信息，以帮助未来的你理解为什么做出这个更改。
+### 10.11. 考虑提交信息的某些部分是否更适合写成代码注释
 
-### 9.13. 提交信息应该是自包含的
+写提交信息时，你有时会写上一两句，解释改动中某个棘手或令人困惑的方面。遇到这种情况，考虑把该解释作为注释写进代码本身是否有价值。
 
-你可以在提交信息中引用邮件列表帖子、基准测试结果网页或代码审查链接。然而，提交信息应包含所有相关信息，以防这些引用在未来不再可用。
+### 10.12. 为将来的自己写提交信息
 
-类似地，一个提交可能会引用之前的提交，比如修复 bug 或回退更改的情况。除了提交标识符（修订号或哈希值），还应包括引用提交的主题行（或其他合适的简短引用）。随着每次版本控制系统（VCS）迁移（从 CVS 到 Subversion，再到 Git），早期系统的修订标识符可能变得难以追溯。
+写某次改动的提交信息时，你对全部背景了然于心——是什么促成了改动、考虑过并否决了哪些备选方案、改动有哪些限制等等。设想一两年后你重新审视该改动，并据此撰写提交信息，使其能提供这些必要的背景。
 
-### 9.14. 在脚注中包含适当的元数据
+### 10.13. 提交信息应能独立成立
 
-除了在每个提交中包含有意义的消息外，可能还需要附加一些额外的信息。
+你可以引用邮件列表帖子、基准测试结果网站或代码审核链接。但提交信息本身应包含所有相关信息，以防这些引用将来不可访问。
 
-这些信息由一行或多行构成，每行包含关键字或短语、一个冒号、制表符进行格式化，然后是附加信息。
+同样，某次提交可能引用之前的提交，例如修复缺陷或回退时。除提交标识（修订号或哈希）外，还应写出被引用提交的主题行（或其他合适的简短引用）。随着每次 VCS 迁移（从 CVS 到 Subversion 再到 Git），旧系统的修订号标识可能变得难以追溯。
 
-对于那些可以有多个值的关键字（例如，`PR:` 后跟以逗号分隔的 PR 列表），可以多次使用相同的关键字，以避免歧义或提高可读性。
+### 10.14. 在页脚中包含适当的元数据
+
+除了为每次提交写入有信息量的消息外，可能还需要一些附加信息。
+
+这些信息由一行或多行组成，每行含关键字或短语、冒号、用于对齐的制表符，然后是附加信息。
+
+对于多个值都合理的关键字（例如用逗号分隔的 PR 列表配合 `PR:`），允许重复使用同一关键字，以避免歧义或提高可读性。
 
 关键字或短语如下：
 
-| **`PR:`**                | 受此提交影响的缺陷报告（如果有的话）（通常是通过关闭此报告）。多个 PR 可以在一行中列出，使用逗号或空格分隔。                     |
-| ------------------------ | ---------------------------------------------------------------------------- |
-| **`Reported by:`**       | 报告问题的人的姓名和电子邮件地址；对于开发者，通常仅使用 FreeBSD 集群上的用户名。通常在没有 PR 的情况下使用，例如问题是通过邮件列表报告的。 |
-| **`Submitted by:`**（已废弃） | 提交了更改但未提供完整有效补丁（尤其是没有有效电子邮件）的作者姓名。提交的补丁应通过 `git commit --author` 设置作者，提供完整姓名和有效电子邮件地址。在迁移到 Git 允许分开作者和提交者字段之前，此字段用于贡献的补丁。          |
-| `Reviewed by:` | 审查此更改的人员的姓名和电子邮件地址；对于开发者，只需提供 FreeBSD 集群上的用户名。如果补丁提交到邮件列表进行审查，并且审查结果是积极的，那么只需包括列表名称。如果审查者不是项目成员，则提供姓名、电子邮件，并在 Ports 的情况下，如果是外部角色，如维护者。开发者审查：`Reviewed by: 用户名`。非开发者的 Ports 维护者审查：`Reviewed by: 全名 <valid@email> (maintainer)`。 |
-| `Tested by:` | 测试此更改的人员的姓名和电子邮件地址；对于开发者，只需提供 FreeBSD 集群上的用户名。 |
-| `Discussed with:` | 提供有意义反馈、对补丁做出贡献的人员的姓名和电子邮件地址；对于开发者，只需提供 FreeBSD 集群上的用户名。通常用于感谢那些没有明确审查、测试或批准更改，但仍然为更改周围的讨论做出贡献，从而改进并更好地理解其对 FreeBSD 项目的影响的人。 |
-| `Approved by:` | 批准更改的人员的姓名和电子邮件地址；对于开发人员，仅为 FreeBSD 集群中的用户名。有几种情况是常见的需要批准：当一个新提交者处于导师指导下；提交到被 LOCKS 文件（src）覆盖的区域；在发布周期期间；提交到你没有提交权限的仓库（例如，src 提交者提交到 docs）；提交到由其他人维护的 Port。在导师指导下时，在提交之前获得导师的批准。在此字段中输入导师的用户名，并注明他们是导师：`Approved by: 导师的用户名 (mentor)`。如果是团队批准了这些提交，则应包含团队名称，后跟括号中的批准者用户名。例如：`Approved by: re (用户名)`。 |
-| `Obtained from:`         | 获取代码的项目名称（如果有的话）。不要使用此行来注明个人的姓名。                                                                                                                                                                                                                                                                                                                            |
-| `Fixes:`                 | 此更改修复的提交的 Git 短哈希和标题行，通过 `git log -n 1 --pretty=format:'%h ("%s")' GIT-COMMIT-HASH` 返回。                                                                                                                                                                                                                                                                     |
-| `MFC after:`             | 若要接收在稍后日期 MFC 的电子邮件提醒，请指定计划进行 MFC 的天数、周数或月数。                                                                                                                                                                                                                                                                                                                |
-| `MFC to:`                | 如果提交应合并到某些稳定分支，请指定分支名称。                                                                                                                                                                                                                                                                                                                                     |
-| `MFH:`                   | 如果提交将合并到某个 ports 季度分支名称，请指定季度分支。例如 `2021Q2`。                                                                                                                                                                                                                                                                                                                |
-| `Relnotes:`              | 如果该更改是下一个发布版本的发布说明的候选项，请设置为 `yes`。候选项包括用户可见的更改、新功能、兼容性破坏等。如果忘记设置此行，或想提供更多细节，可在 src 树根目录的 `RELNOTES` 文件中添加条目。`RELNOTES` 文件用于生成下一个发布版本的发布说明。请勿使用 `Relnotes:` 行描述更改：其唯一有效值是 `yes`。                                                                                                                                                                                                                                                                                                                          |
-| `Security:`              | 如果更改与安全漏洞或安全暴露相关，请包括一个或多个参考或问题描述。如果可能，包含 VuXML URL 或 CVE ID。                                                                                                                                                                                                                                                                                                |
-| `Event:`                 | 进行此提交的事件描述。如果这是一个定期事件，请在其中添加年份甚至月份。例如，可以写为 `FooBSDcon 2019`。这一行的目的是对会议、聚会及其他类型的聚集给予认可，并展示这些活动的意义。请不要将此行用于 `Sponsored by:`，该行用于注明资助特定功能或开发人员的组织。                                                                                                                                                                                                             |
-| `Sponsored by:`          | 为此更改提供赞助的组织（如果有的话）。多个组织请用逗号分隔。如果仅部分工作得到资助，或不同作者获得了不同程度的资助，请在每个赞助商名称后给出适当的说明。例如，`Example.com (alice, code refactoring), Wormulon (bob), Momcorp (cindy)` 表示 Alice 得到了 Example.com 的资助以进行代码重构，Wormulon 资助了 Bob 的工作，Momcorp 资助了 Cindy 的工作。其他作者未获得资助或选择不列出资助。                                                                                                   |
-| `Pull Request:`          | 该更改作为拉取请求或合并请求提交到 FreeBSD 的公共只读 Git 仓库。应包括拉取请求的完整 URL，因为它们通常作为代码审查。例如：`https://github.com/freebsd/freebsd-src/pull/745`                                                                                                                                                                                                                                     |
-| `Closes:`                | 此更改结束了在指定 GitHub Pull 请求中讨论的补丁系列，并关闭该请求。应包括拉取请求的完整 URL，因为它们通常作为代码审查。例如：`https://github.com/freebsd/freebsd-src/pull/745`                                                                                                                                                                                                                                      |
-| `Co-authored-by:`        | 提交的其他作者的姓名和电子邮件地址。GitHub 对 Co-authored-by 说明有详细描述，详情见 [https://docs.github.com/en/pull-requests/committing-changes-to-your-project/creating-and-editing-commits/creating-a-commit-with-multiple-authors](https://docs.github.com/en/pull-requests/committing-changes-to-your-project/creating-and-editing-commits/creating-a-commit-with-multiple-authors)。 |
-| `Signed-off-by:`         | 该 ID 认证符合 [https://developercertificate.org/](https://developercertificate.org/) 的要求。                                                                                                                                                                                                                                                                       |
-| `Differential Revision:` | Phabricator 审查的完整 URL。此行 *必须是最后一行*。例如：`https://reviews.freebsd.org/D1708`。                                                                                                                                                                                                                                                                                  |
-
+| 关键字 | 说明 |
+| --- | --- |
+| `PR:` | 受本次提交影响（通常是因该提交而关闭）的问题报告（如果有）。可在同一行中指定多个 PR，用逗号或空格分隔。 |
+| `Reported by:` | 报告该问题的人的姓名与电子邮件地址；对于开发者，只写其在 FreeBSD 集群上的用户名。通常在没有 PR 时使用，例如问题是在邮件列表上报告的。 |
+| `Submitted by:`（不推荐） | 提交改动但未提供完整有效补丁（尤其是没有有效电子邮件）的作者姓名。提交的补丁应通过 `git commit --author` 设置作者的全名与有效电子邮件。在迁移到 Git、允许作者与提交者字段分离之前，该字段用于外部贡献的补丁。 |
+| `Reviewed by:` | 审核该改动的人的姓名与电子邮件地址；对于开发者，只写其在 FreeBSD 集群上的用户名。若补丁被提交到邮件列表请求审核且审核结果正面，只写列表名即可。若审核者不是项目成员，请给出姓名、邮箱，若涉及 Ports，再给出外部角色，例如 maintainer。审核者为开发者时写 `Reviewed by: username`；审核者为非开发者的 Ports maintainer 时写 `Reviewed by: Full Name <valid@email> (maintainer)`。 |
+| `Tested by:` | 测试该改动的人的姓名与电子邮件地址；对于开发者，只写其在 FreeBSD 集群上的用户名。 |
+| `Discussed with:` | 通过提供有意义的反馈而对补丁有所贡献的人的姓名与电子邮件地址；对于开发者，只写其在 FreeBSD 集群上的用户名。通常用于感谢那些未明确审核、测试或批准改动，但参与了围绕该改动的讨论，从而使改动得以改进、让人更好地理解其影响的人。 |
+| `Approved by:` | 批准该改动的人的姓名与电子邮件地址；对于开发者，只写其在 FreeBSD 集群上的用户名。以下情形按惯例需要批准：新提交者处于导师指导期间；提交涉及 LOCKS 文件所覆盖的树区域（src）；发布周期期间；在不持有提交权限的仓库中提交非显而易见的改动（例如 src 提交者向 docs 提交，显而易见的修复用 `Reviewed by:` 即可）；提交由他人维护的 port。处于导师指导期间时，应在提交前取得导师批准，在该字段填写导师的用户名并注明其导师身份，例如 `Approved by: username-of-mentor (mentor)`。若由某个团队批准，写出团队名称，后跟括号中的批准者用户名，例如 `Approved by: re (username)`。 |
+| `Obtained from:` | 代码来源项目的名称（如果有）。不要在该行填写个人姓名。 |
+| `Fixes:` | 本次改动所修复的提交的 Git 短哈希与标题行，由 `git log -n1 --format='%h ("%s")' GIT-COMMIT-HASH` 返回。之所以包含提交标题，是为了在将来的 VCS 迁移使哈希引用失效时仍能定位被引用的提交。 |
+| `MFC after:` | 若希望在稍后某个日期收到 MFC 的电子邮件提醒，请指定计划执行 MFC 之前的天数、周数或月数。 |
+| `MFC to:` | 若该提交只应合并到部分稳定分支，请指定分支名。 |
+| `MFH:` | 若该提交要合并到 Ports 的季度分支，请指定该季度分支。例如 `2021Q2`。 |
+| `Relnotes:` | 若该改动是所在分支下一次发布说明的候选内容，设为 `yes`。候选内容包括用户可见的改动、新特性、兼容性破坏等。若忘记设置该行，或想提供更多细节，可在 src 树根目录的 `RELNOTES` 文件中添加一条记录。`RELNOTES` 文件用于生成下一次发布的发布说明。不要用 `Relnotes:` 行描述改动：它唯一有效的值是 `yes`。 |
+| `Security:` | 若改动与安全漏洞或安全暴露面有关，请给出一个或多个引用或问题描述。如有可能，附上 VuXML URL 或 CVE ID。 |
+| `Event:` | 做出该提交时所在活动的说明。如果这是重复举办的活动，请加上年份甚至月份，例如 `FooBSDcon 2019`。该行的用意在于认可各类会议、聚会及其他形式的交流活动，并表明这些活动有其价值。请不要为此使用 `Sponsored by:` 行，因为该行用于赞助某些特性或从事这些工作的开发者的组织。 |
+| `Sponsored by:` | 本次改动的赞助组织（如果有）。多个组织用逗号分隔。若只有部分工作获得赞助，或向不同作者提供的赞助额度不同，请在每个赞助方名称后的括号中作出相应说明。例如 `Example.com (alice, code refactoring), Wormulon (bob), Momcorp (cindy)` 表示 Alice 由 Example.com 赞助进行代码重构，Wormulon 赞助了 Bob 的工作，Momcorp 赞助了 Cindy 的工作。其他作者或未获赞助，或选择不列出赞助方。 |
+| `Pull Request:` | 该改动以 pull request 或 merge request 的形式提交到 FreeBSD 某个公开只读 Git 仓库。应写出该 pull request 的完整 URL，因为它们常常同时充当代码审核。例如 `https://github.com/freebsd/freebsd-src/pull/745`。 |
+| `Closes:` | 该改动结束在指定 Github pull request 上讨论的补丁系列，并关闭该请求。应写出该 pull request 的完整 URL，因为它们常常同时充当代码审核。例如 `https://github.com/freebsd/freebsd-src/pull/745`。 |
+| `Co-authored-by:` | 该提交其他作者的姓名与电子邮件地址。GitHub 对 Co-authored-by 尾注有详细说明，见 [https://docs.github.com/en/pull-requests/committing-changes-to-your-project/creating-and-editing-commits/creating-a-commit-with-multiple-authors](https://docs.github.com/en/pull-requests/committing-changes-to-your-project/creating-and-editing-commits/creating-a-commit-with-multiple-authors)。 |
+| `Signed-off-by:` | 该标识用于声明遵守 [https://developercertificate.org/](https://developercertificate.org/) 的要求。 |
+| `Differential Revision:` | Phabricator 审核的完整 URL。该行*必须*是最后一行。例如 `https://reviews.freebsd.org/D1708`。 |
 
 **示例 4. 基于 PR 的提交日志**
 
-该提交基于 John Smith 提交的 PR 中的补丁。提交消息中的 "PR" 字段已填写。
+该提交基于 John Smith 提交的 PR 中的补丁。提交信息的“PR”字段已填写。
 
 ```sh
 ...
@@ -1940,11 +1979,11 @@ FreeBSD 拥有数百名活跃开发者和数十年的历史，涉及数十万次
 PR:		12345
 ```
 
-提交者使用 `git commit --author "John Smith <John.Smith@example.com>"` 设置补丁的作者。
+提交者用 `git commit --author "John Smith <John.Smith@example.com>"` 设定补丁作者。
 
 **示例 5. 需要审核的提交日志**
 
-虚拟内存系统正在进行更改。补丁已发布到适当的邮件列表（在此案例中为 `freebsd-arch`），并且更改已获得批准。
+虚拟内存系统正处于改动之中。在把补丁发布到适当的邮件列表（此处为 `freebsd-arch`），且改动获得批准之后：
 
 ```sh
 ...
@@ -1954,7 +1993,7 @@ Reviewed by:	-arch
 
 **示例 6. 需要批准的提交日志**
 
-提交一个 Port，在与列出的 MAINTAINER 一起工作后，MAINTAINER 允许继续提交。
+提交某个 port，此前已与所列 `MAINTAINER` 协作，对方表示可以提交。
 
 ```sh
 ...
@@ -1962,11 +2001,11 @@ Reviewed by:	-arch
 Approved by:	abc (maintainer)
 ```
 
-其中 *abc* 是批准人的账户名。
+其中 *abc* 是批准者的账号名。
 
 **示例 7. 引入来自 OpenBSD 的代码的提交日志**
 
-提交一些基于 OpenBSD 项目工作的代码。
+提交某些基于 OpenBSD 项目所做工作的代码。
 
 ```sh
 ...
@@ -1974,9 +2013,9 @@ Approved by:	abc (maintainer)
 Obtained from:	OpenBSD
 ```
 
-**示例 8. 提交到 FreeBSD-CURRENT 的更改，计划在稍后日期合并到 FreeBSD-STABLE**
+**示例 8. 计划稍后合并到 FreeBSD-STABLE 的 FreeBSD-CURRENT 改动的提交日志**
 
-提交一些代码，该代码将在两周后从 FreeBSD-CURRENT 合并到 FreeBSD-STABLE 分支。
+提交某些代码，它们将在两周后从 FreeBSD-CURRENT 合并到 FreeBSD-STABLE 分支。
 
 ```sh
 ...
@@ -1984,15 +2023,15 @@ Obtained from:	OpenBSD
 MFC after:	2 weeks
 ```
 
-其中 *2* 是计划进行 MFC 的天数、周数或月数。`weeks` 选项可以是 `day`、`days`、`week`、`weeks`、`month`、`months`。
+其中 *2* 是计划执行 MFC 之前的天数、周数或月数。*weeks* 处可用的取值为 `day`、`days`、`week`、`weeks`、`month`、`months`。
 
-这些信息常常需要组合在一起。
+这些信息常常需要组合使用。
 
-考虑以下情况：一个用户提交了包含来自 NetBSD 项目的代码的 PR。查看 PR 后，开发人员发现这是他们通常不工作的区域，因此他们让 `arch` 邮件列表审核了该更改。由于该更改复杂，开发人员决定在一个月后进行 MFC，以便进行充分的测试。
+设想有用户提交了一个包含 NetBSD 项目代码的 PR。开发者查看该 PR 后发现，这并非自己通常负责的树区域，于是请 `arch` 邮件列表审核该改动。由于改动复杂，开发者选择在一个月后再 MFC，以便有充足的测试时间。
 
-提交中应包含的额外信息如下：
+提交中需要包含的附加信息大致如下：
 
-**示例 9. 组合提交日志示例**
+**示例 9. 组合提交日志**
 
 ```sh
 PR:		54321
@@ -2002,11 +2041,11 @@ MFC after:	1 month
 Relnotes:	yes
 ```
 
-## 10. 新文件的首选许可证
+## 11. 新文件的首选许可证
 
-FreeBSD 项目的完整许可证政策记录在 [FreeBSD 许可证政策](https://docs.freebsd.org/en/articles/license-guide/) 文章中。本节的其余部分旨在帮助你入门。作为一条规则，若有疑问，请询问。提供建议比修复源代码树更容易。
+FreeBSD 项目完整的许可证政策记录在 [FreeBSD 许可证政策](https://docs.freebsd.org/en/articles/license-guide/) 一文中。本节其余内容旨在帮你起步。一般而言，有疑问就问：给出建议远比修复源代码树容易。
 
-强烈推荐使用仅 SPDX 标记。FreeBSD 项目使用以下文本作为首选许可证：
+强烈建议只使用 SPDX 标注许可证。FreeBSD 项目将下列文本作为首选许可证声明：
 
 ```c
 /*
@@ -2016,655 +2055,700 @@ FreeBSD 项目的完整许可证政策记录在 [FreeBSD 许可证政策](https:
  */
 ```
 
-首选顺序是版权声明在前，然后是 `SPDX-License-Identifier`，但两种顺序均可接受。对 FreeBSD 的新贡献应使用 BSD-2-Clause 许可证。FreeBSD 项目不允许在新代码中使用"广告条款"。如果树中的代码包含广告条款，请考虑切换到不含该条款的许可证。
+首选的顺序是先写版权声明，再写 SPDX-License-Identifier，两种顺序都可接受。向 FreeBSD 的新贡献应使用 BSD-2-Clause 许可证。FreeBSD 项目不允许在新代码中出现“广告条款”。如果树中已有代码带有广告条款，请考虑改用不含该条款的许可证。
 
-FreeBSD 项目不鼓励使用全新的许可证或标准许可证的变体。新许可证需要得到 [core@FreeBSD.org](mailto:core@FreeBSD.org) 的批准才能存入 `src` 仓库。树中使用的许可证越多，给那些希望利用这些代码的人带来的问题就越多，通常是由于不清晰的许可证条款导致的意外后果。
+FreeBSD 项目不鼓励全新的许可证以及对标准许可证的变体。新许可证需要获得 core@FreeBSD.org 的批准。
 
-项目政策要求，某些非 BSD 许可证下的代码只能放置在仓库的特定部分，在某些情况下，编译必须是有条件的，甚至默认禁用。例如，GENERIC 内核必须仅在与 BSD 许可证相同或实质上相似的许可证下编译。GPL、APSL、CDDL 等许可证的软件不得编译到 GENERIC 中。
+项目政策规定，某些非 BSD 许可证下的代码只能放在仓库的特定部分，某些情况下编译必须是条件性的，甚至默认禁用。例如，GENERIC 内核只能在等同于或实质类似于 BSD 许可证的许可证下编译。GPL、APSL、CDDL 等许可证的软件不得编译进 GENERIC。
 
-开发者需注意，在开源中，正确处理 "开源" 和 "源代码" 一样重要，因为不当处理知识产权会带来严重后果。任何问题或疑虑应立即向核心团队报告。
+提醒开发者：在开源中，把“open”这一半做对与把“source”这一半做对同样重要，因为对知识产权的不当处理会带来严重后果。任何疑问或顾虑都应立即提请核心团队注意。
 
-## 11. 跟踪授予 FreeBSD 项目的许可证
+## 12. 跟踪授予 FreeBSD 项目的许可证
 
-FreeBSD 项目的仓库中存在一些软件或数据，已授予特殊许可证以便我们使用。一个例子是 Terminus 字体，用于 [vt(4)](https://man.freebsd.org/cgi/man.cgi?query=vt&sektion=4&format=html)。在这里，作者 Dimitar Zhekov 允许我们使用 `Terminus BSD Console` 字体，并为其提供了一个 2 条款 BSD 许可证，而不是他通常使用的开放字体许可证。
+仓库中有些软件或数据是 FreeBSD 项目获得特别许可才能使用的。一个例子是供 [vt(4)](https://man.freebsd.org/cgi/man.cgi?query=vt&sektion=4&format=html) 使用的 Terminus 字体：其作者 Dimitar Zhekov 允许我们在 2 条款 BSD 许可证下使用“Terminus BSD Console”字体，而非他通常采用的常规 Open Font License。
 
-显然，记录所有此类许可证授权是明智的。为此，[core@FreeBSD.org](mailto:core@FreeBSD.org) 决定保持它们的档案。每当 FreeBSD 项目被授予特殊许可证时，我们要求通知 [core@FreeBSD.org](mailto:core@FreeBSD.org)。任何参与安排此类许可证授权的开发者，请将以下详细信息发送给 [core@FreeBSD.org](mailto:core@FreeBSD.org)：
+记录这类许可授予显然是有意义的。为此，core@FreeBSD.org 决定保存一份存档。每当 FreeBSD 项目获得特别许可，我们都要求通知 core@FreeBSD.org。参与安排此类许可授予的开发者，请把以下细节发送给 core@FreeBSD.org：
 
-- 授予特殊许可证的个人或组织的联系信息。
-- 仓库中哪些文件、目录等受该许可证授权，包括提交的任何特别授权材料的修订号。
-- 该许可证生效的日期。除非另有约定，否则此日期应为软件作者授予许可证的日期。
+- 授予特别许可的个人或组织的联系方式。
+- 许可授予所覆盖的仓库文件、目录等，包括任何特别许可材料的提交修订号。
+- 许可生效的日期。除另有约定，该日期为相关软件作者签发许可的日期。
 - 许可证文本。
-- 适用于 FreeBSD 使用授权材料的任何限制、局限或例外。
+- 专门适用于 FreeBSD 使用该许可材料的任何限制、局限或例外的说明。
 - 任何其他相关信息。
 
-待 [core@FreeBSD.org](mailto:core@FreeBSD.org) 确认所有必要的详细信息已收集并正确无误，秘书将发送一封包含许可证详细信息的 PGP 签名确认函。此确认函将永久存档，并作为我们永久的许可证授予记录。
+待 core@FreeBSD.org 确认所有必要细节已收集且正确后，秘书会发送一份经 PGP 签名的收到确认，其中包含许可细节。该确认将被长期存档，作为许可授予的永久记录。
 
-许可证档案应仅包含许可证授权的详细信息；此处不应讨论任何关于许可证或其他主题的内容。访问许可证档案中的数据将根据请求提供给 [core@FreeBSD.org](mailto:core@FreeBSD.org)。
+许可证存档应只包含许可授予的细节；这里不是讨论许可证问题或其他话题的地方。许可证存档中的数据可向 core@FreeBSD.org 提出请求后查阅。
 
-## 12. 树中的 SPDX 标签
+## 13. 源代码树中的 SPDX 标签
 
-该项目在源代码库中使用 [SPDX](https://spdx.dev/) 标签。对于新文件，强烈推荐使用仅 SPDX 标记（不复制完整的许可证文本）。当文件仅包含版权声明和 `SPDX-License-Identifier` 标签时，该 SPDX 标签指定了该文件的许可证。当文件同时包含 `SPDX-License-Identifier` 标签和完整的许可证原文时，SPDX 标签为信息性标签，出现不一致时以许可证原文为准。该项目从 SPDX 的有效[短许可证标识符列表](https://spdx.org/licenses/)中提取标识符，并仅使用 `SPDX-License-Identifier` 标签。有关 SPDX 表达式在 FreeBSD 软件集中使用的完整规范，请参见 [FreeBSD 许可证政策](https://docs.freebsd.org/en/articles/license-guide/) 文章。
+项目在源代码库中使用 [SPDX](https://spdx.dev) 标签。对于新文件，强烈建议只使用 SPDX 标注许可证（不复述完整许可证文本）。当文件只包含版权声明与 SPDX-License-Identifier 标签时，该 SPDX 标签即指定该文件的许可证。当文件同时包含 SPDX-License-Identifier 标签与逐字完整的许可证文本时，SPDX 标签仅供参考；若两者不一致，以逐字文本为准。项目从 SPDX 的[有效短许可证标识符](https://spdx.org/licenses/)列表中选取标识符，且只使用 *SPDX-License-Identifier* 标签。SPDX 表达式在 FreeBSD 软件集合中的用法完整规范，见 [FreeBSD 许可证政策](https://docs.freebsd.org/en/articles/license-guide/) 一文。
 
-## 13. 开发者关系
+## 14. 开发者关系
 
-当你在自己的代码上直接工作，或者在已经明确由你负责的代码上工作时，通常无需在提交前与其他提交者进行确认。当你在系统中某个明显无人维护的区域修复 bug（我们为此感到羞愧的确存在一些此类区域）时，同样适用。修改系统中由正式或非正式方式维护的部分时，可以考虑请求审查，就像开发者在成为提交者之前会做的一样。对于 ports，联系 **Makefile** 中列出的 `MAINTAINER`。
+当你直接处理自己的代码，或处理已明确属于你职责的代码时，大概不必在提交前先与其他提交者确认。处理系统某个明显无人维护的区域中的问题（令人惭愧的是，这样的区域确实有一些）时也是如此。修改由他人正式或非正式维护的系统部分时，考虑像开发者在获得提交权限之前那样先请求审核。对于 port，请联系 **Makefile** 中所列的 `MAINTAINER`。
 
-要判断某个区域是否被维护，可以查看树根目录中的 MAINTAINERS 文件。如果没有列出任何人，请扫描修订历史，查看过去谁提交了更改。要列出过去两年内给定文件的所有提交作者的名字和电子邮件地址，并按提交次数降序排列，可以使用：
+要判断某个树区域是否有人维护，查看树根目录的 `MAINTAINERS` 文件。若其中没有列出任何人，可浏览修订历史，看看过去是谁提交的改动。要列出过去两年内某个文件所有提交作者的姓名、电子邮件地址及各自的提交数量，并按提交数从多到少排序，可使用：
 
 ```sh
 % git -C /path/to/repo shortlog -sne --since="2 years" -- relative/path/to/file
 ```
 
-如果查询没有得到回应，或者提交者以其他方式表明对该区域缺乏兴趣，可以继续提交。
+若询问无人回应，或提交者以其他方式表明对所涉区域不感兴趣，那就直接提交。
 
 > **重要**
 >
->避免向维护者发送私人邮件。其他人可能对这次对话感兴趣，而不仅仅是最终的结果。
+> 避免给维护者发送私人邮件。其他人可能对讨论过程感兴趣，而不只是最终结果。
 
-如果对提交有任何疑虑，请在提交之前进行审查。最好在提交前得到批评，而不是等到它已经是仓库的一部分后再遭到批评。如果提交导致争议爆发，可能需要考虑在问题解决之前撤销更改。记住，使用版本控制系统我们总是可以把它恢复回来。
+如果出于任何理由对某次提交存有疑虑，先审核再提交。宁可当时就被批驳，也不要等它成为仓库的一部分之后再被批驳。如果某次提交确实引发了争议，可以考虑先回退该改动，直到问题解决。记住，有了版本控制系统，我们总能改回去。
 
-不要诋毁他人的想法。如果他们看到的问题解决方案不同，甚至问题本身不同，可能并不是因为他们愚蠢，或者有可疑的出身，或者他们想摧毁辛勤的工作、个人形象或 FreeBSD，而是因为他们有不同的世界观。和而不同。
+不要质疑他人的动机。若他们对某个问题看到了不同的解决方案，甚至看到的是另一个问题，那多半不是因为他们愚蠢、出身可疑，或想破坏辛苦的工作、个人形象乃至 FreeBSD，而基本上只是因为他们看世界的角度不同。不同是好事。
 
-诚实地表达分歧。从解决方案的优点出发辩论，诚实地指出其不足，并且愿意以开放的心态看待他们的解决方案，甚至是他们对问题的看法。
+诚实地表达异议。从自身立场的优点出发论证，坦率说明它可能存在的不足，并以开放的心态看待他们的方案，甚至他们对问题的看法。
 
-接受修正。我们都是容易犯错的。当你犯错时，道歉并继续前进。不要自责，也不要因为错误去责怪别人。不要浪费时间在尴尬或自责上，赶紧修正问题并继续前进。
+接受纠正。我们都是会犯错的。犯了错就道歉，然后继续前行。不要自责不已，更不要因为自己的错误而责怪他人。不要把时间浪费在尴尬或相互指责上，解决问题后继续前进。
 
-寻求帮助。寻找（并提供）同行审查。开源软件的一个优势是有更多人参与其中的审查；如果没有人愿意审查代码，那就失去了这一优势。
+寻求帮助。主动寻求（并给予）同行审核。开源软件本应擅长的一点，就是有众多目光投向它；但如果没人愿意审核代码，这一点就无从谈起。
 
-## 14. 如果有疑虑……
+## 15. 有疑问时……
 
-当你不确定某件事时，无论是技术问题还是项目约定，都要确保向他人请教。如果你保持沉默，你将永远无法取得进展。
+对某事不确定时，无论那是技术问题还是项目惯例，务必提问。保持沉默就永远无法推进。
 
-如果是技术问题，请在公共邮件列表上提问。避免私下给知道答案的个人发送邮件。这样，所有人都可以从问题和答案中学习。
+若涉及技术问题，请在公开邮件列表上提问。不要图省事直接给知道答案的某个人发邮件。这样每个人都能从问题与答案中受益。
 
-对于与项目相关的或行政性的问题，请按照以下顺序提问：
+对于项目特定或管理方面的问题，请按以下顺序询问：
 
-- 你的导师或前导师。
-- 在 IRC、邮件等平台上的有经验的提交者。
-- 任何拥有“帽子”的团队，他们能给你一个权威的答案。
-- 如果仍然不确定，可以在 FreeBSD 开发者邮件列表上提问。
+- 你的导师或前任导师。
+- 在 IRC、电子邮件等渠道上有经验的提交者。
+- 任何“戴帽子”的团队，他们能给出确定的答复。
+- 若仍不确定，在 FreeBSD 开发者邮件列表上提问。
 
-如果你的问题得到解答，而且没有人指出有文档明确回答了你的问题，请记录下来，因为其他人也会有同样的问题。
+问题得到解答后，若没有人指向明确回答了你问题的文档，请把它记录下来，因为其他人也会有同样的问题。
 
-## 15. Bugzilla
+## 16. Bugzilla
 
-FreeBSD 项目使用 Bugzilla 来追踪 bug 和变更请求。如果你提交了一个修复或建议，并且该内容已经在 PR 数据库中存在，请确保关闭该 PR。如果你有时间，也可以考虑关闭与你的提交相关的其他 PR。
+FreeBSD 项目使用 Bugzilla 跟踪缺陷与变更请求。如果你提交了 PR 数据库中的修复或建议，务必关闭该 PR。若能抽时间关闭与你的提交相关的其他 PR，也被视为一件好事。
 
-拥有非 `FreeBSD.org` Bugzilla 账户的提交者，可以通过以下步骤将旧账户与 `FreeBSD.org` 账户合并：
+持有非 `FreeBSD.org` Bugzilla 账户的提交者，可按以下步骤把旧账户合并到 `FreeBSD.org` 账户：
 
-1. 使用旧账户登录。
-2. 打开一个新的 bug，选择 `Services` 作为产品，选择 `Bug Tracker` 作为组件。在 bug 诉说中列出你希望合并的账户。
-3. 使用 `FreeBSD.org` 账户登录，并在新开 bug 中发表评论以确认所有权。有关如何为 `FreeBSD.org` 账户生成或设置密码的更多信息，请参见 [Kerberos 和 LDAP Web 密码](https://docs.freebsd.org/en/articles/committers-guide/#kerberos-ldap)。
-4. 如果要合并的账户超过两个，请从每个账户发布评论。
+1. 用旧账户登录。
+2. 新建 bug。Product 选择 `Services`，Component 选择 `Bug Tracker`。在 bug 描述中列出你希望合并的账户。
+3. 用 `FreeBSD.org` 账户登录，并在新开的 bug 中发表评论以确认归属。如何为 `FreeBSD.org` 账户生成或设置密码，见 [Kerberos 与 LDAP Web 密码](https://docs.freebsd.org/en/articles/committers-guide/#kerberos-ldap)。
+4. 若要合并的账户超过两个，请从每个账户分别发表评论。
 
-你可以在以下链接了解更多关于 Bugzilla 的信息：
+关于 Bugzilla 的更多信息，见：
 
-- [FreeBSD 问题报告处理指南](https://docs.freebsd.org/en/articles/pr-guidelines/)
-- [https://www.FreeBSD.org/support](https://www.freebsd.org/support/)
+- [FreeBSD 问题报告处理准则](https://docs.freebsd.org/en/articles/pr-guidelines/)
+- [https://www.FreeBSD.org/support](https://www.FreeBSD.org/support)
 
-## 16. Phabricator
+## 17. Phabricator
 
-FreeBSD 项目使用 [Phabricator](https://reviews.freebsd.org/) 来处理代码审查请求。详细信息请参见 [Phabricator wiki 页面](https://wiki.freebsd.org/Phabricator)。
+FreeBSD 项目使用 [Phabricator](https://reviews.freebsd.org) 处理代码审核请求。详情见 [Phabricator wiki 页面](https://wiki.freebsd.org/Phabricator)。
 
-拥有非 `FreeBSD.org` Phabricator 账户的提交者，可以通过以下步骤将旧账户重命名为 `FreeBSD.org` 账户：
+请使用 `devel/freebsd-git-arc` 提供的 `git arc` 命令创建和更新 Phabricator 审核（安装该 port 或 package，然后输入 `git help arc` 查看文档）。这样他人更容易审核和测试你的补丁。
 
-1. 将你的 Phabricator 账户电子邮件更改为你的 `FreeBSD.org` 邮件。
-2. 使用你的 `FreeBSD.org` 账户，在我们的 bug 跟踪系统中打开一个新的 bug，更多信息请参见 [Bugzilla](https://docs.freebsd.org/en/articles/committers-guide/#bugzilla)。选择 `Services` 作为产品，选择 `Code Review` 作为组件。在 bug 描述中请求将你的 Phabricator 账户重命名，并提供你的 Phabricator 用户链接。例如，`https://reviews.freebsd.org/p/bob_example.com/`
+持有非 `FreeBSD.org` Phabricator 账户的提交者，可按以下步骤把旧账户改名为 `FreeBSD.org` 账户：
+
+1. 把 Phabricator 账户的电子邮件改为你的 `FreeBSD.org` 邮件地址。
+2. 用 `FreeBSD.org` 账户在我们的 bug 跟踪系统上新建 bug，详见 [Bugzilla](https://docs.freebsd.org/en/articles/committers-guide/#bugzilla)。Product 选择 `Services`，Component 选择 `Code Review`。在 bug 描述中请求将你的 Phabricator 账户改名，并提供指向你的 Phabricator 用户的链接，例如 `https://reviews.freebsd.org/p/bob_example.com/`。
 
 > **重要**
 >
->Phabricator 账户不能合并，请勿创建新账户。
+> Phabricator 账户无法合并，请不要新开账户。
 
-## 17. 谁是谁
+## 18. 谁是谁
 
-除了仓库管理者之外，还有其他 FreeBSD 项目成员和团队，你可能会在作为提交者的过程中接触到。简要介绍如下（并非全面列举）：
+除了仓库管理者之外，还有你作为提交者可能会认识的其他 FreeBSD 项目成员与团队。简要列举如下，绝非全部：
 
-`Documentation Engineering Team (doceng@FreeBSD.org)`：doceng 团队负责文档构建基础设施，批准新的文档提交者，并确保 FreeBSD 网站和 FTP 站点上的文档与 Subversion 树保持同步。该团队不处理冲突解决问题。绝大多数与文档相关的讨论发生在 [FreeBSD 文档项目邮件列表](https://lists.freebsd.org/subscription/freebsd-doc) 上。关于 doceng 团队的更多信息，请参见其 [章程](https://www.freebsd.org/internal/doceng/)。希望参与文档工作的提交者应熟悉 [文档项目入门指南](https://docs.freebsd.org/en/books/fdp-primer/)。
+- **文档工程团队**（`doceng@FreeBSD.org`）
 
-`Konstantin Belousov (kib@FreeBSD.org), Dave Cottlehuber (dch@FreeBSD.org), Marc Fonvieille (blackend@FreeBSD.org), John Hixson (jhixson@FreeBSD.org), Xin Li (delphij@FreeBSD.org), Ed Maste (emaste@FreeBSD.org), Mahdi Mokhtari (mmokhi@FreeBSD.org), Colin Percival (cperciva@FreeBSD.org), Doug Rabson (dfr@FreeBSD.org), Muhammad Moinur Rahman (bofh@FreeBSD.org)`：这些成员属于 `Release Engineering Team (re@FreeBSD.org)`。该团队负责设置发布截止日期和控制发布过程。在代码冻结期间，发布工程师对即将发布版本的系统更改拥有最终权力。如果你希望从 FreeBSD-CURRENT 合并更改到 FreeBSD-STABLE（无论在任何给定时刻这些值为何），这些人是你应该联系的对象。
+  doceng 是负责文档构建基础设施、批准新的文档提交者，并确保 FreeBSD 网站与 FTP 站点上的文档与 Subversion 树保持同步的团队。它不是负责解决冲突的机构。绝大多数与文档相关的讨论都在 [FreeBSD 文档项目邮件列表](https://lists.FreeBSD.org/subscription/freebsd-doc) 上进行。有关 doceng 团队的更多详情，见其[章程](https://www.FreeBSD.org/internal/doceng/)。有意参与文档工作的提交者应熟悉 [FreeBSD 文档项目入门](https://docs.freebsd.org/en/books/fdp-primer/)。
 
-`Gordon Tetlow (gordon@FreeBSD.org)`：`Gordon Tetlow` 是 [FreeBSD 安全官](https://www.freebsd.org/security/)，负责管理 `Security Officer Team (security-officer@FreeBSD.org)`。
+- **Sergio Carlavilla Delgado、Dave Cottlehuber、Marc Fonvieille、Craig Leres、Xin Li、Ed Maste、Colin Percival、Muhammad Moinur Rahman、Vladlen Popolitov、Lexi Winter、Alexander Ziaee**
 
-FreeBSD 提交者邮件列表 `{dev-src-all}`、`{dev-ports-all}` 和 `{dev-doc-all}` 是版本控制系统用来发送提交消息的邮件列表。*永远*不要直接向这些列表发送邮件。只有在邮件简短且与提交直接相关时，才可以回复这些列表。
+  这些是 `Release Engineering Team <re@FreeBSD.org>` 的成员。该团队负责设定发布截止日期并掌控发布过程。在代码冻结期间，待发布分支上对系统的所有改动由发布工程师最终决定。如果有想从 FreeBSD-CURRENT 合并到 FreeBSD-STABLE 的内容（无论这两个名字在某一时刻分别指什么），应找这些人商谈。
 
-FreeBSD 开发者邮件列表：所有提交者都已订阅该列表。这个列表是为提交者的“社区”问题设立的论坛。举例来说，核心投票、公告等。
+- **Gordon Tetlow**（`gordon@FreeBSD.org`）
 
-FreeBSD 开发者邮件列表仅供 FreeBSD 提交者使用。为了开发 FreeBSD，提交者必须能够公开讨论将要解决的问题，直到它们公开发布之前。正在进行中的工作讨论不适合公开发布，否则可能会对 FreeBSD 产生不利影响。
+  `Gordon Tetlow` 是 [FreeBSD 安全官](https://www.FreeBSD.org/security/)，并负责管理 `Security Officer Team <security-officer@FreeBSD.org>`。
 
-所有 FreeBSD 提交者应确保未经所有作者许可，不将 FreeBSD 开发者邮件列表的消息公开或转发给列表外的人。违规者将被从 FreeBSD 开发者邮件列表中移除，从而暂停提交权限。反复或严重违反者可能会被永久撤销提交权限。
+- **FreeBSD 提交者邮件列表**
 
-该列表 *不是* 用于代码审查或任何技术讨论的地方。实际上，使用该列表进行此类讨论会对 FreeBSD 项目造成伤害，因为它给人一种错误印象，认为所有影响到 FreeBSD 使用社区的决策都是在一个封闭的列表中做出的，而没有做到“公开”。最后但同样重要的是 *绝对不要* 向 FreeBSD 开发者邮件列表发送电子邮件并将其他 FreeBSD 邮件列表作为抄送/密件抄送对象。这样做会极大地削弱该列表的作用。
+  `{dev-src-all}`、`{dev-ports-all}` 与 `{dev-doc-all}` 是版本控制系统用来发送提交消息的邮件列表。*永远*不要直接给这些列表发邮件。只有当回复简短且与某次提交直接相关时，才回复这些列表。
 
-## 18. SSH 快速入门指南
+- **FreeBSD 开发者邮件列表**
 
-1. 如果你不希望每次使用 [ssh(1)](https://man.freebsd.org/cgi/man.cgi?query=ssh&sektion=1&format=html) 时都输入密码，并且你使用密钥进行身份验证，[ssh-agent(1)](https://man.freebsd.org/cgi/man.cgi?query=ssh-agent&sektion=1&format=html) 可以为你提供便利。如果你想使用 [ssh-agent(1)](https://man.freebsd.org/cgi/man.cgi?query=ssh-agent&sektion=1&format=html)，请确保在运行其他应用程序之前先启动它。例如，X 用户通常会在他们的 **.xsession** 或 **.xinitrc** 中执行此操作。有关详细信息，请参阅 [ssh-agent(1)](https://man.freebsd.org/cgi/man.cgi?query=ssh-agent&sektion=1&format=html)。
+  所有提交者都订阅了 -developers。该列表是为提交者“社区”事务设立的论坛，例如核心团队投票、公告等。
 
-2. 使用 [ssh-keygen(1)](https://man.freebsd.org/cgi/man.cgi?query=ssh-keygen&sektion=1&format=html) 生成密钥对。密钥对将保存在你的 **$HOME/.ssh/** 目录中。
+  FreeBSD 开发者邮件列表仅供 FreeBSD 提交者使用。为了开发 FreeBSD，提交者必须能够公开讨论那些在公开发布之前就应解决的事务。关于进行中工作的坦率讨论不适合公开发布，可能损害 FreeBSD。
+
+  所有 FreeBSD 提交者都不应在未获得所有作者许可的情况下，把 FreeBSD 开发者邮件列表中的消息发布或转发给列表成员以外的人。违规者将被移出 FreeBSD 开发者邮件列表，并暂停提交权限。屡次或公然违规可能导致提交权限被永久撤销。
+
+  该列表*不是*用来做代码审核或任何技术讨论的场所。事实上，如此使用会损害 FreeBSD 项目，因为它会给人一种印象：这是一个封闭的列表，影响整个 FreeBSD 使用社区的总体决策都在不公开的情况下作出。最后但同样重要的一点：*绝对不要*在给 FreeBSD 开发者邮件列表发信的同时抄送/密送其他 FreeBSD 列表。也绝对不要给其他 FreeBSD 邮件列表发信的同时抄送/密送 FreeBSD 开发者邮件列表。这么做会大大削弱该列表的价值。
+
+## 19. SSH 快速入门指南
+
+1. 如果你不想每次使用 [ssh(1)](https://man.freebsd.org/cgi/man.cgi?query=ssh&sektion=1&format=html) 都输入密码，并且通过密钥认证，那么 [ssh-agent(1)](https://man.freebsd.org/cgi/man.cgi?query=ssh-agent&sektion=1&format=html) 正是为你提供便利的。如果你想使用 [ssh-agent(1)](https://man.freebsd.org/cgi/man.cgi?query=ssh-agent&sektion=1&format=html)，务必在运行其他应用之前先运行它。例如，X 用户通常在 **.xsession** 或 **.xinitrc** 中做这件事。详见 [ssh-agent(1)](https://man.freebsd.org/cgi/man.cgi?query=ssh-agent&sektion=1&format=html)。
+2. 用 [ssh-keygen(1)](https://man.freebsd.org/cgi/man.cgi?query=ssh-keygen&sektion=1&format=html) 生成密钥对。密钥对最终会放在 **$HOME/.ssh/** 目录下。
+
    > **重要**
    >
-   >仅支持 ECDSA、Ed25519 或 RSA 密钥。
+   > 仅支持 ECDSA、Ed25519 或 RSA 密钥。
 
-3. 将你的公钥（**$HOME/.ssh/id_ecdsa.pub**、**$HOME/.ssh/id_ed25519.pub** 或 **$HOME/.ssh/id_rsa.pub**）发送给设置你为提交者的人，以便将其放入 `freefall` 上的 **/etc/ssh-keys/** 目录中的 **yourlogin**。
+3. 把你的公钥（**$HOME/.ssh/id_ecdsa.pub**、**$HOME/.ssh/id_ed25519.pub** 或 **$HOME/.ssh/id_rsa.pub**）发给为你开通提交者身份的人，以便它被写入 `freefall` 上 **/etc/ssh-keys/** 中的 **yourlogin**。
 
-现在，你可以使用 [ssh-add(1)](https://man.freebsd.org/cgi/man.cgi?query=ssh-add&sektion=1&format=html) 进行一次会话的身份验证。它会提示输入私钥的密码短语，然后将其存储在身份验证代理（[ssh-agent(1)](https://man.freebsd.org/cgi/man.cgi?query=ssh-agent&sektion=1&format=html)）中。使用 `ssh-add -d` 可以从代理中移除存储的密钥。
+现在，可以用 [ssh-add(1)](https://man.freebsd.org/cgi/man.cgi?query=ssh-add&sektion=1&format=html) 在每个会话中完成一次认证。它会提示输入私钥的密码短语，然后把它存入认证代理（[ssh-agent(1)](https://man.freebsd.org/cgi/man.cgi?query=ssh-agent&sektion=1&format=html)）。用 `ssh-add -d` 删除代理中保存的密钥。
 
-通过一个简单的远程命令进行测试：`ssh freefall.FreeBSD.org ls /usr`。
+用一条简单的远程命令测试：`ssh freefall.FreeBSD.org ls /usr`。
 
-有关更多信息，请参阅 [security/openssh-portable](https://cgit.freebsd.org/ports/tree/security/openssh-portable/)、[ssh(1)](https://man.freebsd.org/cgi/man.cgi?query=ssh&sektion=1&format=html)、[ssh-add(1)](https://man.freebsd.org/cgi/man.cgi?query=ssh-add&sektion=1&format=html)、[ssh-agent(1)](https://man.freebsd.org/cgi/man.cgi?query=ssh-agent&sektion=1&format=html)、[ssh-keygen(1)](https://man.freebsd.org/cgi/man.cgi?query=ssh-keygen&sektion=1&format=html) 和 [scp(1)](https://man.freebsd.org/cgi/man.cgi?query=scp&sektion=1&format=html)。
+更多信息参见 Port `security/openssh-portable`、[ssh(1)](https://man.freebsd.org/cgi/man.cgi?query=ssh&sektion=1&format=html)、[ssh-add(1)](https://man.freebsd.org/cgi/man.cgi?query=ssh-add&sektion=1&format=html)、[ssh-agent(1)](https://man.freebsd.org/cgi/man.cgi?query=ssh-agent&sektion=1&format=html)、[ssh-keygen(1)](https://man.freebsd.org/cgi/man.cgi?query=ssh-keygen&sektion=1&format=html) 与 [scp(1)](https://man.freebsd.org/cgi/man.cgi?query=scp&sektion=1&format=html)。
 
-有关添加、修改或删除 [ssh(1)](https://man.freebsd.org/cgi/man.cgi?query=ssh&sektion=1&format=html) 密钥的信息，请参阅 [此文章](https://wiki.freebsd.org/clusteradm/ssh-keys)。
+关于添加、更改或删除 [ssh(1)](https://man.freebsd.org/cgi/man.cgi?query=ssh&sektion=1&format=html) 密钥的信息，参见[这篇文章](https://wiki.freebsd.org/clusteradm/ssh-keys)。
 
-## 19. FreeBSD 提交者的 Coverity® 可用性
+## 20. Coverity(R) 对 FreeBSD 提交者的可用性
 
-所有 FreeBSD 开发者都可以访问 FreeBSD 项目软件的 Coverity 分析结果。所有有兴趣获取自动化 Coverity 运行的分析结果的人，可以在 [Coverity Scan](http://scan.coverity.com/) 注册。
+所有 FreeBSD 开发者都能获得 FreeBSD 项目全部软件的 Coverity 分析结果访问权限。任何有兴趣获取 Coverity 自动运行分析结果的人，都可以在 [Coverity Scan](https://scan.coverity.com/) 注册。
 
-FreeBSD 维基包含了一个小指南，供有兴趣使用 Coverity® 分析报告的开发者参考：[https://wiki.freebsd.org/CoverityPrevent](https://wiki.freebsd.org/CoverityPrevent)。请注意，此小指南仅供 FreeBSD 开发者阅读，因此如果你无法访问此页面，你需要请求某人将你添加到适当的 Wiki 访问列表中。
+FreeBSD wiki 上有一份迷你指南，面向有兴趣使用 Coverity(R) 分析报告的开发者：[https://wiki.freebsd.org/CoverityPrevent](https://wiki.freebsd.org/CoverityPrevent)。请注意，该迷你指南仅 FreeBSD 开发者可读，因此如果你无法访问这个页面，就得请人把你加入相应的 Wiki 访问列表。
 
-最后，所有打算使用 Coverity® 的 FreeBSD 开发者都应随时通过向 FreeBSD 开发者的邮件列表提问来获取更多的详细信息和使用信息。
+最后，所有打算使用 Coverity(R) 的 FreeBSD 开发者，都欢迎把问题发到 FreeBSD 开发者邮件列表，以询问更多细节与用法信息。
 
-## 20. FreeBSD 提交者的详细规则清单
+## 21. FreeBSD 提交者规则大全
 
-所有参与 FreeBSD 项目的人员都应遵守 *行为规范*，可以从 [https://www.FreeBSD.org/internal/code-of-conduct](https://www.freebsd.org/internal/code-of-conduct/) 获取该规范。作为提交者，你是项目的公众面貌，你的行为对公众对该项目的看法有着至关重要的影响。本指南扩展了 *行为规范* 中与提交者相关的部分。
+与 FreeBSD 项目相关的每个人都应遵守 [https://www.FreeBSD.org/internal/code-of-conduct](https://www.FreeBSD.org/internal/code-of-conduct) 上提供的*行为准则*。作为提交者，你构成了项目的公众形象，你的行为方式对公众如何看待项目有至关重要的影响。本指南对*行为准则*中专门针对提交者的部分作了展开说明。
 
 1. 尊重其他提交者。
 2. 尊重其他贡献者。
-3. 在提交之前讨论任何重大更改。
-4. 尊重现有的维护者（若在 **Makefile** 中的 `MAINTAINER` 字段或顶层目录中的 **MAINTAINER** 字段中列出）。
-5. 如果维护者要求，一切有争议的更改必须在争议解决之前撤回。与安全相关的更改可以在安全官员的裁定下覆盖维护者的意见。
-6. 更改应先提交到 FreeBSD-CURRENT，再提交到 FreeBSD-STABLE，除非发布工程师特别允许，或者它们不适用于 FreeBSD-CURRENT。任何非琐碎或非紧急的更改应该在 FreeBSD-CURRENT 中至少等待 3 天，以便进行充分的测试。发布工程师对 FreeBSD-STABLE 分支拥有与规则 #5 中维护者相同的权力。
-7. 不要与其他提交者公开争吵；这会显得不好。
-8. 尊重所有代码冻结，及时阅读 `committers` 和 `developers` 邮件列表，了解何时实施代码冻结。
-9. 对于任何程序有疑问时，先询问！
-10. 提交更改之前请先进行测试。
-11. 在没有 *明确* 获得相关维护者的批准的情况下，不要提交外部软件。
+3. 提交*之前*先讨论任何重大改动。
+4. 尊重现有的维护者（如果有列在 **Makefile** 的 `MAINTAINER` 字段中，或者位于顶层目录的 **MAINTAINER** 文件中）。
+5. 若有争议的改动，只要维护者提出要求，就必须在争议解决之前撤回。与安全相关的改动，可由安全官酌情决定，从而凌驾于维护者的意愿之上。
+6. 除非发布工程师明确许可，或者改动不适用于 FreeBSD-CURRENT，否则改动要先进入 FreeBSD-CURRENT，再进入 FreeBSD-STABLE。任何适用的非平凡或非紧急改动，在合并前也应允许在 FreeBSD-CURRENT 中至少停留 3 天，以便得到充分测试。发布工程师对 FreeBSD-STABLE 分支拥有与第 5 条规则中为维护者所述相同的权力。
+7. 不要在公开场合与其他提交者争吵；那看起来很难看。
+8. 遵守所有代码冻结，并及时阅读 `committers` 与 `developers` 邮件列表，以便了解代码冻结何时生效。
+9. 对任何流程有疑问时，先问！
+10. 提交改动前先测试。
+11. 未经相应维护者*明确*批准，不要向贡献软件提交改动。
 
-如上所述，违反这些规则可能会导致暂停提交权限，或者在多次违规后永久撤销提交权限。核心成员有权暂时暂停提交权限，直到核心小组有机会审查该问题。在“紧急情况”（如提交者对代码库造成损害）下，代码库管理员也可以暂时暂停权限。只有 2/3 多数的核心成员有权暂停提交权限超过一周，或永久撤销权限。此规则的存在并不是为了让核心成为一群残酷的独裁者，而是为了给项目提供一种安全保护措施。如果某人失控，能够立即采取行动而不被辩论拖延是非常重要的。在所有情况下，提交者的权限被暂停或撤销时，有权要求由核心进行“听证”，暂停的总时长将在那时确定。提交者在暂停权限后还可以在 30 天后请求复审，并且每 30 天复审一次（除非暂停期少于 30 天）。完全撤销权限的提交者可以在 6 个月后请求复审。该复审政策是 *严格非正式的*，在所有情况下，核心小组保留在认为原决策正确时可以选择是否审理复审请求的权利。
+如前所述，违反其中某些规则可能成为暂停提交权限的理由，若屡次违犯，则可能被永久撤销提交权限。core（FreeBSD 核心小组）的个别成员有权临时暂停提交权限，直到 core 整体有机会审查该问题。在出现“紧急情况”时（提交者对仓库造成破坏），仓库管理员（repository meisters）也可以实施临时暂停。只有 core 的三分之二多数才有权暂停提交权限超过一周，或永久撤销。设立这条规则，并不是要把 core 变成一群可以像丢弃空汽水罐那样随意处置提交者的残酷独裁者，而是要给项目装上一根保险丝。如果有人失控，重要的是能立即处理，而不是被无休止的争论拖住。无论何种情况，权限被暂停或撤销的提交者都有权要求 core 举行“听证”，暂停的总时长届时一并确定。权限被暂停的提交者可以在 30 天之后请求复审该决定，此后每 30 天可请求一次（除非暂停总时长少于 30 天）。权限被完全撤销的提交者，可在 6 个月期满后请求复审。该复审政策*完全是非正式的*；无论何种情况，只要 core 认为原决定正确，它都保留对复审请求予以处理或不予理会的权利。
 
-在项目运营的其他方面，核心小组是提交者的一个子集，必须遵守 *相同的规则*。仅仅因为某人是核心成员，并不意味着他们可以越过任何已定的规则；核心小组的“特别权力”仅在作为小组行动时才生效，而非个人行为。作为个体，核心团队成员首先是提交者，其次才是核心成员。
+在项目运作的其他所有方面，core 都是提交者的一个子集，并受**同样的规则**约束。某人身为 core 成员，并不意味着他享有越出这里所画任何界线的特权；core 的“特殊权力”只在其作为整体行事时生效，而不针对个人。作为个人，core 团队成员首先是提交者，其次才是 core 成员。
 
-### 20.1. 细节
+### 21.1. 细则
 
 1. 尊重其他提交者。
-   这意味着你需要将其他提交者视为同行开发者。尽管我们偶尔会试图证明相反的事情，但成为提交者并不是因为愚蠢，而最让人不爽的事情就是被同行如此对待。无论我们是否总是感到彼此尊重（每个人都有情绪低落的时候），我们仍然必须始终*以尊重的态度*对待其他提交者，无论是在公开论坛上还是在私人邮件中。
 
-   长期合作的能力是这个项目最宝贵的资产，它远比任何代码更重要，将关于代码的争论转化为影响我们长期和谐合作的问题，是无法接受的。
+这意味着你要把其他提交者当作同侪群体的开发者来对待。尽管我们偶尔会试图证明相反的情况，但没有人是靠愚蠢成为提交者的；而被同侪这样对待，最令人恼火。无论我们是否总是彼此怀有敬意（谁都有状态不佳的日子），在公开论坛上和私人邮件中，我们都必须始终以尊重的*方式*对待其他提交者。
 
-   为了遵守这一规则，当你生气时，不要发送电子邮件，或者以可能让他人感到不必要对抗的方式行事。先冷静下来，然后思考如何以最有效的方式沟通，来让对方相信你的论点是正确的，而不是为了短期内的宣泄而进行一场长期的争论。这不仅是非常不好的“能量经济学”，反复在公众场合表现出攻击性行为会严重影响我们合作的能力，项目领导层会严肃处理，并可能导致提交权限的暂停或终止。项目领导层会考虑到公开和私下的沟通，但不会主动披露私人沟通，除非相关提交者自愿提供。
+能够长期共事是这个项目最大的资产，远比任何一组代码改动重要；把关于代码的争论变成影响我们长期和谐共事能力的问题，无论怎么想象都不值得那样的代价。
 
-   这些都不是项目领导层希望看到的，但团结至上。没有任何代码或好建议值得为此做出妥协。
+为遵守这条规则，不要在愤怒时发邮件，也不要以很可能让别人觉得无端对抗的方式行事。先冷静下来，再想想如何以最有效的方式沟通，说服对方相信你这边的论点正确；不要只顾发泄情绪，图一时痛快，却以长期的骂战为代价。这不仅在“精力经济学”上非常糟糕，而且反复在公开场合表现攻击性、损害我们良好协作能力的行为，会受到项目领导层的严厉处理，并可能导致你的提交权限被暂停或终止。项目领导层会一并考虑提交到它面前的公开与私下通信。它不会主动要求披露私人通信，但如果投诉所涉提交者自愿提供，它也会加以考虑。
+
+所有这些从来都不是项目领导层哪怕有一丝乐意的选项，但团结优先。再多的代码或好建议，都不值得拿它去交换。
 
 2. 尊重其他贡献者。
-   你曾不是提交者。曾几何时，你也是位贡献者。请始终记住这一点。记住曾经尝试寻求帮助和关注的感受。不要忘记你作为贡献者时的感受。记住那个时候，自己是多么重要。不要打击、贬低或轻视贡献者。尊重他们。他们是我们未来的提交者。与提交者一样，他们对项目的贡献同样重要。毕竟，在成为提交者之前，你也是如此贡献过。切记这一点。
 
-   请参考[尊重其他提交者](https://docs.freebsd.org/en/articles/committers-guide/#respect)中的要点，并同样适用于贡献者。
+你并非一直是提交者。曾经你也是贡献者。要始终记住这一点。记住当初想获得帮助与关注时是什么感受。不要忘记，你作为贡献者所做的工作对你曾经非常重要。记住那种感受。不要打击、贬低或轻视贡献者。以尊重的态度对待他们。他们是我们未来的提交者。他们对项目的重要性丝毫不亚于提交者。他们的贡献与你的一样有效、一样重要。毕竟，在成为提交者之前，你也做过许多贡献。永远记住这一点。
 
-3. 在提交任何重大更改之前*进行讨论*。
-   仓库不是初次提交更改的地方，那里是用来纠正错误或者争论的，通常是在邮件列表或通过使用 Phabricator 服务时进行。提交只有在达成一定共识后才会发生。这并不意味着在纠正每个明显的语法错误或手册页拼写错误之前都需要得到许可，只是要培养一种感觉，当提议的更改不是那么显而易见时，最好先征求一些反馈。在一般情况下，如果某个变更明显比之前的版本更好，人们不介意大规模的更改，但他们不喜欢被 *突然* 改变。确保事情走上正轨的最佳方式是让一个或多个提交者进行代码审查。
+考虑“尊重其他提交者”下列出的各点，并把它们同样适用于贡献者。
 
-   如果不确定，请请求审查！
+3. 提交*之前*先讨论任何重大改动。
 
-4. 尊重现有的维护者（如果已列出）。
-   FreeBSD 的许多部分并不是“由某个特定的个人拥有”，换句话说，没人会跳出来大喊“不要改动我的区域”，但在某些情况下，最好先确认一下。我们使用的一种惯例是在 **Makefile** 中为任何正在积极维护的包或子树列出维护者；请参阅[源代码树指南和政策](https://docs.freebsd.org/en/books/developers-handbook/#policies)中的相关文档。如果某些代码段有多个维护者，一个维护者对相关区域的提交需要至少由另一个维护者进行审查。在不清楚“维护者身份”的情况下，可以查看相应文件的仓库日志，看看是否有某个人最近在该区域进行过大量工作。
+仓库并不是最初提交改动以求判断正确性或加以争论的地方，那首先发生在邮件列表或通过 Phabricator 服务进行。只有达成某种共识之后，才会提交。这并不是说每修正一处明显的语法错误或手册页拼写错误都要事先取得许可，而是说应当培养一种感觉：什么时候提议的改动并非那么不言自明，需要先听取一些反馈。如果结果明显比从前更好，人们其实并不介意大范围的改动；他们只是不喜欢被这些改动*吓一跳*。确保事情走在正确轨道上的最好方法，就是让一位或多位其他提交者审查代码。
 
-5. 任何有争议的更改必须在维护者要求时撤回，直到争议解决。如果涉及安全相关的更改，则可以在安全官员的裁量下覆盖维护者的意愿。
-   在冲突时（每一方都坚信自己是对的），这可能很难接受，但版本控制系统让我们不必让争论继续下去，直接撤回有争议的更改，冷静下来后再找出最佳的解决方案。如果更改最终被证明是正确的，完全可以轻松地恢复。如果结果证明这不是最好的选择，那么用户就不必在争论期间忍受无效的更改。很少会有人在仓库中要求撤回更改，因为大多数争议都在提交前通过讨论解决，但在这种罕见的情况下，撤回更改应毫不犹豫，以便我们立即着手解决它是否合理的问题。
+有疑问时，就请求审查！
 
-6. 更改应提交到 FreeBSD-CURRENT 而不是 FreeBSD-STABLE，除非发布工程师特别许可，或除非更改与 FreeBSD-CURRENT 无关。任何重要或非紧急的更改也应在 FreeBSD-CURRENT 中放置至少3天，确保充分的测试。发布工程师对 FreeBSD-STABLE 分支拥有与规则5相同的权威。
-   这是一个“不要争论”的问题，因为最终如果更改导致问题，责任由发布工程师承担。请尊重这一点，并在涉及 FreeBSD-STABLE 分支时全力配合发布工程师。FreeBSD-STABLE 的管理可能对外人来说显得过于保守，但要记住保守主义是 FreeBSD-STABLE 的标志，不同规则适用于 FreeBSD-STABLE 分支，不能立即将更改合并到 FreeBSD-STABLE。FreeBSD-CURRENT 开发者需要一定的时间进行测试，因此请允许时间过去，除非该更改对 FreeBSD-STABLE 至关重要、时间敏感或明显到不需要更多测试（例如拼写修正、显而易见的bug或拼写错误修复等）。换句话说，运用常识。
+4. 尊重现有的维护者（如果列出的话）。
 
-   对于安全分支（例如 `releng/9.3`）的更改，必须经过 `Security Officer Team` 成员或在某些情况下，`Release Engineering Team` 成员的批准。
+FreeBSD 的许多部分并没有“所有者”一说，不会有某个具体的人跳出来对你向“他的”领域提交改动大喊大叫，但事先查看一下仍然值得。我们使用的一个惯例是：对于由一个或多个人积极维护的任何软件包或子树，在其 **Makefile** 中加一行维护者信息；相关文档参见 developers-handbook 中的[源代码树准则与政策](https://docs.freebsd.org/en/books/developers-handbook/policies/)一节。
 
-7. 不要在公开场合与其他提交者争斗；这看起来很不好。
-   FreeBSD 项目有公共形象，必须维护好这个形象，这对我们所有人都很重要，特别是在我们吸引新成员时。即便大家都极力控制情绪，也难免会发生情绪失控、言辞激烈的情况。最好的做法是在此类情况发生时尽量减少影响，直到大家冷静下来为止。不要在公开场合发泄愤怒的言辞，也不要将私人通信或其他私人交流转发到公开邮件列表、邮件别名、即时通讯渠道或社交媒体网站上。一个人在私下发送的言辞通常比在公开场合更直白、尖锐，这些内容不适合公开场合——它们只会加剧已经不好的局势。如果发送者至少有尊重，不将其公之于众，那么你也应当同样尊重这一点，保持私密。如果你觉得自己受到其他开发者的不公对待，导致痛苦，请将此事报告给核心小组，而不是公开化。核心小组会尽力充当和平使者，恢复理性。如果争论涉及对代码库的更改，且参与者未能达成和解，核心小组可能会指定一个双方同意的第三方来解决争端。所有相关方必须同意接受该第三方的决定。
+如果某部分代码有多位维护者，那么其中一位维护者向受影响区域提交的改动，需要至少另一位维护者审查。如果某事物的“维护者归属”不明确，就查看相关文件的仓库日志，看近期或主要由谁在该领域工作。
 
-8. 尊重所有代码冻结并及时阅读 `committers` 和 `developers` 邮件列表，以便了解代码冻结的生效时间。
-   在代码冻结期间提交未经批准的更改是一个非常大的错误，提交者需要保持最新的状态，了解发生的事情，避免在长时间缺席后跳进来并提交积累的 10 兆字节的内容。那些经常滥用此行为的人，将被暂停提交权限，直到他们从我们在格林兰岛举办的 FreeBSD 快乐再教育营返回。
+5. 若有争议的改动，只要维护者提出要求，就必须在争议解决之前撤回。与安全相关的改动，可由安全官酌情决定，从而凌驾于维护者的意愿之上。
 
-9. 对于任何程序不确定时，先询问！
-   许多错误都是因为某人在匆忙中假设自己知道正确的做法。如果你以前没有做过，通常你并不知道我们是如何操作的，真的需要先问一问，否则你会在公开场合完全让自己出丑。问“我到底该怎么做？”没有什么可耻的。我们已经知道你是个聪明人，否则你不会成为提交者。
+在冲突时期（当然，此时每一方都确信自己正确），这一点可能难以接受；但版本控制系统使得我们不必让争议持续发酵，因为更简单的做法是先撤回有争议的改动，让大家重新冷静下来，然后再设法弄清最佳的推进方式。如果该改动最终证明是最好的，很容易就能把它放回去。如果证明并非如此，那么用户也就不必在大家忙于争论其优劣之时，忍受源代码树里那个糟糕的改动。在仓库中，人们*极少*要求撤回改动，因为讨论通常会在提交之前就暴露糟糕或有争议的改动；但在这种罕见情况下，撤回应当毫无疑问地执行，以便我们能立即转入判断它是否糟糕的正题。
 
-10. 在提交之前测试你的更改。
-    如果你的更改涉及内核，确保你能编译 GENERIC 和 LINT。如果你的更改涉及其他地方，确保你仍然能够进行 `make world`。如果你的更改涉及某个分支，确保在运行该代码的机器上进行测试。如果你的更改可能影响到其他架构，务必在所有受支持的架构上进行测试。请确保你的更改适用于[支持的工具链](https://docs.freebsd.org/en/articles/committers-guide/#compilers)。请参阅[FreeBSD 内部页面](https://www.freebsd.org/internal/)获取可用资源的列表。随着其他架构被添加到 FreeBSD 支持的平台列表中，适当的共享测试资源也将提供。
+6. 除非发布工程师明确许可，或者改动不适用于 FreeBSD-CURRENT，否则改动要先进入 FreeBSD-CURRENT，再进入 FreeBSD-STABLE。任何适用的非平凡或非紧急改动，在合并前也应允许在 FreeBSD-CURRENT 中至少停留 3 天，以便得到充分测试。发布工程师对 FreeBSD-STABLE 分支拥有与第 5 条规则中所述相同的权力。
 
-11. 未经相应维护者 *明确* 批准，不要提交第三方软件。
-    第三方软件是指所有位于 **src/contrib**、**src/crypto** 或 **src/sys/contrib** 目录下的软件。
+这是又一个“不要争辩”的问题，因为如果改动最终出了问题，最终负责（并挨骂）的是发布工程师。请尊重这一点，在 FreeBSD-STABLE 分支上给予发布工程师全力配合。在通常的观察者看来，FreeBSD-STABLE 的管理常常显得过于保守，但也请记住：保守本应是 FreeBSD-STABLE 的标志，那里适用的规则与 FreeBSD-CURRENT 不同。如果改动立即被合并到 FreeBSD-STABLE，那么让 FreeBSD-CURRENT 充当试验场也就毫无意义。改动需要有机会由 FreeBSD-CURRENT 的开发者测试，因此除非 FreeBSD-STABLE 的修复至关重要、时间紧迫，或者明显到无需进一步测试（手册页拼写修正、明显的 bug 与笔误修复等），否则在合并前应让一段时间过去。换句话说，运用常识。
 
-上述目录用于通常从供应商分支导入的第三方软件。将内容提交到这些目录可能会在导入新版本的软件时带来不必要的麻烦。一般来说，考虑将补丁发送到上游供应商。补丁可以在维护者许可下先提交到 FreeBSD。
+对安全分支（例如 `releng/9.3`）的改动，必须由 `Security Officer` 的成员批准；某些情况下，需由 `re@FreeBSD.org` 的成员批准。
 
-修改上游软件的原因包括希望对紧密耦合的依赖关系进行严格控制，或是上游代码的可移植性问题。无论原因如何，尽量减少复刻的维护负担对其他维护者是有益的。避免提交琐碎或外观上的更改，因为这些会使之后的合并变得更加困难：这些补丁需要在每次导入时手动重新验证。
+7. 不要在公开场合与其他提交者争吵；那看起来很难看。
 
-如果某个软件没有维护者，建议你承担起责任。如果不确定当前的维护者是谁，可以发送邮件至 [FreeBSD 架构和设计邮件列表](https://lists.freebsd.org/subscription/freebsd-arch)进行询问。
+这个项目有需要维护的公众形象，这一形象对我们所有人都非常重要，尤其是如果我们还想继续吸引新成员。有时，尽管每个人都尽了最大努力自我克制，还是会动怒、互放狠话。这种情况下最好的做法是尽量减小其影响，直到大家都重新冷静下来。不要在公开场合发泄怒气，也不要把私人通信或其他私下交流转发到公开邮件列表、邮件别名、即时通信频道或社交媒体网站。人们一对一说的话，往往比在公开场合说的少了许多修饰，因此这类交流不适合出现在那里——它们只会让本已糟糕的局面更加火上浇油。如果发来骂人信的人至少还体面地选择了私下发送，那你也该体面地替它保密。如果你觉得自己受到另一位开发者的不公正对待，并为此苦恼，就向 core 提出此事，而不是把它公开。core 会尽力充当和事佬，让事情回归理性。如果争议涉及对代码库的改动，而各方似乎无法达成友好一致，core 可以指定一位各方都能接受的第三方来解决争议。随后所有相关方都必须同意接受该第三方所作决定的约束。
 
-### 20.2. 多架构政策
+8. 遵守所有代码冻结，并及时阅读 `committers` 与 `developers` 邮件列表，以便了解代码冻结何时生效。
 
-为了使 FreeBSD 在我们支持的平台上保持良好的可移植性，核心团队制定了以下规定：
+在代码冻结期间提交未经批准的改动是极大的错误；提交者在长期缺席后重新投入之前，应当先了解最新动态，而不是一次提交积累下来的 10 MB 东西。经常滥用这一点的人，其提交权限将被暂停，直到他们从我们在格陵兰岛开办的 FreeBSD 快乐再教育营回来为止。
 
-> 重大设计工作（包括重大 API 和 ABI 更改）必须先在至少一个 Tier 1 平台上证明其可行性，然后才能提交到源代码树中。
+9. 对任何流程有疑问时，先问！
 
-开发者还应了解我们关于硬件架构长期支持的 Tier 政策。这里的规则旨在为开发过程提供指导，并且与该部分中列出的特性和架构要求不同。在发布时，架构上特性支持的 Tier 规则比开发过程中的更改规则更为严格。
+许多错误之所以发生，是因为有人太着急，并且想当然地以为自己知道做某事的正确方式。如果你此前没有做过，那你很可能并不真正了解我们做事的方式，确实需要先问一问，否则你会在公开场合让自己非常难堪。问“这到底该怎么做？”并不可耻。我们早已知道你是聪明人；否则你也不会成为提交者。
 
-### 20.3. 多编译器政策
+10. 提交改动前先测试。
 
-FreeBSD 基本系统使用 Clang 和 GCC 进行构建。该项目以一种谨慎且可控的方式进行，以最大化这种额外工作的好处，同时将额外工作保持在最低限度。支持 Clang 和 GCC 提高了用户的灵活性。这些编译器有不同的优缺点，支持两者让用户可以根据自己的需求选择最佳的编译器。Clang 和 GCC 支持类似的 C 和 C++ 方言，只需相对较少的条件代码。该项目通过使用两种编译器的特性，增加了代码覆盖率并提高了代码质量。通过支持这一范围，项目能够在更多用户环境中构建并利用更多 CI 环境，从而提高用户的便利性，并为他们提供更多测试工具。通过仔细地将支持的版本范围限制在这些编译器的现代版本，项目避免了过度增加测试矩阵。旧的和冷门的编译器以及旧的语言方言有极其有限的支持，允许用户程序使用它们进行构建，但不要求基本系统必须使用这些编译器进行构建。具体的平衡仍在不断演变，以确保额外工作的好处大于它所带来的负担。该项目曾经支持非常旧的 Intel 编译器或旧版本的 GCC，但我们用精心选择的现代编译器替代了对这些过时编译器的支持。本节记录了我们在哪里使用不同的编译器，以及对此的期望。
+如果你的改动涉及内核，请确保仍能编译 GENERIC 和 LINT。如果改动在其他任何地方，请确保仍能通过 `make buildworld` 编译用户空间。如果改动针对某个分支，请确保测试是在运行该代码的机器上进行的。如果你的改动还可能破坏另一种架构，务必在所有受支持的架构上测试。请确保你的改动可用于受支持的工具链（见后文“多编译器政策”一节）。可用的资源列表参见 [FreeBSD 内部页面](https://www.FreeBSD.org/internal/)。随着 FreeBSD 支持的平台列表中新增其他架构，相应的共享测试资源也会逐步提供。
 
-FreeBSD 基本系统包含一个内置的 Clang 编译器。由于它在源代码树中，因此这是最受支持的编译器。所有更改在提交之前必须能够用它编译通过。根据更改的性质，应使用此编译器进行完整的测试。
+11. 未经相应维护者*明确*批准，不要向贡献软件提交改动。
 
-FreeBSD 基本系统还支持多个版本的 Clang 和 GCC 作为树外编译器。对于大规模或风险较高的更改，提交者应使用受支持的 GCC 版本进行测试构建。树外编译器以包的形式提供。GCC 编译器以 `${TARGET_ARCH}-gcc${VERSION}` 包的形式提供，例如 [aarch64-gcc14](https://cgit.freebsd.org/ports/tree/devel/freebsd-gcc14/)。Clang 编译器以 `llvm${VERSION}` 包的形式提供，例如 [llvm18](https://cgit.freebsd.org/ports/tree/devel/llvm18/)。该项目运行自动化 CI 任务，以使用这些编译器构建所有内容。提交者应修复他们的更改破坏的 CI 任务。提交者可以通过将 `CROSS_TOOLCHAIN` 设置为包名来测试用户空间或单个内核的构建，例如 `CROSS_TOOLCHAIN=aarch64-gcc14` 或 `CROSS_TOOLCHAIN=llvm18`。对于 universe 或 tinderbox 构建，`USE_GCC_TOOLCHAINS=gcc${VERSION}` 使用适当的 GCC 编译器包构建所有架构。对于使用树外 Clang 的 universe 或 tinderbox 构建，传递 `CROSS_TOOLCHAIN=llvm${VERSION}`。请注意，虽然基本系统中的所有架构都可以由 Clang 编译，但只有少数架构可以完全由 GCC 构建。
+贡献软件是指 **src/contrib**、**src/crypto** 与 **src/sys/contrib** 树下的任何内容。
 
-FreeBSD 项目还在 GitHub 上拥有一些 CI 管道。对于 GitHub 上的拉取请求和推送到 GitHub 分支的某些代码，运行了一些交叉编译作业。这些作业测试 FreeBSD 使用比内置编译器落后一个或多个主版本的 Clang 版本进行构建。
+上述目录树用于存放通常被导入到厂商分支上的贡献软件。向其中提交内容，可能在导入该软件较新版本时带来不必要的麻烦。一般而言，应考虑把补丁上行发送给厂商。经维护者许可，补丁也可以先提交到 FreeBSD。
 
-FreeBSD 项目还在升级编译器。Clang 和 GCC 都是快速发展的目标。一些更改可能会在编译器到达之前先在源代码树中实施，例如移除旧式的 K&R 函数声明和定义。提交者应尽量注意这一点，并乐于调查新编译器可能带来的代码问题或更改。此外，在新的编译器版本加入源代码树后，若怀疑存在未被检测的回归，可能需要使用旧版本进行编译。
+修改上游软件的原因，从希望对紧密耦合的依赖项实施严格控制，到项目代码在权威仓库中的分发形式缺乏可移植性，不一而足。无论原因如何，努力减轻分叉的维护负担对同行维护者都有帮助。避免向文件提交琐碎或表面性的改动，因为这会使此后每次合并都更加困难：此类补丁在每次导入时都需要人工重新验证。
 
-除了编译器，LLVM 的 LLD 和 GNU 的 binutils 也由编译器间接使用。提交者应注意汇编语法和链接器特性的差异，并确保两者的变种都能正常工作。这些组件将作为 FreeBSD CI 任务的一部分进行测试，适用于 Clang 或 GCC。
+如果某款软件没有维护者，我们鼓励你接手。如果你不确定当前的维护者是谁，请发邮件到 freebsd-arch 邮件列表询问。
 
-FreeBSD 项目提供了头文件和库，允许使用其他编译器来构建非基本系统中的软件。这些头文件支持将环境尽可能严格地与标准一致，支持 ANSI-C 先前方言，直到 C89，并处理我们庞大的 Ports 集合中发现的其他边缘情况。这个支持限制了旧标准在头文件等位置的淘汰，但不限制基本系统更新到更新的方言，也不要求基本系统整体上使用这些旧标准进行编译。破坏这一支持将导致 Ports 集合中的软件包构建失败，因此应尽量避免，并在容易修复时尽快修复。
+### 21.2. 多架构政策
 
-FreeBSD 构建系统目前适应这些不同的环境。随着编译器中新警告的加入，项目尝试修复它们。然而，有时这些警告需要大量重构，因此会通过使用根据编译器版本评估为适当值的 make 变量以某种方式被抑制。开发者应注意这一点，确保任何特定于编译器的标志都能正确地进行条件处理。
+为了更容易地保持 FreeBSD 在我们支持的平台上可移植，core 制定了这项要求：
 
-#### 20.3.1. 当前编译器版本
+> 重大设计工作（包括重大 API 与 ABI 更改）必须至少在一个一级平台上得到验证，然后才能提交到源代码树。
 
-对于给定分支（如 `main` 或 `stable/X`），受支持的编译器版本会随时间变化。受支持编译器版本的权威来源是在 GitHub 的交叉构建操作和 Jenkins 中测试的自动化 CI 任务。
+开发者也应了解我们针对硬件架构长期支持的层级政策。此处的规则旨在为开发过程提供指导，与后文“对多种架构的支持”一节中所列针对功能与架构的要求不同。发布时架构功能支持的层级规则，比开发过程中改动的规则更为严格。
 
-| 分支 | 内置编译器 | llvm12 | llvm13 | llvm14 | llvm15 | llvm18 | amd64-gcc12 | amd64-gcc13 | amd64-gcc14 | amd64-gcc15 | riscv64-gcc15 |
-| --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
-| main | llvm 19 | | | | Y | Y | Y | Y | Y | Y | Y |
-| stable/15 | llvm 19 | | | Y | | Y | Y | Y | Y | | |
-| stable/14 | llvm 19 | Y | Y | Y | | | Y | | Y | | |
-| stable/13 | llvm 19 | Y | Y | Y | | | Y | | Y | | |
+### 21.3. 多编译器政策
 
-GCC 工具链通过 Jenkins 中的 CI 任务对 amd64 和 riscv64 进行测试。LLVM 工具链通过 GitHub 的交叉构建操作对 aarch64 和 amd64 进行测试。
+FreeBSD 基本系统可用 Clang 与 GCC 两者构建。项目以审慎而可控的方式这样做，以便从这些额外工作中获得最大收益，同时把额外工作量保持在最低限度。同时支持 Clang 与 GCC 增强了用户的灵活性。这两款编译器各有长短，同时支持它们可以让用户按需挑选最合适的一款。Clang 与 GCC 支持相似的 C 与 C++ 方言，因此所需的条件代码相对较少。通过使用两款编译器的特性，项目获得了更高的代码覆盖率，并提升了代码质量。支持这样的版本范围，使项目能够在更多用户环境中构建，并利用更多 CI 环境，从而为用户带来便利，也让他们有更多工具可用于测试。通过审慎地把支持范围限定在这些编译器的现代版本，项目避免了不必要地扩大测试矩阵。对较旧和冷僻的编译器，以及较旧的语言方言，支持极为有限：只允许用户程序用它们构建，而不要求基本系统也用它们构建。具体的平衡点仍在不断演进，以确保额外工作带来的收益始终大于它造成的负担。项目过去支持过非常古老的 Intel 编译器或旧版 GCC，但我们以放弃支持这些过时编译器为代价，换来了一个精心挑选的现代编译器范围。本节说明我们在哪些场合使用不同的编译器，以及相关预期。
 
-### 20.4. 其他建议
+FreeBSD 基本系统包含树内的 Clang 编译器。由于位于树内，这款编译器得到最充分的支持。所有改动在提交前都必须能通过它编译。应当使用这款编译器完成与改动相称的完整测试。
 
-在提交文档更改时，在提交之前使用拼写检查工具。对于所有 XML 文档，通过运行 `make lint` 和 [textproc/igor](https://cgit.freebsd.org/ports/tree/textproc/igor/) 验证格式化指令是否正确。
+FreeBSD 基本系统还支持多个版本的 Clang 与 GCC 作为树外编译器。对于规模大或有风险的改动，提交者应使用受支持版本的 GCC 做一次测试构建。树外编译器以软件包形式提供。GCC 编译器以 `${TARGET_ARCH}-gcc${VERSION}` 软件包提供，例如 `devel/freebsd-gcc14@aarch64`（即 `aarch64-gcc14`）。Clang 编译器以 `llvm${VERSION}` 软件包提供，例如 `devel/llvm18`（即 `llvm18`）。项目运行自动化 CI 任务，用这些编译器构建所有内容。提交者应修复其改动导致的失败任务。提交者可以把 `CROSS_TOOLCHAIN` 设为软件包名，以测试用户空间或单个内核的构建，例如 `CROSS_TOOLCHAIN=aarch64-gcc14` 或 `CROSS_TOOLCHAIN=llvm18`。对于 universe 或 tinderbox 构建，`USE_GCC_TOOLCHAINS=gcc${VERSION}` 会使用相应的 GCC 编译器包构建所有架构。若要在 universe 或 tinderbox 构建中使用树外 Clang，传入 `CROSS_TOOLCHAIN=llvm${VERSION}`。注意，基本系统中的所有架构都能由 Clang 编译，但只有少数架构能由 GCC 完整构建。
 
-对于手册页，运行 [sysutils/manck](https://cgit.freebsd.org/ports/tree/sysutils/manck/) 和 [textproc/igor](https://cgit.freebsd.org/ports/tree/textproc/igor/) 来验证所有交叉引用和文件引用是否正确，并且手册页是否安装了所有适当的 `MLINKS`。
+FreeBSD 项目在 GitHub 上也运行一些 CI 流程。对于 GitHub 上的拉取请求以及推送到 GitHub 派生仓库的某些分支，会运行若干交叉编译任务。这些任务测试 FreeBSD 在比树内编译器落后一个或多个主版本的 Clang 下的构建情况。
 
-不要将样式修复与新功能混合。样式修复是指不修改代码功能的任何更改。混合这些更改会在询问修订差异时混淆功能性更改，这可能会隐藏任何新引入的 bug。不要在提交 **doc/** 时将空白更改与内容更改混合。差异中的额外杂乱会使翻译人员的工作更加困难。相反，请将任何样式或空白更改放在单独的提交中，并在提交消息中明确标明这些更改。
+FreeBSD 项目也在升级编译器。Clang 与 GCC 都是快速演进的目标。一些为改动树内内容所做的工作，例如移除旧式 K&R 函数声明与定义，会在编译器进入树内之前先落地。提交者应留意这一点，并乐于排查自己的代码或改动在这些新编译器下出现的问题。此外，在新编译器版本刚进入树内之后，如果怀疑存在未被发现的回归，人们可能仍需用旧版本编译。
 
-### 20.5. 弃用功能
+除编译器之外，LLVM 的 LLD 与 GNU 的 binutils 也会被编译器间接使用。提交者应注意汇编器语法与链接器特性的差异，并确保两种变体都能工作。这些组件会在 FreeBSD 针对 Clang 或 GCC 的 CI 任务中接受测试。
 
-当需要从基本系统中删除功能时，请尽可能遵循以下指南：
+FreeBSD 项目提供的头文件与库，使其他编译器可用于构建不在基本系统中的软件。这些头文件支持让环境像标准一样严格，支持追溯到 C89 的早期 ANSI-C 方言，以及我们庞大的 Ports 集合所发现的其它边缘情况。这种支持限制了在头文件等位置淘汰旧标准，但并不限制把基本系统升级到更新的方言，也不要求基本系统整体上以这些旧标准编译。破坏这种支持会导致 Ports 集合中的软件包失败，因此应尽可能避免，一旦容易修复就应及时修复。
 
-1. 在手册页和可能的发布说明中提到该选项、工具或接口已弃用。使用弃用的功能会生成警告。
-2. 该选项、工具或接口在下一个主要（零点版本）发布之前保留。
-3. 该选项、工具或接口被移除且不再文档化。它现在已过时。通常，最好在发布说明中指出其移除。
+FreeBSD 构建系统目前能适应这些不同的环境。随着编译器新增警告，项目会尝试修复它们。不过，有时这些警告需要大范围返工，因此会借助 make 变量以某种方式加以抑制，这些变量会根据编译器版本求值为合适的内容。开发者应留意这一点，并确保任何编译器相关的标志都正确地加了条件。
 
-### 20.6. 隐私与保密
+#### 21.3.1. 当前的编译器版本
 
-1. 大多数 FreeBSD 的事务是公开的。
-   FreeBSD 是一项 *开源* 项目。这意味着不仅任何人都可以使用源代码，而且大多数开发过程都向公众开放，接受公众审查。
+给定分支（例如 `main` 或 `stable/X`）受支持的编译器版本会随时间变化。受支持编译器版本的权威来源是 GitHub 交叉构建动作与 Jenkins 中测试的自动化 CI 任务。
 
-2. 某些敏感事项必须保持私密或处于禁运状态。
-   不幸的是，无法实现完全透明。作为 FreeBSD 开发者，你将拥有一定程度的特权信息访问权限。因此，你需要遵守某些保密要求。有时保密的需求来自外部合作者或具有特定时间限制的要求。大多数情况下，这是关于不公开私人通信的。
+| 分支 | 树内编译器 | llvm12 | llvm13 | llvm14 | llvm15 | llvm18 | amd64-gcc12 | amd64-gcc13 | amd64-gcc14 | amd64-gcc15 | riscv64-gcc15 |
+| :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: |
+| main | llvm 19 |  |  |  | Y | Y | Y | Y | Y | Y | Y |
+| stable/15 | llvm 19 |  |  | Y |  | Y | Y | Y | Y |  |  |
+| stable/14 | llvm 19 | Y | Y | Y |  |  | Y |  | Y |  |  |
+| stable/13 | llvm 19 | Y | Y | Y |  |  | Y |  | Y |  |  |
 
-3. 安全官员单独控制安全公告的发布。
-   当有影响多个操作系统的安全问题时，FreeBSD 经常依赖提前获取信息，以便为协调发布准备安全公告。除非可以信任 FreeBSD 开发者维护安全性，否则不会提前提供此类信息。安全官员负责控制漏洞信息的预发布访问，并决定所有公告的发布时机。如果有相关知识的开发者能够在保密条件下提供帮助，安全官员可以请求协助准备安全修复。
+GCC 工具链在 amd64 与 riscv64 上通过 Jenkins 中的 CI 任务测试。LLVM 工具链在 aarch64 与 amd64 上通过 GitHub 的交叉构建动作测试。
 
-4. 与核心小组的通信应保密，直到必要时。
-   向核心小组的通信最初将被视为保密。然而，核心小组的大多数事务最终会被总结在每月或每季度的核心报告中。但会小心避免公开任何敏感细节。某些特别敏感的议题可能完全不会报告，并且只会保留在核心小组的私人档案中。
+### 21.4. 其他建议
 
-5. 对于访问某些商业敏感数据，可能需要签署保密协议。
-   访问某些商业敏感数据可能仅在签署保密协议的情况下才可获得。FreeBSD 基金会的法律人员必须在任何具有约束力的协议签署之前进行咨询。
+提交文档改动时，提交前先跑一遍拼写检查。对所有 XML 文档，运行 `make lint` 与 `textproc/igor` 以确认格式指令正确。
 
-6. 未经许可不得公开私人通信。
-   除了上述特定要求外，一般期望未经所有相关方的同意，不得公开开发者之间的私人通信。在将消息转发到公共邮件列表或发布到可能被原始通信者之外的其他人访问的论坛或网站之前，请先征得许可。
+对手册页，运行 `sysutils/manck` 与 `textproc/igor`，以确认所有交叉引用与文件引用正确，并且该手册页安装了全部适当的 `MLINKS`。
 
-7. 项目专用或受限访问渠道的通信必须保持私密。
-   类似于个人通信，某些内部通信渠道（包括 FreeBSD 提交者专用邮件列表和受限访问的 IRC 渠道）被视为私人通信。发布这些来源的材料需要获得许可。
+不要把风格修复与新功能混在一起。风格修复是指不改变代码功能的任何改动。把两类改动混在一起，会在查看版本间差异时掩盖功能改动，从而可能隐藏新的 bug。提交到 **doc/** 时，不要把空白字符改动与内容改动放在一起。差异中多余的杂乱内容会让译者工作困难得多。应把风格或空白改动放在单独的提交中，并在提交信息里明确标注。
 
-8. 核心小组可以批准公开。
-   如果由于通信者数量过多或因不合理地拒绝发布而难以获得许可，核心小组可以批准发布这些私密事务，前提是这些事务值得更广泛的公开。
+### 21.5. 弃用功能
 
-## 21. 支持多种架构
+当需要从基本系统的软件中移除功能时，请尽可能遵循以下准则：
 
-FreeBSD 是一个高度可移植的操作系统，旨在支持多种不同类型的硬件架构。保持机器相关（MD）代码与机器无关（MI）代码的清晰分离，并尽量减少 MD 代码，是我们保持对当前硬件趋势灵活性的战略重要组成部分。每增加一种硬件架构的支持，都会显著增加代码维护、工具链支持和发布工程的成本。它还会大幅提高对内核更改进行有效测试的成本。因此，强烈的动机是区分各种架构支持的不同级别，同时在一些被视为 FreeBSD “目标受众”的关键架构上保持强大的支持。
+1. 在手册页中提及（并尽可能在发行说明中提及）该选项、工具或接口已弃用。使用已弃用的特性会产生警告。
+2. 该选项、工具或接口保留到下一个主版本（点零版本）发布。
+3. 移除该选项、工具或接口，并不再为其编写文档。此时它已过时。通常还宜在发行说明中注明其移除。
 
-### 21.1. 一般意图声明
+### 21.6. 隐私与保密
 
-FreeBSD 项目专注于“生产质量的商业现货（COTS）工作站、服务器和高端嵌入式系统”。通过将重点保持在这些环境中感兴趣的有限架构集上，FreeBSD 项目能够维持高水平的质量、稳定性和性能，同时最小化项目中各个支持团队的负担，如 Port 团队、文档团队、安全官员和发布工程团队。硬件支持的多样性通过提供新特性和使用机会，拓宽了 FreeBSD 用户的选择，但这些好处必须始终仔细考虑与额外平台支持相关的实际维护成本。
+1. FreeBSD 的大多数事务都在公开场合进行。
 
-FreeBSD 项目将平台目标分为四个级别。每个级别包括消费者可以依赖的保证清单，以及项目和开发者为履行这些保证所承担的义务。这些清单定义了每个级别的最低保证。项目和开发者可能提供超出最低保证的额外支持，但这些额外支持不作保证。每个平台目标会根据每个稳定分支分配到一个特定的级别。因此，某个平台目标可能会在并行的稳定分支中分配到不同的级别。
+FreeBSD 是一个*开放*项目。这意味着不仅任何人都可以使用源代码，而且大部分开发过程都对公众监督开放。
 
-### 21.2. 平台目标
+2. 某些敏感事务必须保持私密或处于禁发期。
 
-硬件平台的支持由两个组件组成：内核支持和用户空间应用程序二进制接口（ABI）。内核平台支持包括使 FreeBSD 内核能够在硬件平台上运行所需的内容，如机器相关的虚拟内存管理和设备驱动程序。用户空间 ABI 指定了用户进程与 FreeBSD 内核和基本系统库进行交互的接口。用户空间 ABI 包括系统调用接口、公共数据结构的布局和语义、以及传递给子程序的参数的布局和语义。某些 ABI 组件可能由规范定义，如 C++ 异常对象的布局或 C 函数的调用约定。
+遗憾的是，不可能做到完全透明。作为 FreeBSD 开发者，你对信息会拥有一定程度的特权访问。因此，你应当遵守某些保密要求。有时保密需求来自外部合作方，或有特定的时限。但多数情况下，这只是不公开私人通信的问题。
 
-FreeBSD 内核也使用 ABI（有时称为内核二进制接口（KBI）），包括公共数据结构的语义和布局，以及内核中公共函数的参数的语义和布局。
+3. 安全官对安全公告的发布拥有唯一控制权。
 
-FreeBSD 内核可以支持多个用户空间 ABI。例如，FreeBSD 的 amd64 内核支持 FreeBSD amd64 和 i386 用户空间 ABI，以及 Linux x86_64 和 i386 用户空间 ABI。FreeBSD 内核应支持一个“本地” ABI 作为默认 ABI。本地 ABI 通常与内核 ABI 共享某些特性，如 C 调用约定、基本类型的大小等。
+在有影响许多不同操作系统的安全问题时，FreeBSD 常常依赖提前获知信息，以便准备协调发布的公告。除非 FreeBSD 开发者能够被信任会保守安全机密，否则不会获得此类提前访问权。安全官负责控制漏洞信息的预发布访问，并安排所有公告的发布时间。他可以要求任何具备相关知识的开发者在保密条件下协助准备安全修复。
 
-内核和用户空间 ABI 都有相应的级别定义。在常见的情况下，平台的内核和 FreeBSD ABI 被分配到相同的级别。
+4. 与 core 的通信在必要期间内保密。
 
-#### 21.2.1. 第一层：完全支持的架构
+发给 core 的通信最初会按机密处理。不过，最终 core 的大多数事务都会被汇总到月度或季度 core 报告中。会注意避免公开任何敏感细节。某些特别敏感主题的记录可能完全不予报告，只保留在 core 的私人档案中。
 
-第一层平台是最成熟的 FreeBSD 平台。它们由安全官员、发布工程和 Ports 管理团队支持。第一层架构预计在 FreeBSD 操作系统的所有方面（包括安装和开发环境）都具有生产质量。
+5. 访问某些商业敏感数据可能要求签署保密协议。
 
-FreeBSD 项目为第一层平台的消费者提供以下保证：
+对某些商业敏感数据的访问可能只能在保密协议下提供。在签订任何有约束力的协议之前，必须咨询 FreeBSD 基金会法务人员。
 
-- 发布工程团队将提供官方的 FreeBSD 发布镜像。
-- 将为受支持的版本提供安全通告和勘误通知的二进制更新和源代码补丁。
-- 将为受支持的分支提供安全通告的源代码补丁。
-- 跨平台的安全通告的二进制更新和源代码补丁通常会在公告时提供。
-- 用户空间 ABI 的变化通常会包含兼容性补丁，以确保在该平台为第一层的任何稳定分支上编译的二进制文件正确运行。这些补丁可能不会在默认安装中启用。如果对 ABI 更改没有提供兼容性补丁，缺少补丁的情况将会在发布说明中清楚地记录。
-- 某些内核 ABI 部分的变化将包括兼容性补丁，以确保在该分支上最早支持的版本中编译的内核模块正确运行。请注意，并非所有内核 ABI 部分都受到保护。
-- 第三方软件的官方二进制包将由 Port 团队提供。对于嵌入式架构，这些包可能会从不同架构交叉构建。
-- 大多数相关的 Port 应该能够构建，或者具有适当的过滤器，防止不适当的 Port 被构建。
-- 不特定于平台的新功能将在所有第一层架构上完全功能。
-- 用于与较旧稳定分支编译的二进制文件的功能和兼容性补丁可能会在较新的主版本中删除。这些删除将会在发布说明中清楚地记录。
-- 第一层平台应该有完整的文档。基本操作将在 FreeBSD 手册中记录。
-- 第一层平台将包含在源代码树中。
-- 第一层平台应该能够自我托管，无论是通过内建工具链还是外部工具链。如果需要外部工具链，将提供外部工具链的官方二进制包。
+6. 未经许可，不得公开私人通信。
 
-为了保持第一层平台的成熟，FreeBSD 项目将维护以下资源来支持开发：
+除上述具体要求之外，还有一项普遍期望：未经所有相关方同意，不得公开开发者之间的私人通信。在把消息转发到公开邮件列表，或发布到原始通信者之外的人可访问的论坛或网站之前，请先征得许可。
 
-- 在 FreeBSD.org 集群或其他易于所有开发者访问的位置提供构建和测试自动化支持。嵌入式平台可能使用 FreeBSD.org 集群中的仿真器代替实际硬件。
-- 包含在 `make universe` 和 `make tinderbox` 目标中。
-- 在 FreeBSD 集群中为包构建提供专用硬件（无论是本地构建还是通过 qemu-user）。
+7. 项目专用或受限访问渠道上的通信必须保密。
 
-为了维持第一层平台的状态，开发者需要提供以下内容：
+与个人通信类似，某些内部通信渠道，包括仅限 FreeBSD 提交者参加的邮件列表与受限访问的 IRC 频道，都被视为私人通信。发布来自这些来源的材料需要获得许可。
 
-- 对源代码树的更改不得故意破坏第一层平台的构建。
-- 第一层架构必须拥有成熟、健康的用户生态系统和活跃的开发者。
-- 开发者应该能够在常见的非嵌入式第一层系统上构建包。这可以意味着，如果平台在该平台上常见，使用本地构建，或者可以意味着在其他第一层架构上进行交叉构建。
-- 更改不能破坏用户空间 ABI。如果需要更改 ABI，应通过符号版本控制或共享库版本提升提供对现有二进制文件的 ABI 兼容性。
-- 合并到 Stable 分支的更改不能破坏内核 ABI 的受保护部分。如果需要更改内核 ABI，应对更改进行修改，以保持现有内核模块的功能。
+8. core 可以批准公开。
 
-#### 21.2.2. 第二层：开发性和小众架构
+如果由于通信者人数众多而无法实际取得许可，或者发布许可被无理拒绝，core 可以批准发布值得更广泛公开的此类私密事务。
 
-第二层平台是功能性存在，但成熟度较低的 FreeBSD 平台。它们不受安全官员、发布工程和 Ports 管理团队的支持。
+## 22. 对多种架构的支持
 
-第二层平台可能是仍在积极开发中的第一层平台候选者。达到生命周期终结的架构也可能从第一层状态转为第二层状态，因为持续保持系统在生产质量状态下的资源可用性减少。受到良好支持的小众架构也可以是第二层。
+FreeBSD 是一个高度可移植的操作系统，旨在运行于多种不同类型的硬件架构上。保持机器相关（Machine Dependent，MD）与机器无关（Machine Independent，MI）代码的清晰分离，并尽量减少 MD 代码，是我们面对当前硬件趋势保持灵活的策略的重要组成。FreeBSD 每新增一种受支持的硬件架构，都会显著增加代码维护、工具链支持与发布工程的成本，也会大幅提高有效测试内核改动的成本。因此，我们很有动力对各种架构的支持加以分级，同时在少数被视为 FreeBSD“目标用户群”的关键架构上保持强势。
 
-FreeBSD 项目为第二层平台的消费者提供以下保证：
+### 22.1. 总体意图声明
 
-- Port 基础设施应包括对第二层架构的基本支持，足以支持构建 Port 和包。这包括对基本包（如 ports-mgmt/pkg）的支持，但不能保证所有 Port 都能够构建或正常运行。
-- 不特定于平台的新功能，如果未实现，应该在所有第二层架构上可行。
-- 第二层平台将包含在源代码树中。
-- 第二层平台应该能够自我托管，无论是通过内建工具链还是外部工具链。如果需要外部工具链，将提供外部工具链的官方二进制包。
-- 第二层平台应提供功能性内核和用户空间，即使未提供官方发布的分发版。
+FreeBSD 项目的目标是“生产级质量的商用现成（COTS）工作站、服务器与高端嵌入式系统”。通过把注意力集中在这些环境所关注的少量架构上，FreeBSD 项目得以保持高质量、高稳定性与高性能，同时把项目中各个支持团队（如 Ports 团队、文档团队、安全官与发布工程团队）的负担降到最低。硬件支持的多样性通过提供新功能与使用机会，拓宽了 FreeBSD 用户的选择，但必须始终结合额外平台支持所带来的现实维护成本来审慎权衡这些好处。
 
-为了保持第二层平台的成熟，FreeBSD 项目将维护以下资源来支持开发：
+FreeBSD 项目把平台目标分为四个层级。每个层级都包含一份用户可依赖的保证清单，以及项目与开发者为履行这些保证所承担的义务。这些清单定义了各层级的最低保证。项目与开发者可以提供超出给定层级最低保证的额外支持，但此类额外支持不受保证。每个平台目标在每个稳定分支上都会被指定到一个特定层级。因此，同一平台目标在并行的稳定分支上可能被指定到不同层级。
 
-- 包含在 `make universe` 和 `make tinderbox` 目标中。
+### 22.2. 平台目标
 
-为了维持第二层平台的状态，开发者需要提供以下内容：
+对硬件平台的支持由两部分组成：内核支持与用户空间应用二进制接口（ABI）。内核平台支持包括在硬件平台上运行 FreeBSD 内核所需的各种内容，例如机器相关的虚拟内存管理与设备驱动。用户空间 ABI 规定了用户进程与 FreeBSD 内核及基本系统库交互的接口。用户空间 ABI 包括系统调用接口、公共数据结构的布局与语义，以及传给子程序的参数的布局与语义。ABI 的某些组成部分可能由规范定义，例如 C++ 异常对象的布局或 C 函数的调用约定。
 
-- 对源代码树的更改不得故意破坏第二层平台的构建。
-- 第二层架构必须拥有活跃的用户和开发者生态系统。
-- 虽然允许更改破坏用户空间 ABI，但不应无故破坏 ABI。重大用户空间 ABI 更改应限制在主版本中。
-- 尚未在第二层架构上实现的新功能，应提供在这些架构上禁用它们的方式。
+FreeBSD 内核自身也使用一种 ABI（有时称为内核二进制接口，KBI），它包括内核内部公共数据结构的语义与布局，以及公共函数参数的布局与语义。
 
-#### 21.2.3. 第三层：实验性架构
+FreeBSD 内核可以支持多种用户空间 ABI。例如，FreeBSD 的 amd64 内核支持 FreeBSD amd64 与 i386 用户空间 ABI，以及 Linux x86_64 与 i386 用户空间 ABI。FreeBSD 内核应支持一种“原生”ABI 作为默认 ABI。原生“ABI”通常与内核 ABI 共享某些属性，例如 C 调用约定、基本类型的大小等。
 
-第三层平台至少有部分 FreeBSD 支持。它们不受安全官员、发布工程和 Ports 管理团队的支持。
+层级分别针对内核与用户空间 ABI 定义。通常情况下，平台的内核与 FreeBSD ABI 会被指定到同一层级。
 
-第三层平台是处于开发初期的架构，面向非主流硬件平台，或者是被认为不太可能在未来广泛使用的遗留系统。第三层平台的初步支持可能存在于一个独立的仓库中，而非主源代码仓库。
+#### 22.2.1. 一级：完全支持的架构
 
-FreeBSD 项目不为第三层平台的消费者提供任何保证，也不承诺维护支持开发的资源。第三层平台可能并不总是可构建的，内核或用户空间 ABI 也不被视为稳定的。
+一级平台是 FreeBSD 中最成熟的平台，由安全官、发布工程团队与 Ports 管理团队支持。一级架构在 FreeBSD 操作系统的各个方面（包括安装与开发环境）都应达到生产级质量。
 
-#### 21.2.4. 不支持的架构
+FreeBSD 项目向一级平台的用户提供以下保证：
 
-其他平台在任何形式上都不受项目支持。项目以前将这些平台称为第四层系统。
+- 由发布工程团队提供官方的 FreeBSD 发行镜像。
+- 为受支持的发行版提供安全公告与勘误通知的二进制更新与源码补丁。
+- 为受支持的分支提供安全公告的源码补丁。
+- 跨平台安全公告的二进制更新与源码补丁通常会在公告发布时一并提供。
+- 对用户空间 ABI 的改动通常会包含兼容垫片，以确保针对该平台处于一级状态时的任意稳定分支所编译的二进制文件仍能正确运行。这些垫片在默认安装中可能未启用。如果某项 ABI 改动未提供兼容垫片，发行说明会清楚地记录缺少垫片这一情况。
+- 对内核 ABI 某些部分的改动会包含兼容垫片，以确保针对该分支上最旧的受支持发行版编译的内核模块仍能正确运行。注意，内核 ABI 并非所有部分都受保护。
+- 由 Ports 团队提供第三方软件的官方二进制包。对于嵌入式架构，这些包可能从其他架构交叉构建。
+- 大多数相关的 Port 应当能够构建，或者具备恰当的过滤机制，阻止不合适的 Port 构建。
+- 非架构固有的新功能在所有一级架构上都应完全可用。
+- 针对较旧稳定分支编译的二进制文件所使用的功能与兼容垫片，可能会在较新的主版本中被移除。此类移除会在发行说明中清楚记录。
+- 一级平台应有完整文档。基本操作会在 FreeBSD 手册中说明。
+- 一级平台会纳入源代码树。
+- 一级平台应能自举，既可借助树内工具链，也可借助外部工具链。若需要外部工具链，将提供外部工具链的官方二进制包。
 
-平台转为不受支持后，所有对该平台的支持将从源代码、Ports 和文档树中移除。请注意，Ports 支持应在平台仍受 Ports 支持的分支中保持。
+为保持一级平台的成熟度，FreeBSD 项目将维护以下资源以支持开发：
 
-### 21.3. 改变架构层级的政策
+- 在 FreeBSD.org 集群或其他所有开发者都易于访问的地方提供构建与测试自动化支持。嵌入式平台可以用 FreeBSD.org 集群中提供的模拟器替代真实硬件。
+- 纳入 `make universe` 与 `make tinderbox` 目标。
+- 在某个 FreeBSD 集群中提供专用硬件用于构建软件包（原生构建或通过 qemu-user）。
 
-系统只能在获得 FreeBSD 核心团队批准后，才能从一个层级移动到另一个层级。核心团队将与安全官员、发布工程和 Ports 管理团队合作做出这一决定。要将平台晋升到更高的层级，必须在晋升完成之前满足任何缺失的支持保证。
+总体而言，为维持平台的一级状态，开发者需要提供以下内容：
 
-## 22.  Port 相关常见问题
+- 对源代码树的改动不应在知情的情况下破坏一级平台的构建。
+- 一级架构必须拥有成熟、健康的用户群体与活跃开发者生态。
+- 开发者应能在常见可得、非嵌入式的一级系统上构建软件包。这可以指在所涉平台的非嵌入式系统普遍可得时进行原生构建，也可以指在其他某个一级架构上托管交叉构建。
+- 改动不得破坏用户空间 ABI。若确需改动 ABI，应通过符号版本化或提升共享库版本号的方式，为现有二进制文件提供 ABI 兼容性。
+- 合并到稳定分支的改动不得破坏内核 ABI 的受保护部分。若确需改动内核 ABI，应修改改动内容，以保持现有内核模块的功能。
 
-### 22.1. 添加新 Port
+#### 22.2.2. 二级：开发中与细分架构
 
-#### 22.1.1. 如何添加新 Port ？
+二级平台可用，但成熟度低于一级平台。它们不受安全官、发布工程团队与 Ports 管理团队支持。
 
-将 Port 添加到树中相对简单。Port 准备好添加后，如后文所述[这里](https://docs.freebsd.org/en/articles/committers-guide/#ports-qa-add-new-extra)，你需要在该类别的 **Makefile** 中添加 Port 的目录条目。在该 **Makefile** 中， Port 按字母顺序列出，并添加到 `SUBDIR` 变量中，如下所示：
+二级平台可能是仍在积极开发中的一级平台候选者。随着维持系统生产级质量所需的资源减少，达到生命周期终点的架构也可能从一级降为二级。受到良好支持的细分架构也可以是二级。
 
+FreeBSD 项目向二级平台的用户提供以下保证：
+
+- Ports 基础设施应包含对二级架构的基本支持，足以支持构建 Port 与软件包。这包括对 `ports-mgmt/pkg` 之类基本软件包的支持，但不保证任意 Port 都能构建或可用。
+- 非架构固有的新功能，即使尚未在二级架构上实现，也应是在该架构上可行的。
+- 二级平台会纳入源代码树。
+- 二级平台应能自举，既可借助树内工具链，也可借助外部工具链。若需要外部工具链，将提供外部工具链的官方二进制包。
+- 即使不提供官方发行版，二级平台也应提供可用的内核与用户空间。
+
+为保持二级平台的成熟度，FreeBSD 项目将维护以下资源以支持开发：
+
+- 纳入 `make universe` 与 `make tinderbox` 目标。
+
+总体而言，为维持平台的二级状态，开发者需要提供以下内容：
+
+- 对源代码树的改动不应在知情的情况下破坏二级平台的构建。
+- 二级架构必须拥有活跃的用户与开发者生态。
+- 虽然允许改动破坏用户空间 ABI，但不应无谓地破坏 ABI。重大用户空间 ABI 改动应限于主版本。
+- 尚未在二级架构上实现的新功能，应提供在这些架构上禁用它们的手段。
+
+#### 22.2.3. 三级：实验性架构
+
+三级平台至少拥有 FreeBSD 的部分支持。它们*不*受安全官、发布工程团队与 Ports 管理团队支持。
+
+三级平台是处于开发早期阶段的架构，或面向非主流硬件平台，或被视为未来不太可能广泛使用的传统系统。三级平台的初始支持可能位于单独的仓库中，而不是主源代码仓库。
+
+FreeBSD 项目不对三级平台的用户提供任何保证，也不承诺维护支持开发的资源。三级平台不一定始终可构建，其内核或用户空间 ABI 也不被视为稳定。
+
+#### 22.2.4. 不受支持的架构
+
+其他平台不受项目任何形式的支持。项目此前称这些系统为四级系统。
+
+平台转为不受支持后，对该平台的所有支持都会从源代码树、Ports 树与文档树中移除。注意，只要该平台在 Ports 支持的某个分支中仍受支持，Ports 支持就应保留。
+
+### 22.3. 更改架构层级的政策
+
+系统只能经 FreeBSD core 团队批准才能从一个层级移到另一个层级，core 团队应与安全官、发布工程团队及 Ports 管理团队协作作出该决定。平台要提升到更高层级，必须在提升完成前满足所有缺失的支持保证。
+
+## 23. Ports 专门常见问题
+
+### 23.1. 新增 Port
+
+#### 23.1.1. 如何新增 Port？
+
+向树中添加 Port 相对简单。一旦 Port 准备好被添加（后文会说明具体做法），你需要在所属类别的 **Makefile** 中加入该 Port 的目录条目。在这个 **Makefile** 中，Port 按字母顺序排列，并加入 `SUBDIR` 变量，如下所示：
+
+```sh
+	SUBDIR += newport
 ```
-SUBDIR += newport
-```
 
-Port 及其类别的 Makefile 准备好后，可以提交新 Port ：
+一旦 Port 及其所属类别的 Makefile 准备就绪，就可以提交新 Port：
 
-```
+```sh
 % git add category/Makefile category/newport
 % git commit
 % git push
 ```
 
->**提示**
+> **技巧**
 >
->不要忘记按照[此处说明](https://docs.freebsd.org/en/articles/committers-guide/#port-commit-message-formats)为 Ports 树设置 Git 钩子；专门开发了特定的钩子来验证类别的 **Makefile**。
+> 别忘了按后文所述为 Ports 树设置 git 钩子；有一个专门的钩子会校验类别的 **Makefile**。
 
-#### 22.1.2. 添加新 Port 时需要注意的其他事项？
+#### 23.1.2. 新增 Port 时还需要了解什么？
 
-检查 Port，最好确保它能够正确编译和打包。
+检查该 Port，最好确认它能正确编译与打包。
 
-[Porters Handbook](https://docs.freebsd.org/en/books/porters-handbook/testing) 中的测试章节包含更详细的说明。请参阅 [Portclippy / Portfmt](https://docs.freebsd.org/en/books/porters-handbook/testing#testing-portclippy) 和 [poudriere](https://docs.freebsd.org/en/books/porters-handbook/testing#testing-poudriere) 部分。
+Porters Handbook 的[测试一章](https://docs.freebsd.org/en/books/porters-handbook/testing/)包含更详细的说明。请参阅其中关于 [Portclippy / Portfmt](https://docs.freebsd.org/en/books/porters-handbook/testing/#testing-portclippy) 与 [poudriere](https://docs.freebsd.org/en/books/porters-handbook/testing/#testing-poudriere) 的章节。
 
-你不必消除所有警告，但请确保修复简单的警告。
+你不一定要消除所有警告，但要确保已修复那些简单的警告。
 
-如果 Port 来自于一个之前没有为项目做过贡献的提交者，将该人的名字添加到 [Additional Contributors](https://docs.freebsd.org/en/articles/contributors/#contrib-additional) 部分的 FreeBSD 贡献者列表中。
+如果该 Port 来自此前未曾为项目做过贡献的提交者，请把此人的名字加入 FreeBSD 贡献者列表的[其他贡献者](https://docs.freebsd.org/en/articles/contributors/#contrib-additional)一节。
 
-如果 Port 是通过 PR 提交的，请关闭 PR。关闭 PR 时，状态改为 `Issue Resolved`，并将解决方案设为 `Fixed`。
+如果该 Port 是以 PR 形式提交的，请关闭该 PR。关闭 PR 时，把状态改为 `Issue Resolved`，解决方案改为 `Fixed`。
 
 > **注意**
 >
->如果由于某些原因无法使用 [poudriere](https://docs.freebsd.org/en/books/porters-handbook/testing#testing-poudriere) 来测试新 Port，则最基本的测试包括以下步骤：`# make install`
+> 如果由于某种原因无法用 poudriere 测试新 Port，那么最低限度的测试包括以下步骤：
 >
->```sh
-># make package
-># make deinstall
-># pkg add 上述构建的包
-># make deinstall
-># make reinstall
-># make package`
->```
+> ```sh
+> # make install
+> # make package
+> # make deinstall
+> # pkg add package you built above
+> # make deinstall
+> # make reinstall
+> # make package
+> ```
 >
->请注意，poudriere 是包构建的参考工具，如果无法在 poudriere 中构建 Port，Port 将被移除。
+> 注意，poudriere 是构建软件包的基准；如果 Port 在 poudriere 中构建失败，它就会被移除。
 
-### 22.2. 移除现有 Port
+### 23.2. 删除现有 Port
 
-#### 22.2.1. 如何移除现有 Port？
+#### 23.2.1. 如何删除现有 Port？
 
-首先，请阅读关于仓库副本的章节。在移除 Port 之前，你需要验证是否没有其他 Port 依赖于它。
+首先，请阅读关于复制 Port 的一节。删除 Port 之前，你必须确认没有其他 Port 依赖它。
 
-- 确保该 Port 在 Ports 中没有依赖：
+- 确认 Ports 集合中没有依赖该 Port 的地方：
+  - 在较新的 INDEX 文件中，该 Port 的 PKGNAME 恰好出现在一行里。
+  - 其他 Port 的 Makefile 中都没有引用该 Port 的目录或 PKGNAME。
 
-  - 该 Port 的 PKGNAME 在最近的 INDEX 文件中只出现一次。
-  - 没有其他 Port 在其 Makefile 中包含该 Port 的目录或 PKGNAME。
-    > **技巧**
-    >
-    >使用 Git 时，考虑使用 [git-grep(1)](https://man.freebsd.org/cgi/man.cgi?query=git-grep&sektion=1&format=html)，它比 `grep -r` 更快速。
+  > **技巧**
+  >
+  > 使用 Git 时，可以考虑用 [git-grep(1)](https://man.freebsd.org/cgi/man.cgi?query=git-grep&sektion=1&format=html)，它比 `grep -r` 快得多。
 
-- 然后，移除 Port：
-
-  - 使用 `git rm` 移除该 Port 的文件和目录。
-  - 从父目录的 **Makefile** 中移除该 Port 的 `SUBDIR` 列表。
+- 然后删除该 Port：
+  - 用 `git rm` 删除该 Port 的文件与目录。
+  - 从上级目录的 **Makefile** 中删除该 Port 的 `SUBDIR` 条目。
   - 在 **ports/MOVED** 中添加条目。
-  - 如果该 Port 在 **ports/LEGAL** 中，移除该 Port。
 
-另外，你也可以使用 **ports/Tools/scripts** 中的 rmport 脚本。此脚本由 Vasil Dimov 编写 [vd@FreeBSD.org](mailto:vd@FreeBSD.org)。如有关于此脚本的问题，请将问题发送到 [FreeBSD ports 邮件列表](https://lists.freebsd.org/subscription/freebsd-ports)，并请抄送当前维护者 Chris Rees [crees@FreeBSD.org](mailto:crees@FreeBSD.org)。
+另一种做法是使用 **ports/Tools/scripts** 中的 `rmport` 脚本。该脚本由 Vasil Dimov（vd@FreeBSD.org）编写。向 freebsd-ports 邮件列表询问有关该脚本的问题时，请同时抄送现任维护者 Chris Rees（crees@FreeBSD.org）。
 
-### 22.3. 如何将 Port 移到新位置？
+### 23.3. 如何把 Port 移动到新位置？
 
-1. 对 Ports 进行彻底检查，确保没有其他 Port 依赖于旧的 Port 位置/名称，并更新它们。仅运行 `grep` 在 **INDEX** 上是不够的，因为一些 Port 的依赖项是通过编译时选项启用的。建议对 Ports 执行完整的 [git-grep(1)](https://man.freebsd.org/cgi/man.cgi?query=git-grep&sektion=1&format=html)。
-2. 从旧类别的 Makefile 中移除 `SUBDIR` 条目，并将 `SUBDIR` 条目添加到新类别的 Makefile 中。
+1. 彻底检查 Ports 集合中对旧 Port 位置与名称的所有依赖，并加以更新。只在 **INDEX** 上运行 `grep` 是不够的，因为某些 Port 的依赖由编译期选项启用。建议对整个 Ports 集合运行一次完整的 [git-grep(1)](https://man.freebsd.org/cgi/man.cgi?query=git-grep&sektion=1&format=html)。
+2. 从旧类别的 Makefile 中删除 `SUBDIR` 条目，并向新类别的 Makefile 添加 `SUBDIR` 条目。
 3. 在 **ports/MOVED** 中添加条目。
-4. 在 **ports/security/vuxml** 中搜索 xml 文件中的条目，并相应地调整它们。特别是，检查以前的包是否有可能包含新 Port 的版本。
-5. 使用 `git mv` 移动 Port。
-6. 提交更改。
+4. 在 **ports/security/vuxml** 内的 XML 文件中搜索相关条目并相应调整。特别要检查使用新名称的既有软件包，其版本可能涵盖了该新 Port。
+5. 用 `git mv` 移动该 Port。
+6. 提交改动。
 
-### 22.4. 如何将 Port 复制到新位置？
+### 23.4. 如何把 Port 复制到新位置？
 
-1. 使用 `cp -R old-cat/old-port new-cat/new-port` 复制 Port。
-2. 将新 Port 添加到 **new-cat/Makefile** 中。
+1. 用 `cp -R old-cat/old-port new-cat/new-port` 复制 Port。
+2. 把新 Port 加入 **new-cat/Makefile**。
 3. 修改 **new-cat/new-port** 中的内容。
-4. 提交更改。
+4. 提交改动。
 
-### 22.5.  Port 冻结
+### 23.5. Ports 冻结
 
-#### 22.5.1. 什么是“ Port 冻结”？
+#### 23.5.1. 什么是“Ports 冻结”？
 
-“Port 冻结”是指在发布之前将 Port 树置于受限状态。这是为了确保发布的包具有更高的质量，通常持续几周。在此期间，修复构建问题并构建发布包。这个做法现在不再使用，因为发布包是从当前稳定的季度分支构建的。
+“Ports 冻结”是过去在发行前让 Ports 树进入的一种受限状态，用来确保随发行版提供的软件包质量更高。它通常持续几周。在此期间，构建问题得到修复，发行版软件包被构建出来。这种做法已不再使用，因为发行版的软件包是从当前稳定的季度分支构建的。
 
-有关如何将提交合并到季度分支的更多信息，请参阅 [如何请求合并提交到季度分支的授权？](https://docs.freebsd.org/en/articles/committers-guide/#ports-qa-misc-request-mfh)。
+关于把提交合并到季度分支的更多信息，见后文“申请把提交合并到季度分支的授权需要什么流程？”一节。
 
-### 22.6. 季度分支
+### 23.6. 季度分支
 
-#### 22.6.1. 请求将提交合并到季度分支的程序是什么？
+#### 23.6.1. 申请把提交合并到季度分支的授权需要什么流程？
 
-自 2020 年 11 月 30 日起，无需明确请求批准即可提交到季度分支。
+自 2020 年 11 月 30 日起，向季度分支提交不再需要寻求明确批准。
 
-#### 22.6.2. 如何将提交合并到季度分支？
+#### 23.6.2. 把提交合并到季度分支的流程是什么？
 
-将提交合并到季度分支的过程（我们称之为 MFH，历史原因）与将提交合并到 `src` 仓库的 MFC 非常相似，因此基本流程如下：
+把提交合并到季度分支（出于历史原因，我们称之为 MFH）与在 src 仓库中 MFC 一个提交非常相似，基本步骤如下：
 
 ```sh
 % git checkout 2021Q2
 % git cherry-pick -x $HASH
-(验证一切是否正常，例如通过构建测试)
+（确认一切正常，例如做一次构建测试）
 % git push
 ```
 
-其中 `$HASH` 是你希望复制到季度分支的提交的哈希值。`-x` 参数确保将 `main` 分支的 `$HASH` 哈希值包含在季度分支的新提交信息中。
+其中 `$HASH` 是你要复制到季度分支的提交的哈希值。`-x` 参数确保 `main` 分支的哈希 `$HASH` 被包含在季度分支新提交的提交信息中。
 
-### 22.7. 创建新类别
+### 23.7. 创建新类别
 
-#### 22.7.1. 创建新类别的程序是什么？
+#### 23.7.1. 创建新类别的流程是什么？
 
-请参阅 [Proposing a New Category](https://docs.freebsd.org/en/books/porters-handbook/#proposing-categories) 以了解在 Porter's Handbook 中的详细步骤。完成该程序并将 PR 分配给 Ports 管理团队 [portmgr@FreeBSD.org](mailto:portmgr@FreeBSD.org) 后，是否批准该请求由他们决定。如果他们批准了，责任在于：
+请参阅 Porter's Handbook 中的[提议新类别](https://docs.freebsd.org/en/books/porters-handbook/makefiles/#proposing-categories)。该流程走完、PR 被指派给 Ports 管理团队之后，是否批准由他们决定。如果批准，他们有责任：
 
-1. 执行任何必要的迁移（仅适用于物理类别）。
+1. 执行任何所需的移动。（仅适用于物理类别。）
 2. 更新 **ports/Mk/bsd.port.mk** 中的 `VALID_CATEGORIES` 定义。
-3. 将 PR 返还给你。
+3. 把 PR 指派回你。
 
-#### 22.7.2. 我需要做什么来实现一个新的物理类别？
+#### 23.7.2. 实现新的物理类别需要做什么？
 
-1. 升级每个已迁移 Port 的 **Makefile**。此时不要将新类别连接到构建。
-   要做到这一点，你需要：
+1. 升级每个被移动的 Port 的 **Makefile**。此时先不要把新类别接入构建。
 
-   1. 修改 Port 的 `CATEGORIES`（记住，这是该步骤的目标）。将新类别列在第一位。这样有助于确保 `PKGORIGIN` 正确。
-   2. 运行 `make describe`。由于接下来你将在几步中运行的顶层 `make index` 是对整个 Port 层次结构执行 `make describe`，在此步骤中捕获错误可以避免之后再次运行该步骤。
-   3. 如果你想更彻底，可以在此时运行 [portlint(1)](https://man.freebsd.org/cgi/man.cgi?query=portlint&sektion=1&format=html)。
-2. 检查 `PKGORIGIN` 是否正确。 Port 系统使用每个 Port 的 `CATEGORIES` 条目来创建其 `PKGORIGIN`，该值用于将已安装的包连接到它们构建时使用的 Port 目录。如果此条目错误，常用的 Port 工具，如 [pkg-version(8)](https://man.freebsd.org/cgi/man.cgi?query=pkg-version&sektion=8&format=html) 和 [portupgrade(1)](https://man.freebsd.org/cgi/man.cgi?query=portupgrade&sektion=1&format=html)，将无法正常工作。
-   要检查这一点，请使用 **chkorigin.sh** 工具：`env PORTSDIR=/path/to/ports sh -e /path/to/ports/Tools/scripts/chkorigin.sh`。这将检查 Port 树中的每个 Port ，甚至是那些尚未连接到构建的 Port ，因此你可以在迁移操作后直接运行它。提示：别忘了检查你刚刚迁移的 Port 的从属 Port 的 `PKGORIGIN`！
-3. 在本地系统上测试所提议的更改：首先，注释掉旧 Port 类别 **Makefile** 中的 SUBDIR 条目；然后在 **ports/Makefile** 中启用新类别的构建。运行 `make checksubdirs` 来检查 SUBDIR 条目。接下来，在 **ports/** 目录中运行 `make index`。即使在现代系统上，这个过程也可能需要超过 40 分钟；但是，这是一个必要的步骤，以防止其他人遇到问题。
-4. 完成上述步骤后，你可以提交更新后的 **ports/Makefile**，以将新类别连接到构建中，并提交旧类别的 **Makefile** 更改。
+   为此，你需要：
+
+   1. 修改该 Port 的 `CATEGORIES`（还记得吗，这正是本操作的目的）。新类别列在最前面。这有助于确保 `PKGORIGIN` 正确。
+   2. 运行 `make describe`。由于你稍后要执行的顶层 `make index` 实际上是对整个 Ports 层次结构迭代执行 `make describe`，在此处捕获任何错误，可以免得之后再跑一遍那一步骤。
+   3. 如果你想做得非常彻底，现在正是运行 [portlint(1)](https://man.freebsd.org/cgi/man.cgi?query=portlint&sektion=1&format=html) 的好时机。
+
+2. 检查 `PKGORIGIN` 是否正确。Ports 系统使用每个 Port 的 `CATEGORIES` 条目来生成其 `PKGORIGIN`，后者用于把已安装的软件包关联到它们构建时所在的 Port 目录。如果该条目有误，[pkg-version(8)](https://man.freebsd.org/cgi/man.cgi?query=pkg-version&sektion=8&format=html) 与 [portupgrade(1)](https://man.freebsd.org/cgi/man.cgi?query=portupgrade&sektion=1&format=html) 等常见 Port 工具就会失败。
+
+   为此，使用 **chkorigin.sh** 工具：`env PORTSDIR=/path/to/ports sh -e /path/to/ports/Tools/scripts/chkorigin.sh`。它会检查 Ports 树中的每个 Port，包括未接入构建的 Port，因此你可以在移动操作之后直接运行它。提示：别忘了查看你刚移动的 Port 的所有从属 Port 的 `PKGORIGIN`！
+
+3. 在你自己的本地系统上测试这些提议的改动：先注释掉旧 Port 所属类别 **Makefile** 中的 `SUBDIR` 条目，然后在 **ports/Makefile** 中启用新类别的构建。在受影响的类别目录中运行 `make checksubdirs` 以检查 `SUBDIR` 条目。接着在 **ports/** 目录中运行 `make index`。即使在现代系统上，这也可能耗时 40 分钟以上；但这是避免给他人带来问题的必要步骤。
+4. 完成之后，你就可以提交更新后的 **ports/Makefile** 以把新类别接入构建，同时提交旧类别（一个或多个）的 **Makefile** 改动。
 5. 在 **ports/MOVED** 中添加适当的条目。
-6. 通过修改以下内容更新文档：
+6. 通过修改以下内容来更新文档：
+   - Porter's Handbook 中的[类别列表](https://docs.freebsd.org/en/books/porters-handbook/makefiles/#porting-categories)
+7. 只有在上述各步全部完成、且没有人再报告新 Port 有问题之后，才应把旧 Port 从其先前在仓库中的位置删除。
 
-   - 在 Porter’s Handbook 中更新 [类别列表](https://docs.freebsd.org/en/books/porters-handbook/#PORTING-CATEGORIES)。
-7. 只有在完成上述所有步骤并且没有人再报告新 Port 的问题时，才能从其原来的位置删除旧 Port 。
+#### 23.7.3. 实现新的虚拟类别需要做什么？
 
-#### 22.7.3. 我需要做什么来实现一个新的虚拟类别？
+这比物理类别简单得多。只需少量修改：
 
-这比物理类别简单得多，仅需进行一些修改：
+- Porter's Handbook 中的[类别列表](https://docs.freebsd.org/en/books/porters-handbook/makefiles/#porting-categories)
 
-- 在 Porter’s Handbook 中更新 [类别列表](https://docs.freebsd.org/en/books/porters-handbook/#PORTING-CATEGORIES)。
+### 23.8. 其他问题
 
-### 22.8. 杂项问题
+#### 23.8.1. 有哪些改动可以在不征求维护者批准的情况下提交？
 
-#### 22.8.1. 是否可以在没有维护者批准的情况下提交更改？
+对大多数 Port 的一揽子批准适用于以下类型的修复：
 
-对于大多数 Port ，以下类型的修复可以在没有维护者批准的情况下提交：
+- 对 Port 的大多数基础设施改动（也就是说，现代化，但不改变功能）。例如，一揽子批准涵盖转换为新的 `USES` 宏、启用详细构建输出，以及改用新的 Ports 系统语法。
+- 琐碎且*经过测试*的构建与运行修复。
+- Port 的文档或元数据改动，例如 **pkg-descr** 或 `COMMENT`。
 
-- Port 的基础设施更改（即现代化，但不改变功能）。例如，涵盖了转换为新的 `USES` 宏、启用详细构建以及切换到新的 Port 系统语法。
-- 微小且已 *测试* 的构建和运行时修复。
-- Port 的文档或元数据更改，如 **pkg-descr** 或 `COMMENT`。
+> **重要**
+>
+> 例外是由 Ports 管理团队或安全官维护的任何内容。永远不得向这些团队维护的 Port 提交未经批准的改动。
 
-以下情况除外：由 Ports 管理团队 <[portmgr@FreeBSD.org](mailto:portmgr@FreeBSD.org)> 或安全官员团队 <[security-officer@FreeBSD.org](mailto:security-officer@FreeBSD.org)> 维护的任何内容。永远不允许未经授权的提交对这些团队管理的 Port 进行更改。
+#### 23.8.2. 如何知道我的 Port 是否能正确构建？
 
-#### 22.8.2. 我如何知道我的 Port 是否构建正确？
+软件包每周会多次构建。如果某个 Port 失败，维护者会收到来自 `pkg-fallout@FreeBSD.org` 的邮件。
 
-每周会多次构建包。如果 Port 失败，维护者将收到来自 `pkg-fallout@FreeBSD.org` 的电子邮件。
+所有软件包构建（官方、实验性与非回归）的报告汇总在 [pkg-status.FreeBSD.org](https://pkg-status.FreeBSD.org)。
 
-所有包构建的报告（官方的、实验性的和非回归的）都汇总在 [pkg-status.FreeBSD.org](https://pkg-status.FreeBSD.org/)。
+#### 23.8.3. 我新增了 Port。需要把它加入 INDEX 吗？
 
-#### 22.8.3. 我添加了一个新 Port 。是否需要将其添加到 **INDEX** 文件中？
+不需要。该文件可以通过运行 `make index` 生成，也可以用 `make fetchindex` 下载预先生成的版本。
 
-不需要。可以通过运行 `make index` 来生成该文件，或者通过 `make fetchindex` 下载一个预生成的版本。
+#### 23.8.4. 还有哪些文件我不可以改动？
 
-#### 22.8.4. 是否还有其他我不能触碰的文件？
+直接位于 **ports/** 下的任何文件，以及名称以大写字母开头的子目录（**Mk/**、**Tools/** 等）下的任何文件。特别地，Ports 管理团队非常在意 **ports/Mk/bsd.port*.mk**，所以除非你想面对他们的怒火，否则不要向这些文件提交改动。
 
-任何直接位于 **ports/** 下的文件，或者位于以大写字母开头的子目录中的文件（如 **Mk/**、**Tools/** 等）。特别是， Ports 管理团队 [portmgr@FreeBSD.org](mailto:portmgr@FreeBSD.org) 非常在意 **ports/Mk/bsd.port*.mk** 文件，因此除非你愿意面对他们的怒火，否则不要对这些文件进行提交更改。
+#### 23.8.5. 当 Port 的 distfile 在版本号未变的情况下发生变化时，更新其校验和的正确流程是什么？
 
-#### 22.8.5. 当分发文件更改但版本没有改变时，更新 Port 的校验和的正确程序是什么？
+当作者在不改动 Port 修订号的情况下更新了发行文件，因而需要更新校验和时，提交信息中应包含原始 distfile 与新 distfile 之间相关差异的摘要，以确保该 distfile 没有被损坏或恶意篡改。如果该 Port 的当前版本已在 Ports 树中存在一段时间，旧 distfile 的副本通常可以在 FTP 服务器上找到；否则应联系作者或维护者，弄清 distfile 为何发生变化。
 
-当由于作者更新文件而不更改 Port 修订时，更新分发文件的校验和，提交信息中应包含原始文件和新文件之间相关差异的摘要，以确保分发文件没有被损坏或恶意更改。如果当前版本的 Port 已经在 Port 树中存在较长时间，通常可以在 ftp 服务器上找到旧的分发文件；否则，应联系作者或维护者了解为何分发文件发生更改。
+#### 23.8.6. 如何申请对 Ports 树进行实验性测试构建（exp-run）？
 
-#### 22.8.6. 如何请求 Port 树的实验性测试构建（exp-run）？
+在对 Ports 有重大影响的补丁被提交之前，必须先完成一次 exp-run。补丁可以针对 Ports 树，也可以针对基本系统。
 
-在提交对 Port 树有重大影响的补丁之前，必须完成 exp-run。补丁可以针对 Port 树或基本系统。
+将使用提交者提供的补丁进行完整的软件包构建，提交者须在提交前修复检测到的问题（fallout）。
 
-使用提交者提供的补丁将进行完整的包构建，提交者需要在提交前修复检测到的问题（*fallout*）。
-
-1. 访问 [Bugzilla 新 PR 页面](https://bugs.freebsd.org/submit)。
-2. 选择补丁涉及的产品。
-3. 像往常一样填写缺陷报告，记得附上补丁。
-4. 如果顶部显示“Show Advanced Fields”，点击它。它现在会显示为“Hide Advanced Fields”。此时将有更多的字段可用。如果已经显示为“Hide Advanced Fields”，则无需进行任何操作。
-5. 在“Flags”部分，将“exp-run”设置为 `?`。对于所有其他字段，将鼠标悬停在任何字段上可以查看更多详细信息。
+1. 前往 [Bugzilla 的新建 PR 页面](https://bugs.freebsd.org/submit)。
+2. 选择你的补丁所涉及的产品。
+3. 照常填写缺陷报告。记得附上补丁。
+4. 如果顶部显示“Show Advanced Fields”，点击它。此时会显示“Hide Advanced Fields”。将出现许多新字段。如果已显示“Hide Advanced Fields”，则无需操作。
+5. 在“Flags”区域，把“exp-run”设为 `?`。至于其他字段，把鼠标悬停在任意字段上都会显示更多细节。
 6. 提交。等待构建运行。
-7. Ports 管理团队 [portmgr@FreeBSD.org](mailto:portmgr@FreeBSD.org) 会回复可能的 fallout。
-8. 根据 fallout：
+7. Ports 管理团队会回复可能的 fallout。
+8. 视 fallout 情况而定：
+   - 如果没有 fallout，流程到此结束，改动即可提交，但须取得其他任何必需的批准。
+   - 如果有 fallout，则*必须*修复：要么直接在 Ports 树中修正相关 Port，要么补入所提交的补丁。
+   - 完成之后，回到第 6 步，说明 fallout 已修复，然后等待再次运行 exp-run。只要仍有破损的 Port，就重复该过程。
 
-   - 如果没有 fallout，程序到此为止，变更可以提交，前提是已获得其他所需的批准。
+## 24. 非提交者开发者特有的问题
 
-     1. 如果有 fallout，*必须* 修复它，你可以直接修复 Port 树中的 Port ，或将其添加到提交的补丁中。
-     2. 完成修复后，返回第 6 步并说明已修复 fallout，然后等待 exp-run 再次运行。只要有破损的 Port ，就重复此过程。
+有少数能访问 FreeBSD 机器的人没有提交权限。本文档的几乎全部内容同样适用于这些开发者（提交相关的事项以及随之而来的邮件列表成员资格除外）。我们特别建议你阅读：
 
-## 23. 非提交者开发者的特定问题
+- “管理细节”一节
+- “面向所有人”一节
 
-一些有权访问 FreeBSD 机器的人没有提交权限。几乎本文件的所有内容同样适用于这些开发者（除非是特定于提交的内容以及与提交相关的邮件列表成员资格）。特别是，我们建议你阅读：
-
-- [行政详情](https://docs.freebsd.org/en/articles/committers-guide/#admin)
-
-- [适用于所有人](https://docs.freebsd.org/en/articles/committers-guide/#conventions-everyone)
   > **注意**
   >
-  >请确保你的导师将你添加到“附加贡献者”（**doc/shared/contrib-additional.adoc**）中——如果尚未列出你。
+  > 如果你还没有被列入“Additional Contributors”（**doc/shared/contrib-additional.adoc**），请让你的导师把你加进去。
 
-- [开发者关系](https://docs.freebsd.org/en/articles/committers-guide/#developer.relations)
+- “开发者关系”一节
+- SSH 快速入门指南
+- FreeBSD 提交者规则大全
 
-- [SSH 快速入门指南](https://docs.freebsd.org/en/articles/committers-guide/#ssh.guide)
+## 25. 关于分析
 
-- [FreeBSD 提交者规则大全](https://docs.freebsd.org/en/articles/committers-guide/#rules)
+自 2022 年起，项目网站使用 [Plausible Analytics](https://plausible.io/) 收集有关站点使用的匿名统计信息。
 
-## 24. 关于分析的信息
+此前，Google Analytics 曾于 2012 年 12 月 12 日至 2022 年 3 月 3 日期间启用。
 
-自 2022 年起，FreeBSD 项目网站使用 [Plausible Analytics](https://plausible.io/) 收集关于网站使用的匿名统计数据。
+## 26. 其他问题
 
-此前，Google 分析于 2012 年 12 月 12 日至 2022 年 3 月 3 日期间启用。
+### 26.1. 我可以用 FreeBSD 开发者 People 页面发布个人或项目信息吗？
 
-## 25. 杂项问题
+可以。放在 `freefall.FreeBSD.org` 上 **~/public_html/** 中的文件会通过 `https://people.FreeBSD.org/~$USER/` 提供访问。
 
-### 25.1. 如何访问 people.FreeBSD.org 来发布个人或项目信息？
+要在 `https://people.FreeBSD.org/` 的索引中列出，请创建一个非空的 **~/public_html/index.html**。该索引会自动重新生成，并显示你的登录名与账户中的姓名。
 
-`people.FreeBSD.org` 就是 `freefall.FreeBSD.org`。只需创建一个 **public_html** 目录。你放入该目录中的任何内容将自动显示在 [https://people.FreeBSD.org/](https://people.freebsd.org/) 下。
+若想在不被列出的情况下使用该服务，可以不放 **index.html**，或者创建一个空的 **~/public_html/.noindex** 文件。
 
-### 25.2. 邮件列表归档存储在哪里？
+### 26.2. 邮件列表归档存放在哪里？
 
-邮件列表归档存储在 `freefall.FreeBSD.org` 上的 **/local/mail** 目录下。
+邮件列表归档存放在 `freefall.FreeBSD.org` 上的 **/local/mail** 下。
 
-### 25.3. 我想指导一位新提交者。我需要遵循什么流程？
+### 26.3. 我想指导一位新提交者。需要遵循什么流程？
 
-请参阅内部页面上的 [新帐户创建流程](https://www.freebsd.org/internal/new-account/) 文档。
+参见内部页面上的[新账户创建流程](https://www.freebsd.org/internal/new-account/)文档。
 
-## 26. FreeBSD 提交者的福利和特权
+## 27. FreeBSD 提交者的福利与特权
 
-### 26.1. 认可
+### 27.1. 认可
 
-被认可为优秀的软件工程师，这是最持久的价值。此外，有机会与每位工程师梦寐以求想见到的最优秀的人合作，亦是巨大的福利！
+被认可为一名称职的软件工程师，是最持久的价值。此外，有机会与每位工程师都梦想结识的一些最优秀的人共事，本身就是极好的福利！
 
-### 26.2. `Gandi.net`
+### 27.2. Gandi.net
 
-[Gandi](https://gandi.net/) 提供网站托管、云计算、域名注册和 X.509 证书服务。
+[Gandi](https://gandi.net) 提供网站托管、云计算、域名注册与 X.509 证书服务。
 
-Gandi 向所有 FreeBSD 开发者提供 E-rate 折扣。为了简化获取折扣的过程，首先设置 Gandi 账户，填写账单信息并选择货币。然后，使用你的 `@freebsd.org` 邮件地址发送邮件至 [non-profit@gandi.net](mailto:non-profit@gandi.net)，并注明你的 Gandi 账户。
+Gandi 为所有 FreeBSD 开发者提供 E-rate 折扣。为简化折扣申请流程，先创建一个 Gandi 账户，填写账单信息并选择货币。然后用你的 `@freebsd.org` 邮箱地址向 [non-profit@gandi.net](mailto:non-profit@gandi.net) 发送邮件，并说明你的 Gandi 用户名。
 
-### 26.3. `rsync.net`
+### 27.3. rsync.net
 
-[rsync.net](https://rsync.net/) 提供针对 UNIX 用户优化的云存储服务，适用于外部备份。其服务完全在 FreeBSD 和 ZFS 上运行。
+[rsync.net](https://rsync.net) 提供针对 UNIX 用户优化的异地备份云存储服务。其服务完全运行在 FreeBSD 与 ZFS 之上。
 
-rsync.net 向 FreeBSD 开发者提供免费的 500 GB 永久账户。只需使用你的 `@freebsd.org` 邮件地址在 [https://www.rsync.net/freebsd.html](https://www.rsync.net/freebsd.html) 上注册，即可获得此免费账户。
+rsync.net 为 FreeBSD 开发者提供永久免费的 500 GB 账户。只需用你的 `@freebsd.org` 地址在 [https://www.rsync.net/freebsd.html](https://www.rsync.net/freebsd.html) 注册，即可获得该免费账户。
+
+### 27.4. Watchgoose
+
+[Watchgoose](https://watchgoose.com/) 为 cron 任务与备份，以及其他可发送开始或完成信号的计划性、周期性任务提供托管监控。
+
+FreeBSD 提交者有资格获得与其监控需求相匹配的免费付费套餐。要申请访问权限，请创建一个 Watchgoose.com 账户，并用 `@freebsd.org` 地址向 [support@watchgoose.com](mailto:support@watchgoose.com) 发送邮件，邮件中说明用于 Watchgoose 账户的邮箱地址（须来自 FreeBSD.org 域）。
+
+更多信息参见 [Watchgoose 开源支持计划](https://watchgoose.com/open-source/)。

@@ -47,13 +47,13 @@ FreeBSD 提供两种安装应用程序的方式：二进制软件包，以及从
 # pkg install apache24
 ```
 
-软件包的更多信息，请参阅 FreeBSD 手册第 4.4 节：[用 pkgng 管理二进制软件包](https://docs.freebsd.org/en/books/handbook/#pkgng-intro)。
+软件包的更多信息，请参阅 FreeBSD 手册中的[用 pkg 管理二进制软件包](https://docs.freebsd.org/en/books/handbook/#pkgng-intro)一节。
 
 ### 3.2. Ports
 
 FreeBSD Ports 集合是一套由 **Makefile** 与补丁构成的框架，专门为在 FreeBSD 上从源代码安装应用程序而定制。安装某个 Port 时，系统会获取源代码、应用所需的补丁、编译代码，并安装该应用及其所需的依赖。
 
-Ports 集合有时也称 Ports 树，可以用 [Git](https://docs.freebsd.org/en/books/handbook/mirrors/#git) 安装到 **/usr/ports**。安装 Ports 集合的详细说明见 FreeBSD 手册[第 4.5.1 节](https://docs.freebsd.org/en/books/handbook/#ports-using-installation-methods)。
+Ports 集合有时也称 Ports 树，可以用 [Git](https://docs.freebsd.org/en/books/handbook/mirrors/#git) 安装到 **/usr/ports**。安装 Ports 集合的详细说明，见 FreeBSD 手册中的[安装 Ports 集合](https://docs.freebsd.org/en/books/handbook/#ports-using-installation-methods)一节。
 
 要编译某个 Port，先切换到该 Port 的目录，再启动构建过程。以下示例从 Ports 集合安装 Apache 2.4：
 
@@ -224,7 +224,7 @@ proc                /proc           procfs  rw,noauto       0       0
 
 以下是一些常见命令的对应关系：
 
-| Linux® 命令 (Red Hat/Debian) | FreeBSD 对应命令 | 用途 |
+| Linux® 命令（Red Hat/Debian） | FreeBSD 对应命令 | 用途 |
 | ---------------------------- | ---------------- | ---- |
 | `yum install package` / `apt-get install package` | `pkg install package` | 从远程仓库安装软件包 |
 | `rpm -ivh package` / `dpkg -i package` | `pkg add package` | 安装本地软件包 |

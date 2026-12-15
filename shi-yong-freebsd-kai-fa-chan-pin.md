@@ -1,160 +1,150 @@
 # 使用 FreeBSD 开发产品
 
+- 原文：[Building Products with FreeBSD](https://docs.freebsd.org/en/articles/building-products/)
+
 ## 摘要
 
-FreeBSD 项目是全球性、基于志愿者的合作项目，旨在开发可移植且高质量的操作系统。FreeBSD 项目以宽松的许可协议发布其产品的源代码，目的是鼓励使用其代码。与 FreeBSD 项目合作可以帮助组织减少产品上市时间、降低工程成本，并提高产品质量。
-
-本文探讨了在专用设备和软件产品中使用 FreeBSD 代码时可能遇到的问题。本文突出了使 FreeBSD 成为产品开发优秀基础的特性。文章最后建议了一些与 FreeBSD 项目合作时的“最佳实践”。
-
+FreeBSD 项目是一个全球性、以志愿者为基础并依靠协作的项目，开发可移植的高质量操作系统，并以宽松的许可证发布其源代码，意在鼓励各方使用这些代码。本文讨论在专用设备与软件产品中运用 FreeBSD 代码所涉及的问题，说明 FreeBSD 何以成为产品开发的优良基础，最后给出与 FreeBSD 项目协作的若干最佳实践。
 
 ## 1. 简介
 
-FreeBSD 如今作为高性能服务器操作系统而广为人知。它部署在全球数百万台 Web 服务器和面向互联网的主机上。FreeBSD 的代码也构成了许多产品的核心部分，从网络路由器、防火墙和存储设备等专用设备，到个人计算机。FreeBSD 的部分内容也用于商业包装软件中（请参阅[FreeBSD 作为构建模块集](https://docs.freebsd.org/en/articles/building-products/#freebsd-intro)）。
+FreeBSD 今日以高性能服务器操作系统著称，部署在全球数以百万计的 Web 服务器与面向互联网的主机上。FreeBSD 的代码同样是许多产品不可分割的组成部分，范围从网络路由器、防火墙、存储设备等专用设备一直延伸到个人计算机。FreeBSD 的部分代码也被用于商业套装软件（见后文“FreeBSD 作为构建模块集”一节）。
 
-在本文中，我们将从软件工程资源的角度探讨 [FreeBSD 项目](https://www.freebsd.org/)，即作为一组构建模块和过程，你可以利用它们来构建产品。
+本文把 [FreeBSD 项目](https://www.FreeBSD.org/) 视为软件工程资源，即一组可用于构建产品的构建模块与流程。
 
-尽管 FreeBSD 的源代码免费向公众发布，但为了充分获得该项目成果的益处，组织需要与该项目进行*合作*。在本文接下来的章节中，我们将讨论与 FreeBSD 项目有效合作的方式，以及在此过程中需要避免的陷阱。
+FreeBSD 的源代码虽免费向公众发布，但组织若想充分获得项目成果带来的益处，仍需与项目*协作*。本文后续各节讨论与项目协作的有效方式，以及过程中需要避免的陷阱。
 
-**读者警告。** 作者认为，本文中列出的 FreeBSD 项目的特点在文章构思和撰写时（2005 年）是大致真实的。然而，读者应当意识到，开源社区使用的实践和过程会随着时间的推移发生变化，因此本文中的信息应被视为指示性而非规范性。
+**读者须知。** 作者认为，本文所列的 FreeBSD 项目特征在文章构思与撰写之时（2005 年）大体成立。但读者应记住，开源社区采用的实践与流程会随时间变化，因此本文信息只宜当作参考，而非规范。
 
 ### 1.1. 目标读者
 
-本文适合以下广泛群体：
+本文适合以下几类读者：
 
-* 产品公司的决策者，他们希望提高产品质量，减少上市时间，并从长远来看降低工程成本。
-* 寻找利用“开源”最佳实践的技术顾问。
-* 对理解开源项目动态感兴趣的行业观察者。
-* 希望使用 FreeBSD 并寻找贡献方式的软件开发者。
+- 希望提高产品质量、缩短上市时间并长期降低工程成本的产品公司决策者。
+- 寻找运用“开源”最佳实践的技术顾问。
+- 有意理解开源项目运作动态的行业观察者。
+- 希望使用 FreeBSD 并寻求回馈途径的软件开发者。
 
 ### 1.2. 文章目标
 
-阅读完本文后，你应当能够：
+阅读本文之后，你应当具备以下认识：
 
-* 理解 FreeBSD 项目的目标及其组织结构。
-* 理解其开发模式和发布工程过程。
-* 理解传统企业软件开发过程与 FreeBSD 项目中使用的过程有何不同。
-* 了解项目使用的通信渠道，以及你可以期待的透明度程度。
-* 了解与项目合作的最佳方式——如何有效地减少工程成本、缩短上市时间、管理安全漏洞，并在 FreeBSD 项目发展过程中保持与你产品的未来兼容性。
+- 了解 FreeBSD 项目的目标及其组织结构。
+- 了解项目的开发模式与发布工程流程。
+- 了解传统企业软件开发流程与 FreeBSD 项目所用流程的差异。
+- 了解项目使用的沟通渠道，以及可以期待的透明程度。
+- 了解与项目协作的较优方式：如何最有效地降低工程成本、缩短上市时间、管理安全漏洞，并在 FreeBSD 项目不断演进的过程中让产品保持向前兼容。
 
 ### 1.3. 文章结构
 
-本文的其余部分结构如下：
+本文其余部分安排如下：
 
-* [FreeBSD 作为构建模块集](https://docs.freebsd.org/en/articles/building-products/#freebsd-intro) 介绍了 FreeBSD 项目，探讨了其组织结构、关键技术和发布工程过程。
-* [与 FreeBSD 合作](https://docs.freebsd.org/en/articles/building-products/#freebsd-collaboration) 介绍了与 FreeBSD 项目合作的方式，并审视了企业在与 FreeBSD 等志愿项目合作时常遇到的陷阱。
-* [结论](https://docs.freebsd.org/en/articles/building-products/#conclusion) 进行总结。
+- “FreeBSD 作为构建模块集”一节介绍 FreeBSD 项目，探讨其组织结构、关键技术与发布工程流程。
+- “与 FreeBSD 协作”一节说明与 FreeBSD 项目协作的方式，并考察企业在与 FreeBSD 这类志愿项目共事时常遇的陷阱。
+- “结论”一节收尾。
 
 ## 2. FreeBSD 作为构建模块集
 
-FreeBSD 是构建产品的优秀基础：
+FreeBSD 是构建产品的优良基础：
 
-* FreeBSD 源代码以宽松的 BSD 许可协议发布，方便其在商业产品中的采纳，[为何使用 BSD 样式许可证发布开源项目](https://docs.freebsd.org/en/articles/building-products/#Mon2005) 几乎没有麻烦。
-* FreeBSD 项目有着卓越的工程实践，企业可以加以利用。
-* 该项目在运作上极其透明，使得使用其代码的组织可以有效地规划未来。
-* 从加利福尼亚大学伯克利分校的计算机科学研究组[二十年的伯克利 Unix：从 AT&T 拥有到自由再分发](https://docs.freebsd.org/en/articles/building-products/#McKu1999-1)所带来的文化，促进了高质量的工作。FreeBSD 中的一些特性定义了技术的前沿。
+- FreeBSD 源代码以宽松的 BSD 许可证发布，使其能以极小的麻烦进入商业产品（见参考文献 Mon2005）。
+- FreeBSD 项目拥有一批可供借鉴的优秀工程实践。
+- 项目的运作极其透明，使用其代码的组织因此能够有效地规划未来。
+- FreeBSD 项目的文化承自加利福尼亚大学伯克利分校计算机科学研究组（见参考文献 McKu1999-1），这种文化孕育了高质量的工作。FreeBSD 的一些特性代表着当前技术的最高水准。
 
-[创新发生在其他地方：开源作为商业战略](https://docs.freebsd.org/en/articles/building-products/#GoldGab2005) 更详细地探讨了使用开源的商业原因。对于企业来说，将 FreeBSD 组件用于产品中带来的好处包括缩短上市时间、降低开发成本和降低开发风险。
+参考文献 GoldGab2005 更详细地考察了采用开源的商业理由。对组织而言，在产品中使用 FreeBSD 组件的好处包括更短的上市时间、更低的开发成本与更低的开发风险。
 
 ### 2.1. 使用 FreeBSD 构建
 
-以下是一些组织使用 FreeBSD 的方式：
+下面列出组织使用 FreeBSD 的几种方式：
 
-* 作为经过测试的库和工具代码的上游来源。
-  作为该项目的“下游”，企业可以利用上游代码所获得的新特性、错误修复和测试。
-* 作为嵌入式操作系统（例如，用于 OEM 路由器和防火墙设备）。在这种模型下，企业使用定制的 FreeBSD 内核和应用程序集，并为设备添加专有的管理层。OEM 可以从 FreeBSD 项目上游添加的新硬件支持中受益，并从基础系统所接受的测试中获益。
-  FreeBSD 提供了一个自托管的开发环境，允许轻松创建这样的配置。
-* 作为高端存储和网络设备管理功能的类 Unix 环境，运行在独立的处理器“刀片”上。
-  FreeBSD 提供了创建专用操作系统和应用程序镜像的工具。它对 BSD Unix API 的实现成熟且经过测试。FreeBSD 还可以为高端设备的其他组件提供稳定的交叉开发环境。
-* 作为通过来自全球开发者团队的广泛测试和支持，获取非关键“知识产权”的途径。
-  在这种模型下，组织将有用的基础设施框架贡献给 FreeBSD 项目（例如，参见 [netgraph(3)](https://man.freebsd.org/cgi/man.cgi?query=netgraph&sektion=3&format=html)）。代码所获得的广泛曝光有助于快速识别性能问题和缺陷。顶尖开发者的参与也有助于对基础设施进行有益的扩展，贡献组织也能从中受益。
-* 作为支持嵌入式操作系统如 [RTEMS](http://www.rtems.com/) 和 [eCOS](http://ecos.sourceware.org/) 的交叉开发环境。
-  在 FreeBSD 所移植和打包的 36000 个应用程序中，有许多完备的开发环境。
-* 作为在其他专有操作系统中支持类 Unix API 的方式，提高其对应用开发者的吸引力。
-  在这种情况下，FreeBSD 的部分内核和应用程序被“移植”到与其他任务一起运行的专有操作系统中。稳定且经过良好测试的类 Unix API 实现的可用性可以减少将流行应用程序移植到专有操作系统所需的工作量。由于 FreeBSD 附带了高质量的内部文档，并且具有有效的漏洞管理和发布工程过程，保持系统更新的成本较低。
+- 作为经过测试的库与工具代码的上游来源。组织处在项目的“下游”，能够利用上游代码获得的新特性、缺陷修复与测试成果。
+- 作为嵌入式操作系统（例如用于 OEM 路由器与防火墙设备）。在这种模式下，组织为设备使用定制的 FreeBSD 内核与应用程序集，并搭配专有的管理层。OEM 可以从 FreeBSD 项目在上游新增的硬件支持中获益，也能从基础系统所接受的测试中获益。FreeBSD 附带可自举的开发环境，能够轻松创建这类配置。
+- 作为高端存储与网络设备管理功能所需的 Unix 兼容环境，运行在独立的处理器“刀片”上。FreeBSD 提供用于创建专用操作系统与应用程序映像的工具，其 BSD Unix API 实现成熟且经过测试。FreeBSD 还能为高端设备的其他组件提供稳定的交叉开发环境。
+- 作为让非关键“知识产权”获得全球开发者团队广泛测试与支持的载体。在这种模式下，组织向 FreeBSD 项目贡献有用的基础框架（例如 [netgraph(3)](https://man.freebsd.org/cgi/man.cgi?query=netgraph&sektion=3&format=html)）。代码获得的广泛关注有助于迅速发现性能问题与缺陷。一流开发者的参与还会带来对基础设施的有益扩展，贡献方同样从中受益。
+- 作为支持 [RTEMS](https://www.rtems.com/) 与 [eCOS](https://ecos.sourceware.org/) 这类嵌入式操作系统交叉开发的开发环境。在随 FreeBSD 一同移植并打包的 37000 个应用构成的集合中，有许多功能完备的开发环境。
+- 作为在原本专有的操作系统中提供类 Unix API 的手段，从而提升其对应用开发者的吸引力。此时，FreeBSD 的部分内核与应用程序被“移植”过去，与专有操作系统中的其他任务并行运行。稳定且经过充分测试的 Unix™ API 实现可以减轻将流行应用移植到专有操作系统所需的工作量。由于 FreeBSD 为其内部机制提供高质量文档，并具备有效的漏洞管理与发布工程流程，保持更新的成本可以维持较低水平。
 
 ### 2.2. 技术
 
-FreeBSD 项目支持大量的技术，以下是其中的一部分：
+FreeBSD 项目支持的技术数量众多，以下列举其中一部分：
 
-* 完整的系统，可以为[多种架构](https://www.freebsd.org/platforms/)进行交叉托管。
-* 模块化的对称多处理能力内核，具有可加载的内核模块和灵活易用的配置系统。
-* 支持以接近机器速度模拟 Linux™ 和 SVR4 二进制文件。支持二进制 Windows™ (NDIS) 网络驱动程序。
-* 提供多种编程任务的库：归档工具、FTP 和 HTTP 支持、线程支持，以及完整的 POSIX™ 类编程环境。
-* 安全特性：强制访问控制（[mac(9)](https://man.freebsd.org/cgi/man.cgi?query=mac&sektion=9&format=html)）、Jails（[jail(2)](https://man.freebsd.org/cgi/man.cgi?query=jail&sektion=2&format=html)）、ACLs 和内核加密设备支持。
-* 网络特性：防火墙、QoS 管理、高性能 TCP/IP 网络，支持许多扩展。
-  FreeBSD 内核中的 Netgraph（[netgraph(4)](https://man.freebsd.org/cgi/man.cgi?query=netgraph&sektion=4&format=html)）框架允许内核网络模块以灵活的方式连接。
-* 存储技术支持：光纤通道、SCSI、软件和硬件 RAID、ATA 和 SATA。
-  FreeBSD 支持多种文件系统，其原生的 UFS2 文件系统支持软更新、快照以及超大的文件系统容量（每个文件系统可达 16TB）[软更新：一种消除大多数同步写入的技术](https://docs.freebsd.org/en/articles/building-products/#McKu1999)。
-  FreeBSD 内核中的 GEOM（[geom(4)](https://man.freebsd.org/cgi/man.cgi?query=geom&sektion=4&format=html)）框架允许内核存储模块以灵活的方式组合。
-* 超过 36000 个移植的应用程序，包括商业和开源软件，通过 FreeBSD 的 Ports 进行管理。
+- 可为[多种架构](https://www.FreeBSD.org/platforms/)自行完成交叉构建的完整系统。
+- 支持对称多处理的模块化内核，带有可加载内核模块以及灵活易用的配置系统。
+- 支持以接近机器速度模拟 Linux™ 与 SVR4 二进制程序，并支持 Windows™（NDIS）二进制网络驱动。
+- 面向多种编程任务的库：归档工具、FTP 与 HTTP 支持、线程支持，以及完整的类 POSIX™ 编程环境。
+- 安全特性：强制访问控制（[mac(9)](https://man.freebsd.org/cgi/man.cgi?query=mac&sektion=9&format=html)）、Jail（[jail(2)](https://man.freebsd.org/cgi/man.cgi?query=jail&sektion=2&format=html)）、ACL，以及内核内的加密设备支持。
+- 网络特性：防火墙、QoS 管理、高性能 TCP/IP 网络，并支持众多扩展。FreeBSD 的内核内 Netgraph（[netgraph(4)](https://man.freebsd.org/cgi/man.cgi?query=netgraph&sektion=4&format=html)）框架允许以灵活方式把内核网络模块连接起来。
+- 存储技术支持：光纤通道、SCSI、软件与硬件 RAID、ATA 与 SATA。FreeBSD 支持多种文件系统，其原生 UFS2 文件系统支持软更新、快照以及极大的文件系统容量（每个文件系统 16TB，见参考文献 McKu1999）。FreeBSD 的内核内 GEOM（[geom(4)](https://man.freebsd.org/cgi/man.cgi?query=geom&sektion=4&format=html)）框架允许以灵活方式组合内核存储模块。
+- 逾 37000 个移植应用，既有商业软件也有开源软件，均由 FreeBSD Ports 管理。
 
 ### 2.3. 组织结构
 
-FreeBSD 的组织结构是非等级化的。
+FreeBSD 的组织结构并非等级制。
 
-FreeBSD 的贡献者主要分为两类：普通用户和具有写权限的开发者（行话中称为 *committers*）。
+FreeBSD 的贡献者大体分为两类：FreeBSD 的普通用户，以及拥有代码库写权限的开发者（行话称作*提交者*）。
 
-第一类贡献者有成千上万；绝大多数对 FreeBSD 的贡献来自于这个群体。对代码库的提交权限（写权限）授予那些对项目有持续贡献的个人。获得提交权限的开发者承担额外责任，并为新提交者分配导师，以帮助他们熟悉相关流程。
+第一类贡献者数以万计，FreeBSD 收到的绝大多数贡献来自这一群体。仓库的提交权限（写权限）授予那些持续为项目做贡献的个人。提交权限伴随额外的责任，新提交者会获派导师，帮助他们熟悉门道。
 
-![freebsd organization](https://docs.freebsd.org/images/articles/building-products/freebsd-organization.png)
+![freebsd-organization](https://docs.freebsd.org/images/articles/building-products/freebsd-organization.png)
 
 **图 1. FreeBSD 组织结构**
 
-冲突解决由九名成员组成的“核心团队”来执行，该团队由提交者选举产生。
+冲突解决由九人组成的“核心团队”负责，该团队从提交者群体中选举产生。
 
-FreeBSD 没有“企业”提交者。个人提交者需要对自己引入的代码变更负责。[FreeBSD 提交者指南](https://docs.freebsd.org/en/articles/committers-guide/) [提交者指南](https://docs.freebsd.org/en/articles/building-products/#ComGuide) 详细记录了提交者的规则和责任。
+FreeBSD 没有“企业”提交者。个人提交者对自身引入代码的改动负责。[FreeBSD 提交者指南](https://docs.freebsd.org/en/articles/committers-guide/)（见参考文献 ComGuide）记录了提交者的规则与责任。
 
-FreeBSD 的项目模型在[FreeBSD 项目的项目模型](https://docs.freebsd.org/en/articles/building-products/#Nik2005)中有详细的讨论。
+FreeBSD 的项目模型在[《FreeBSD 项目的项目模型》](https://docs.freebsd.org/en/books/dev-model/)（见参考文献 Nik2005）中有详尽考察。
 
 ### 2.4. FreeBSD 发布工程流程
 
-FreeBSD 的发布工程流程在确保发布版本质量高方面起着重要作用。在任何时间点，FreeBSD 的志愿者都会支持多个代码分支（[FreeBSD 发布分支](https://docs.freebsd.org/en/articles/building-products/#fig-freebsd-branches)）：
+FreeBSD 的发布工程流程在确保其发布版本具有高质量方面起着重要作用。无论何时，FreeBSD 的志愿者都同时维护多条代码线（见图 2）：
 
-* 新特性和破坏性代码进入开发分支，也称为 *-CURRENT* 分支。
-* *-STABLE* 分支是从 HEAD 定期分支出来的代码线。只有经过测试的代码才能进入 *-STABLE* 分支。新特性在 *-CURRENT* 分支中经过测试和稳定后，才允许进入 *-STABLE* 分支。
-* *-RELEASE* 分支由 FreeBSD 安全团队维护。只有对关键问题的 bug 修复才能进入 *-RELEASE* 分支。
+- 新特性与具有破坏性的代码进入开发分支，该分支也称为 *-CURRENT* 分支。
+- *-STABLE* 分支是从 HEAD 定期分出的代码线。只有经过测试的代码才允许进入 -STABLE 分支；新特性只有在 -CURRENT 分支中经过测试并稳定之后才被允许进入。
+- *-RELEASE* 分支由 FreeBSD 安全团队维护。只有针对关键问题的缺陷修复才允许进入 -RELEASE 分支。
 
-![FreeBSD 分支](https://docs.freebsd.org/images/articles/building-products/freebsd-branches.png)
+![freebsd-branches](https://docs.freebsd.org/images/articles/building-products/freebsd-branches.png)
 
 **图 2. FreeBSD 发布分支**
 
-只要用户和开发者对其仍有兴趣，代码分支就会保持活跃。
+只要用户与开发者对某条代码线仍有兴趣，它就会保持活跃。
 
-机器架构被分为“层级”；*Tier 1* 架构由项目的发布工程和安全团队全面支持，*Tier 2* 架构以尽力而为的方式支持，而实验性架构则属于 *Tier 3*。支持的[架构列表](https://docs.freebsd.org/en/articles/committers-guide/#archs)是 FreeBSD 文档的一部分。
+机器架构被划分为若干“层级”：*Tier 1* 架构由项目的发布工程团队与安全团队提供完整支持，*Tier 2* 架构按尽力而为的原则支持，实验性架构则归入 *Tier 3*。受支持的[架构列表](https://docs.freebsd.org/en/articles/committers-guide/#archs)属于 FreeBSD 文档集的一部分。
 
-发布工程团队在项目网站上发布了[未来发布的路线图](https://www.freebsd.org/releng/)。路线图中列出的日期并非截止日期；FreeBSD 会在代码和文档准备好时发布。
+发布工程团队在项目网站上发布未来 FreeBSD 版本的[路线图](https://www.FreeBSD.org/releng/)。路线图标出的日期并非截止期限：FreeBSD 在代码与文档准备就绪时才会发布。
 
-FreeBSD 的发布工程流程可参见[FreeBSD 发布工程](https://docs.freebsd.org/en/articles/building-products/#RelEngDoc)。
+FreeBSD 的发布工程流程在[《FreeBSD 发布工程》](https://docs.freebsd.org/en/articles/releng/)（见参考文献 RelEngDoc）中有所描述。
 
 ## 3. 与 FreeBSD 协作
 
-像 FreeBSD 这样的开源项目提供了非常高质量的成品代码。
+FreeBSD 这类开源项目提供的是质量极高的成品代码。
 
-尽管访问优质源代码可以降低初始开发成本，但随着时间的推移，管理变更的成本将开始占主导地位。随着计算环境的变化和新安全漏洞的发现，你的产品也需要改变和适应。使用开源代码最好视为一个 *持续过程* 而非一次性活动。最适合合作的项目是那些 *活跃的* 项目；即，拥有活跃社区、明确目标和透明工作风格的项目。
+获取优质源代码可以降低初期开发成本，但从长远看，管理变更的成本会逐渐占据主导。随着计算环境逐年变化、新的安全漏洞不断出现，你的产品同样需要改变与适应。使用开源代码最好不看作一次性活动，而应视为一个*持续的过程*。最适合合作的项目是那些*活跃*的项目，即拥有活跃社区、明确目标与透明工作风格的项目。
 
-* FreeBSD 拥有活跃的开发者社区。截至撰写本文时，来自全球每个有人居住的大陆的数千名贡献者参与其中，且有 300 余名具有提交权限的个人。
-* FreeBSD 项目的目标是[贡献给 FreeBSD 项目](https://docs.freebsd.org/en/articles/building-products/#Hub1994)：
-  * 为流行的计算机硬件开发高质量的操作系统；
-  * 并且以宽松的许可证将我们的工作提供给所有人。
-* FreeBSD 享有开放且透明的工作文化。项目中的几乎所有讨论都通过电子邮件在[公开邮件列表](https://lists.freebsd.org/)上进行，这些邮件列表也会被存档以供后人查阅。项目的政策有[文档记录](https://www.freebsd.org/internal/policies/)，并受版本控制管理。项目的参与对所有人开放。
+- FreeBSD 周围有活跃的开发者社区。撰写本文时，项目有来自世界每一个有人居住的大洲的数千名贡献者，拥有源代码仓库写权限的个人超过 300 名。
+- FreeBSD 项目的目标是（见参考文献 Hub1994）：
+  - 为流行的计算机硬件开发高质量的操作系统；
+  - 以宽松的许可证把我们的工作提供给所有人。
+- FreeBSD 拥有开放透明的工作文化。项目中的讨论几乎全部通过电子邮件在[公开邮件列表](https://lists.freebsd.org/)上进行，这些列表同时归档留存。项目的政策有[文档记录](https://www.FreeBSD.org/internal/policies/)，并在版本控制之下维护。任何人都可以参与项目。
 
 ### 3.1. 理解 FreeBSD 文化
 
-为了有效地与 FreeBSD 项目合作，你需要理解该项目的文化。
+要与 FreeBSD 项目有效合作，你需要理解该项目的文化。
 
-志愿者驱动的项目与营利性公司运作的规则不同。公司进入开源世界时常犯的错误是低估了这些差异。
+志愿驱动的项目遵循的规则与营利性企业不同。公司涉足开源世界时常犯的错误，就是轻视这些差异。
 
-**动机。** 大多数对 FreeBSD 的贡献都是自愿进行的，不涉及金钱奖励。驱动个人参与的动机因素是复杂的，从利他主义到解决 FreeBSD 所尝试解决的问题的兴趣不等。在这种环境中，“优雅从来不是可有可无的”[Good Lisp 编程风格教程](https://docs.freebsd.org/en/articles/building-products/#Nor1993)。
+**动机。** 对 FreeBSD 的大多数贡献都是自愿做出的，不涉及金钱回报。驱动个人的因素十分复杂，既有利他主义，也有对解决 FreeBSD 所试图解决的那类问题的兴趣。在这种环境里，“优雅从来不是可选项”（见参考文献 Nor1993）。
 
-**长期视角。** FreeBSD 的根源可以追溯到近二十年前，加利福尼亚大学伯克利分校计算机科学研究组（CSRG）的工作。[^freebsd_history] 一些最初的 CSRG 开发者仍与该项目保持联系。
+**长期视角。** FreeBSD 的根源可追溯至近二十年前加利福尼亚大学伯克利分校计算机科学研究组的工作。[^csrg] 一些最初的 CSRG 开发者至今仍与项目保持联系。
 
-[^freebsd_history]: FreeBSD 的源代码库包含了自项目创立以来的所有历史记录，并且还有可用的 CD-ROM，里面包含了 CSRG（计算机科学研究组）早期的代码。
+[^csrg]: FreeBSD 的源代码仓库保存着项目自创建以来的历史，此外还有包含 CSRG 早期代码的 CD-ROM。
 
-该项目重视长期视角 [十年学会编程](https://docs.freebsd.org/en/articles/building-products/#Nor2001)。在项目中，常见的缩写是 DTRT，代表“做正确的事”（Do The Right Thing）。
+项目看重长期视角（见参考文献 Nor2001）。项目中常见的缩写是 DTRT，取自“Do The Right Thing”，意为“做正确的事”。
 
-**开发流程。** 计算机程序是沟通的工具：在一个层面上，程序员通过精确的符号与工具（编译器）沟通，工具将他们的指令翻译成可执行代码。在另一个层面上，相同的符号用于程序员之间意图的沟通。
+**开发流程。** 计算机程序是沟通的工具：在一个层面上，程序员用精确的记法向工具（编译器）表达意图，由工具把指令翻译成可执行代码；在另一个层面上，同一套记法用于程序员之间交流意图。
 
-在项目中，很少使用正式的规格和设计文档。相反，使用清晰且编写良好的代码和变更日志（[变更日志样本](https://docs.freebsd.org/en/articles/building-products/#fig-change-log)）。FreeBSD 的开发通过“粗略共识和运行中的代码”进行[互联网的架构原则](https://docs.freebsd.org/en/articles/building-products/#Carp1996)。
+项目中很少使用正式规格说明与设计文档，取而代之的是清晰且写得好的代码以及写得好的变更日志（见示例 1）。FreeBSD 的开发依循“粗略共识与可运行的代码”（见参考文献 Carp1996）。
 
 ```sh
 r151864 | bde | 2005-10-29 09:34:50 -0700 (Sat, 29 Oct 2005) | 13 lines
@@ -175,91 +165,88 @@ This speeds up arg reduction by a factor of 2 for |x| between 3*pi/4 and
 2^7*pi/4, and by a factor of 7 for |x| between 2^7*pi/4 and 2^19*pi/4.
 ```
 
-变更日志样本
+**示例 1. 变更日志条目**
 
-程序员之间的沟通通过使用通用编码标准 [style(9)](https://man.freebsd.org/cgi/man.cgi?query=style&sektion=9&format=html) 得到增强。
+程序员之间的沟通因采用共同的编码标准 [style(9)](https://man.freebsd.org/cgi/man.cgi?query=style&sektion=9&format=html) 而更加顺畅。
 
-**沟通渠道。** FreeBSD 的贡献者遍布全球。电子邮件（以及较少使用的 IRC）是项目中首选的沟通方式。
+**沟通渠道。** FreeBSD 的贡献者遍布世界各地。电子邮件（其次是 IRC）是项目首选的沟通方式。
 
-### 3.2. 与 FreeBSD 项目合作的最佳实践
+### 3.2. 与 FreeBSD 项目协作的最佳实践
 
-接下来，我们来看一些在产品开发中最有效利用 FreeBSD 的最佳实践。
+下面讨论在产品开发中充分利用 FreeBSD 的几项最佳实践。
 
-**规划长期发展。**
-设置有助于跟踪 FreeBSD 开发进展的流程。例如：
+**着眼长期：** 建立有助于跟踪 FreeBSD 开发进展的流程。例如：
 
-**跟踪 FreeBSD 源代码。** 该项目通过使用 [svnsync](https://docs.freebsd.org/en/articles/committers-guide/#svn-advanced-use-setting-up-svnsync) 使镜像其 SVN 仓库变得简单。拥有完整的源代码历史对于调试复杂问题非常有用，并且可以深入了解原开发者的意图。使用强大的源代码管理系统，可以轻松地合并上游 FreeBSD 代码库和你自己内部代码之间的变化。
+- 跟踪 FreeBSD 源代码。项目通过 [svnsync](https://docs.freebsd.org/en/articles/committers-guide/#svn-advanced-use-setting-up-svnsync) 使镜像其 SVN 仓库变得简单。掌握完整的源代码历史，在调试复杂问题时十分有用，也能让人洞察原开发者的意图。请选用一个得力的源代码控制系统，便于在上游 FreeBSD 代码库与你自有的内部代码之间合并变更。
+- 设置把关人。任命一名 *gatekeeper* 专门关注 FreeBSD 的开发，留意可能影响你产品的改动。
+- 向上游报告缺陷。若发现你正在使用的 FreeBSD 代码存在缺陷，请提交[缺陷报告](https://www.FreeBSD.org/support/bugreports/)。这一步可以确保下次从上游取用代码时无需再次修复同一缺陷。
 
-[通过 `svn blame` 生成的注释源代码清单](https://docs.freebsd.org/en/articles/building-products/#fig-svn-blame) 显示了变更日志样本中引用的文件的注释清单部分。每一行代码的来源历史清晰可见。显示 FreeBSD 每个文件历史的注释清单 [可以在网上查看](https://svnweb.freebsd.org/)。
+使用 `svn blame` 生成的注释清单（见示例 2）展示了示例 1 所引用文件的部分内容，每一行代码的来历都清晰可见。展示 FreeBSD 每个文件历史的注释清单[可在网上查阅](https://svnweb.freebsd.org/)。
 
 ```sh
 #REV         #WHO #DATE                                        #TEXT
 
 176410        bde 2008-02-19 07:42:46 -0800 (Tue, 19 Feb 2008) #include <sys/cdefs.h>
 176410        bde 2008-02-19 07:42:46 -0800 (Tue, 19 Feb 2008) __FBSDID("$FreeBSD$");
-  2116        jkh 1994-08-19 02:40:01 -0700 (Fri, 19 Aug 1994)
+  2116        jkh 1994-08-19 02:40:01 -0700 (Fri, 19 Aug 1994) 
   2116        jkh 1994-08-19 02:40:01 -0700 (Fri, 19 Aug 1994) /* __ieee754_rem_pio2f(x,y)
   8870    rgrimes 1995-05-29 22:51:47 -0700 (Mon, 29 May 1995)  *
 176552        bde 2008-02-25 05:33:20 -0800 (Mon, 25 Feb 2008)  * return the remainder of x rem pi/2 in *y
 176552        bde 2008-02-25 05:33:20 -0800 (Mon, 25 Feb 2008)  * use double precision for everything except passing x
 152535        bde 2005-11-16 18:20:04 -0800 (Wed, 16 Nov 2005)  * use __kernel_rem_pio2() for large x
   2116        jkh 1994-08-19 02:40:01 -0700 (Fri, 19 Aug 1994)  */
-  2116        jkh 1994-08-19 02:40:01 -0700 (Fri, 19 Aug 1994)
+  2116        jkh 1994-08-19 02:40:01 -0700 (Fri, 19 Aug 1994) 
 176465        bde 2008-02-22 07:55:14 -0800 (Fri, 22 Feb 2008) #include <float.h>
-176465        bde 2008-02-22 07:55:14 -0800 (Fri, 22 Feb 2008)
+176465        bde 2008-02-22 07:55:14 -0800 (Fri, 22 Feb 2008) 
   2116        jkh 1994-08-19 02:40:01 -0700 (Fri, 19 Aug 1994) #include "math.h"
 ```
 
-通过 `svn blame` 生成的注释源代码清单
+**示例 2. 使用 `svn blame` 生成的注释源代码清单**
 
-**使用 gatekeeper（门控者）。** 任命一名 *gatekeeper* 来监控 FreeBSD 开发，留意可能影响你产品的变化。
+**利用 FreeBSD 的发布工程成果：** 使用来自 FreeBSD 的 -STABLE 开发分支的代码。这些开发分支由 FreeBSD 的发布工程团队与安全团队正式支持，且只包含经过测试的代码。
 
-**向上游报告 bug。** 如果你注意到正在使用的 FreeBSD 代码中有 bug，请提交 [bug 报告](https://www.freebsd.org/support/bugreports/)。这一步可以确保下次你从上游获取代码时不必再次修复该 bug。
+**捐赠代码以降低成本：** 开发产品的成本中，维护占了很大比重。把非关键代码捐赠给项目，你的代码会获得远比自行保留时广泛得多的曝光。这反过来会促使更多缺陷与安全漏洞被发现并清除，性能异常也能被识别并修复。
 
-**利用 FreeBSD 的发布工程成果。** 使用来自 -STABLE 开发分支的代码。这些开发分支由 FreeBSD 的发布工程和安全团队正式支持，并且包含经过测试的代码。
+**有效获取支持：** 对于期限紧张的产品，建议聘请有 FreeBSD 经验的开发者或公司，或与之签订咨询协议。[freebsd-jobs 邮件列表](https://lists.freebsd.org/subscription/freebsd-jobs)是寻找人才的实用渠道。FreeBSD 项目维护着一份从事 FreeBSD 工作的[顾问与咨询公司名录](https://www.FreeBSD.org/commercial/consult_bycat/)。[BSD 认证小组](http://www.bsdcertification.org/)为各大 BSD 派生操作系统提供认证。
 
-**捐赠代码以降低成本。** 开发产品成本的主要部分是维护工作。通过向项目捐赠非关键代码，你可以使你的代码得到比通常更多的曝光，从而有助于发现更多的 bug、安全漏洞以及性能问题，并得到修复。
+对于不太关键的需求，你可以在[项目邮件列表](https://lists.freebsd.org/)上求助。求助时值得参考的指南见参考文献 Ray2004。
 
-**有效获取支持。** 对于有紧迫期限的产品，建议你聘请或与有 FreeBSD 经验的开发者或公司达成咨询协议。你可以通过 [FreeBSD 相关的就业邮件列表](https://lists.freebsd.org/subscription/freebsd-jobs) 寻找人才。FreeBSD 项目还维护了 [咨询顾问和咨询公司名录](https://www.freebsd.org/commercial/consult_bycat/)，他们从事 FreeBSD 相关工作。[BSD 认证小组](http://www.bsdcertification.org/) 提供所有主要 BSD 派生操作系统的认证。
+**公开你的参与：** 你并无义务公开自己使用 FreeBSD，但这样做对你自身的努力和项目都有好处。
 
-对于不太紧急的需求，你可以在 [项目邮件列表](https://lists.freebsd.org/) 上寻求帮助。寻求帮助时可以参考 [如何聪明地提问](https://docs.freebsd.org/en/articles/building-products/#Ray2004) 这篇指南。
+让 FreeBSD 社区知道你所在的公司使用 FreeBSD，有助于提高吸引高质量人才的机会。支持 FreeBSD 的阵营越大，它在开发者心中的分量也越重，从而为你的未来打下更健康的基础。
 
-**公开宣传你的参与。** 你不必公开宣传你使用 FreeBSD，但这样做有助于你的努力和项目的发展。
+**支持 FreeBSD 开发者：** 有时把想要的功能加入 FreeBSD 的最直接办法，是支持一位已经在处理相关问题的开发者。支持方式可以是捐赠硬件，也可以直接提供资金援助。在一些国家，向 FreeBSD 项目捐款可以享受税收优惠。项目设有专门的[捐赠联络人](https://www.FreeBSD.org/donations/)协助捐赠者，还维护一个页面供开发者[列出自己的需求](https://www.FreeBSD.org/donations/wantlist/)。
 
-让 FreeBSD 社区知道你的公司使用 FreeBSD，有助于提高吸引高质量人才的机会。广泛支持 FreeBSD 也意味着开发者中对它的关注度更高，这反过来为你的未来奠定了更健康的基础。
-
-**支持 FreeBSD 开发者。** 有时候，将所需功能加入 FreeBSD 的最直接方法是支持已经在处理相关问题的开发者。帮助可以从硬件捐赠到直接的财政援助不等。在一些国家，向 FreeBSD 项目捐赠可以享受税收优惠。该项目有专门的 [捐赠联络员](https://www.freebsd.org/donations/) 来协助捐赠者。项目还维护一个网页，开发者在这里 [列出他们的需求](https://www.freebsd.org/donations/wantlist/)。
-
-作为政策，FreeBSD 项目会在其网站上 [承认](https://docs.freebsd.org/en/articles/contributors/) 所有收到的贡献。
+作为一项政策，FreeBSD 项目会在其网站上[致谢](https://docs.freebsd.org/en/articles/contributors/)收到的所有贡献。
 
 ## 4. 结论
 
-FreeBSD 项目的目标是创建并免费提供高质量操作系统的源代码。通过与 FreeBSD 项目的合作，你可以在多个产品开发场景中降低开发成本，并缩短上市时间。
+FreeBSD 项目的目标是创造并免费提供高质量操作系统的源代码。与 FreeBSD 项目合作，你可以在多种产品开发场景中降低开发成本、缩短上市时间。
 
-我们考察了 FreeBSD 项目的特性，阐明了它为什么是成为组织产品战略一部分的优秀选择。然后，我们探讨了该项目的主流文化，并审视了与其开发者有效互动的方法。本文最后列出了可能对与项目合作的组织有帮助的最佳实践。
+我们考察了 FreeBSD 项目使其成为组织产品战略中上佳选择的那些特征，随后审视了项目的主流文化，并探讨了与其开发者有效互动的方式。文章最后列出了一份最佳实践清单，可供与项目协作的组织参考。
 
 ## 参考文献
 
-\[Carp1996] [The Architectural Principles of the Internet](http://www.ietf.org/rfc/rfc1958.txt) B. Carpenter. The Internet Architecture Board.The Internet Architecture Board. Copyright® 1996.
+\[Carp1996] [The Architectural Principles of the Internet](https://www.ietf.org/rfc/rfc1958.txt) B. Carpenter. The Internet Architecture Board.The Internet Architecture Board. Copyright® 1996.
 
-\[ComGuide] [Committer’s Guide](https://docs.freebsd.org/en/articles/committers-guide/) The FreeBSD Project. Copyright® 2005.
+\[ComGuide] [Committer's Guide](https://docs.freebsd.org/en/articles/committers-guide/) The FreeBSD Project. Copyright® 2005.
 
-\[GoldGab2005] [Innovation Happens Elsewhere: Open Source as Business Strategy](http://dreamsongs.com/IHE/IHE.html) Ron Goldman. Richard Gabriel. Copyright® 2005. Morgan-Kaufmann.
+\[GoldGab2005] [Innovation Happens Elsewhere: Open Source as Business Strategy](https://dreamsongs.com/IHE/IHE.html) Ron Goldman. Richard Gabriel. Copyright® 2005. Morgan-Kaufmann.
 
 \[Hub1994] [Contributing to the FreeBSD Project](https://docs.freebsd.org/en/articles/contributing/) Jordan Hubbard. Copyright® 1994-2005. The FreeBSD Project.
 
-\[McKu1999] [Soft Updates: A Technique for Eliminating Most Synchronous Writes in the Fast Filesystem](http://www.usenix.org/publications/library/proceedings/usenix99/mckusick.html) Kirk McKusick. Gregory Ganger. Copyright® 1999.
+\[McKu1999] [Soft Updates: A Technique for Eliminating Most Synchronous Writes in the Fast Filesystem](https://www.usenix.org/publications/library/proceedings/usenix99/mckusick.html) Kirk McKusick. Gregory Ganger. Copyright® 1999.
 
-\[McKu1999-1] [Twenty Years of Berkeley Unix: From AT&T-Owned to Freely Redistributable](http://www.oreilly.com/catalog/opensources/book/kirkmck.html) Marshall Kirk McKusick. [Open Sources: Voices from the Open Source Revolution](http://www.oreilly.com/catalog/opensources/book/toc.html) O’Reilly Inc.. Copyright® 1993.
+\[McKu1999-1] [Twenty Years of Berkeley Unix: From AT&T-Owned to Freely Redistributable](https://www.oreilly.com/catalog/opensources/book/kirkmck.html) Marshall Kirk McKusick. [Open Sources: Voices from the Open Source Revolution](https://www.oreilly.com/catalog/opensources/book/toc.html) O'Reilly Inc.. Copyright® 1993.
 
 \[Mon2005] [Why you should use a BSD style license for your Open Source Project](https://docs.freebsd.org/en/articles/bsdl-gpl/) Bruce Montague. The FreeBSD Project. Copyright® 2005.
 
 \[Nik2005] [A project model for the FreeBSD Project](https://docs.freebsd.org/en/books/dev-model/) Niklas Saers. Copyright® 2005. The FreeBSD Project.
 
-\[Nor1993] [Tutorial on Good Lisp Programming Style](http://www.norvig.com/luv-slides.ps) Peter Norvig. Kent Pitman. Copyright® 1993.
+\[Nor1993] [Tutorial on Good Lisp Programming Style](https://www.norvig.com/luv-slides.ps) Peter Norvig. Kent Pitman. Copyright® 1993.
 
-\[Nor2001] [Teach Yourself Programming in Ten Years](http://www.norvig.com/21-days.html) Peter Norvig. Copyright® 2001.
+\[Nor2001] [Teach Yourself Programming in Ten Years](https://www.norvig.com/21-days.html) Peter Norvig. Copyright® 2001.
 
-\[Ray2004] [How to ask questions the smart way](http://www.catb.org/~esr/faqs/smart-questions.html) Eric Steven Raymond. Copyright® 2004.
+\[Ray2004] [How to ask questions the smart way](https://www.catb.org/~esr/faqs/smart-questions.html) Eric Steven Raymond. Copyright® 2004.
 
 \[RelEngDoc] [FreeBSD Release Engineering](https://docs.freebsd.org/en/articles/releng/) Murray Stokely. Copyright® 2001. The FreeBSD Project.

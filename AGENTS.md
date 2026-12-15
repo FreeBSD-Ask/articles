@@ -29,7 +29,7 @@ $ curl -LO "https://raw.githubusercontent.com/freebsd/freebsd-doc/<commit>/docum
 
 - **vm-bhyve.md**：源为外部 Wiki <https://github.com/churchers/vm-bhyve/wiki>，不在 **en/** 内，校对时对照 Wiki 原文。
 - **pgpkeys**、**contributors**：故意不译，**en/** 下保留目录仅作存档。
-- **distset-update-server**：上游存在，本仓库尚未收录译文。
+- **distset-update-server**：上游的旧版更新服务器文章，对应 **gou-jian-ni-zi-ji-de-jiu-ban-freebsd-geng-xin-fu-wu-qi.md**。与 `freebsd-update-server` 一篇是不同篇目，勿混用。
 
 ## 内容架构
 

@@ -2,36 +2,35 @@
 
 - 原文：[LDAP Authentication](https://docs.freebsd.org/en/articles/ldap-auth/)
 
-
 ## 摘要
 
-本文旨在为在 FreeBSD 上配置用于身份验证的 LDAP 服务器（主要是 OpenLDAP 服务器）提供指南。这在需要多个服务器使用相同用户账户的场景下非常有用，例如替代 NIS 的情况。
+本文为在 FreeBSD 上配置用于身份验证的 LDAP 服务器（主要是 OpenLDAP 服务器）提供指南。在需要多台服务器共用同一批用户账户的场合，例如以之替代 NIS，这种做法很有用。
 
 ## 1. 前言
 
-本文旨在帮助读者获得足够的 LDAP 知识，从而能够配置一台 LDAP 服务器。本文还将尝试解释如何使用 [net/nss_ldap](https://cgit.freebsd.org/ports/tree/net/nss_ldap/) 与 [security/pam_ldap](https://cgit.freebsd.org/ports/tree/security/pam_ldap/) 配置客户端服务，使其与 LDAP 服务器协同工作。
+本文旨在让读者对 LDAP 有足够的了解，从而能够配置一台 LDAP 服务器。本文还将说明如何使用 [net/nss_ldap](https://cgit.freebsd.org/ports/tree/net/nss_ldap/) 与 [security/pam_ldap](https://cgit.freebsd.org/ports/tree/security/pam_ldap/)，让客户端机器上的服务能够与 LDAP 服务器配合工作。
 
-阅读完毕后，读者应能够配置并部署一台可以托管 LDAP 目录的 FreeBSD 服务器，并能够配置并部署一台可以通过 LDAP 目录进行身份验证的 FreeBSD 服务器。
+读完之后，读者应能配置并部署一台可托管 LDAP 目录的 FreeBSD 服务器，也能配置并部署一台可依据 LDAP 目录完成身份验证的 FreeBSD 服务器。
 
-本文并不旨在详尽讨论配置 LDAP 或其它相关服务时的安全性、稳健性或最佳实践。尽管作者尽力保持内容正确，但安全性问题仅在一般范围内予以处理。本文应视为理论基础，任何实际部署都应伴随仔细的需求分析。
+本文并不打算详尽讨论配置 LDAP 或文中其他服务时在安全性、稳健性与最佳实践方面的全部考量。作者虽力求各处做法正确，但只处理一般范围内的安全问题。本文仅应视为理论铺垫，任何实际部署都应辅以细致的需求分析。
 
 ## 2. 配置 LDAP
 
-LDAP 是“轻量目录访问协议”（Lightweight Directory Access Protocol）的缩写，是 X.500 目录访问协议的子集。其最新规范见于 [RFC4510](http://www.ietf.org/rfc/rfc4510.txt) 及相关文档。它本质上是数据库，其主要用途是读取而非写入。
+LDAP 是“轻量目录访问协议”（Lightweight Directory Access Protocol）的缩写，属于 X.500 目录访问协议的一个子集。其最新规范见 [RFC4510](https://www.ietf.org/rfc/rfc4510.txt) 及相关文档。本质上，它是一个读取远多于写入的数据库。
 
-本文所使用的 LDAP 服务器为 [OpenLDAP](http://www.openldap.org/)。尽管本文的原理部分适用于多种服务器，但具体的管理操作是特定于 OpenLDAP 的。Ports 中提供多个版本的服务器，例如 [net/openldap26-server](https://cgit.freebsd.org/ports/tree/net/openldap26-server/)。客户端服务器需要安装对应的 [net/openldap26-client](https://cgit.freebsd.org/ports/tree/net/openldap26-client/) 库。
+本文示例使用 LDAP 服务器 [OpenLDAP](https://www.openldap.org/)；此处的原理大体适用于多种不同的服务器，但具体的管理操作大多是 OpenLDAP 特有的。Ports 中有多个服务器版本，例如 [net/openldap26-server](https://cgit.freebsd.org/ports/tree/net/openldap26-server/)。客户端机器则需要对应的 [net/openldap26-client](https://cgit.freebsd.org/ports/tree/net/openldap26-client/) 库。
 
-LDAP 服务基本上有两个方面需要配置：第一是设置服务器以正确接收连接，第二是向服务器的目录添加条目，以便 FreeBSD 工具能够与之交互。
+LDAP 服务（大体上）有两个方面需要配置：其一是把服务器设置好，使其能正确接收连接；其二是向服务器的目录添加条目，让 FreeBSD 工具知道如何与之交互。
 
 ### 2.1. 设置服务器以接收连接
 
 >**注意**
 >
->本节内容特定于 OpenLDAP。如果使用其它服务器，请查阅相应文档。
+>本节内容针对 OpenLDAP。若你使用其他服务器，需要查阅该服务器的文档。
 
 #### 2.1.1. 安装 OpenLDAP
 
-首先，安装 OpenLDAP：
+首先安装 OpenLDAP：
 
 **示例 1. 安装 OpenLDAP**
 
@@ -40,25 +39,25 @@ LDAP 服务基本上有两个方面需要配置：第一是设置服务器以正
 # make install clean
 ```
 
-这将安装 `slapd` 与 `slurpd` 可执行文件，以及所需的 OpenLDAP 库。
+这将安装 `slapd` 与 `slurpd` 两个可执行文件，以及所需的 OpenLDAP 库。
 
 #### 2.1.2. 配置 OpenLDAP
 
-接下来我们需要配置 OpenLDAP。
+接下来需要配置 OpenLDAP。
 
-你应当要求 LDAP 连接使用加密，否则用户的密码将以明文传输，这是不安全的。我们将使用的工具支持两种非常相似的加密方式：SSL 与 TLS。
+你应当要求在连接 LDAP 服务器时启用加密；否则用户的密码会以明文传输，这被视为不安全。我们将使用的工具支持两种非常相似的加密方式：SSL 与 TLS。
 
-TLS 是“传输层安全协议”（Transportation Layer Security）的缩写。使用 TLS 的服务通常监听与非加密服务相同的端口；例如支持 TLS 的 SMTP 服务监听 25 端口，LDAP 服务监听 389 端口。
+TLS 是“传输层安全”（Transportation Layer Security）的缩写。采用 TLS 的服务通常与不带 TLS 的同类服务使用*相同*的端口，因此支持 TLS 的 SMTP 服务器仍在 25 端口上监听连接，LDAP 服务器则在 389 端口上监听。
 
-SSL 是“安全套接字层”（Secure Sockets Layer）的缩写，使用 SSL 的服务不会与其非加密版本监听相同端口。例如 SMTPS 使用 465（而非 25），HTTPS 使用 443，LDAPS 使用 636。
+SSL 是“安全套接字层”（Secure Sockets Layer）的缩写，实现 SSL 的服务*不*与非 SSL 的同类服务监听同一端口。因此 SMTPS 监听 465 端口（而非 25），HTTPS 监听 443，LDAPS 监听 636。
 
-SSL 与 TLS 使用不同端口的原因在于：TLS 连接以明文开始，在接收到 `STARTTLS` 指令后切换为加密；而 SSL 连接从一开始就是加密的。除此之外，两者并无本质区别。
+SSL 与 TLS 使用不同端口，是因为 TLS 连接以明文开始，在发出 `STARTTLS` 指令后才切换为加密流量；而 SSL 连接从一开始就加密。除此之外，两者没有实质差别。
 
 >**注意**
 >
->我们将配置 OpenLDAP 使用 TLS，因为 SSL 已被弃用。
+>我们将把 OpenLDAP 调整为使用 TLS，因为 SSL 已被视为过时。
 
-OpenLDAP 安装完成后，在 **/usr/local/etc/openldap/slapd.conf** 中添加以下配置参数以启用 TLS：
+通过 Ports 安装 OpenLDAP 之后，在 **/usr/local/etc/openldap/slapd.conf** 中写入以下配置参数即可启用 TLS：
 
 ```ini
 security ssf=128
@@ -68,9 +67,9 @@ TLSCertificateKeyFile /path/to/your/cert.key
 TLSCACertificateFile /path/to/your/cacert.crt
 ```
 
-其中，`ssf=128` 表示 OpenLDAP 要求所有连接（包括查询与更新）使用 128 位加密。该参数可根据站点的安全需求调整，但通常无需降低强度，因为大多数 LDAP 客户端库都支持强加密。
+其中 `ssf=128` 要求 OpenLDAP 对所有连接（包括查询与更新）使用 128 位加密。该参数可依据站点的安全需求设定，但很少需要降低强度，因为多数 LDAP 客户端库都支持强加密。
 
-**cert.crt**、**cert.key** 与 **cacert.crt** 文件是为了让客户端能够认证 *你* 是合法的 LDAP 服务器。如果你仅仅想要一个能运行的服务器，可以使用 OpenSSL 创建自签名证书：
+**cert.crt**、**cert.key** 与 **cacert.crt** 三个文件用于让客户端确认*你*就是合法的 LDAP 服务器。若你只想让服务器先跑起来，可以用 OpenSSL 生成自签名证书：
 
 **示例 2. 生成 RSA 密钥**
 
@@ -84,9 +83,9 @@ e is 65537 (0x10001)
 % openssl req -new -key cert.key -out cert.csr
 ```
 
-此时会提示你输入一些值。可以输入任意内容，但“Common Name” 字段必须填写 OpenLDAP 服务器的完整主机名。在本文与示例中，该服务器为 *server.example.org*。此值设置错误会导致客户端连接失败，常成为令人沮丧的问题源头，因此务必仔细确认。
+此时系统会提示你输入若干值。你可以随意填写，但“Common Name”必须是 OpenLDAP 服务器的完全限定域名。在本文及示例中，该服务器为 *server.example.org*。这一项填错会导致客户端连接失败，足以让人十分沮丧，因此请务必严格按步骤操作。
 
-最后，需要对证书请求进行签名：
+最后需要对证书签名请求进行签名：
 
 **示例 3. 自签证书**
 
@@ -97,15 +96,15 @@ subject=/C=AU/ST=Some-State/O=Internet Widgits Pty Ltd
 Getting Private key
 ```
 
-这将创建可用于 **slapd.conf** 中配置项的自签名证书，其中 **cert.crt** 与 **cacert.crt** 可为同一文件。如果你计划使用多个 OpenLDAP 服务器（例如通过 `slurpd` 进行复制），请参阅 [LDAP 中的 OpenSSL 证书](https://docs.freebsd.org/en/articles/ldap-auth/#ssl-ca) 以生成 CA 密钥，并使用该密钥为每台服务器签发证书。
+这将生成一个自签名证书，可用于 **slapd.conf** 中的相关指令，此时 **cert.crt** 与 **cacert.crt** 指向同一个文件。如果你打算使用多台 OpenLDAP 服务器（通过 `slurpd` 做复制），应参阅后文“用于 LDAP 的 OpenSSL 证书”一节，生成 CA 密钥并用它为各服务器的证书签名。
 
 完成后，在 **/etc/rc.conf** 中加入以下内容：
 
-```sh
+```ini
 slapd_enable="YES"
 ```
 
-然后运行 `/usr/local/etc/rc.d/slapd start`。这将启动 OpenLDAP。使用以下命令确认其监听 389 端口：
+然后执行 `/usr/local/etc/rc.d/slapd start`。这会启动 OpenLDAP。用下面的命令确认它正在监听 389 端口：
 
 ```sh
 % sockstat -4 -p 389
@@ -114,11 +113,11 @@ ldap     slapd      3261  7  tcp4   *:389                 *:*
 
 #### 2.1.3. 配置客户端
 
-为 OpenLDAP 库安装 [net/openldap26-client](https://cgit.freebsd.org/ports/tree/net/openldap26-client/) Port。客户端始终会使用 OpenLDAP 库，因为目前 [security/pam_ldap](https://cgit.freebsd.org/ports/tree/security/pam_ldap/) 与 [net/nss_ldap](https://cgit.freebsd.org/ports/tree/net/nss_ldap/) 只支持 OpenLDAP。
+为 OpenLDAP 库安装 [net/openldap26-client](https://cgit.freebsd.org/ports/tree/net/openldap26-client/) Port。客户端机器总是会用到 OpenLDAP 库，因为 [security/pam_ldap](https://cgit.freebsd.org/ports/tree/security/pam_ldap/) 与 [net/nss_ldap](https://cgit.freebsd.org/ports/tree/net/nss_ldap/) 支持的只有这一套库，至少目前如此。
 
-OpenLDAP 库的配置文件为 **/usr/local/etc/openldap/ldap.conf**。编辑该文件，加入如下内容：
+OpenLDAP 库的配置文件是 **/usr/local/etc/openldap/ldap.conf**。编辑该文件，写入以下值：
 
-```sh
+```ini
 base dc=example,dc=org
 uri ldap://server.example.org/
 ssl start_tls
@@ -127,41 +126,40 @@ tls_cacert /path/to/your/cacert.crt
 
 >**注意**
 >
->客户端必须能够访问 **cacert.crt** 文件，否则将无法建立连接。
+>客户端必须能够访问 **cacert.crt**，否则将无法建立连接。
 
 >**注意**
 >
->系统中有两个名为 **ldap.conf** 的文件。第一个是上述用于 OpenLDAP 库的文件，用于定义如何连接服务器；第二个是 **/usr/local/etc/ldap.conf**，用于 `pam_ldap`。
+>有两个文件都叫 **ldap.conf**。第一个是上述供 OpenLDAP 库使用的文件，规定如何与服务器通信。第二个是 **/usr/local/etc/ldap.conf**，供 `pam_ldap` 使用。
 
-此时，你应可在客户端运行 `ldapsearch -Z`；其中 `-Z` 表示“使用 TLS”。若遇到错误，说明配置存在问题，最常见的是证书问题。可使用 [openssl(1)](https://man.freebsd.org/cgi/man.cgi?query=openssl&sektion=1&format=html) 的 `s_client` 与 `s_server` 工具确认证书是否配置正确并已签名。
-
+此时你应能在客户端上运行 `ldapsearch -Z`，其中 `-Z` 表示“使用 TLS”。若遇到错误，说明某处配置有误，最可能出在证书上。可用 [openssl(1)](https://man.freebsd.org/cgi/man.cgi?query=openssl&sektion=1&format=html) 的 `s_client` 与 `s_server` 确认证书配置正确、签名无误。
 
 ### 2.2. 数据库中的条目
 
-对 LDAP 目录的认证通常是通过尝试以连接用户的身份绑定到目录来完成的。这是通过在目录上建立“简单”绑定并提供用户名来实现的。如果存在条目的 `uid` 等于该用户名，并且该条目的 `userPassword` 属性与提供的密码匹配，那么绑定就会成功。
+对 LDAP 目录做身份验证，一般是以连接用户的身份尝试绑定到目录。做法是用所提供的用户名在目录上建立“简单”绑定。若存在 `uid` 等于该用户名的条目，且该条目的 `userPassword` 属性与所提供的密码相符，绑定便成功。
 
-我们首先需要弄清楚用户在目录中的位置。
+我们首先要做的是确定用户在目录中的位置。
 
-我们数据库的基本条目是 `dc=example,dc=org`。大多数客户端默认期望用户位于 `ou=people,base` 这样的路径下，因此我们也采用这个结构。不过要注意，这一点是可以配置的。
+数据库的基础条目是 `dc=example,dc=org`。多数客户端似乎默认期望用户位于 `ou=people,_base_` 之类的位置，因此这里也采用这一形式。但请记住，这是可以配置的。
 
-因此，`people` 这个组织单位的 ldif 条目应如下所示：
+于是 `people` 组织单位的 ldif 条目如下：
 
-```sh
+```ini
 dn: ou=people,dc=example,dc=org
 objectClass: top
 objectClass: organizationalUnit
 ou: people
 ```
 
-所有用户都将作为这个组织单位的子条目被创建。
+所有用户都将作为该组织单位的子条目创建。
 
-你需要考虑你的用户将属于哪个对象类。大多数工具默认使用 `person`，如果你只想提供认证条目，这样就足够了。但如果你还想在 LDAP 数据库中存储用户信息，那么你很可能需要使用 `inetOrgPerson`，它包含许多有用的属性。无论选择哪一种，都需要在 **slapd.conf** 中加载相关的 schema。
+还需要考虑用户归属的对象类。多数工具默认使用 `people`，若你只是想提供可用来做身份验证的条目，这已经够用。不过，如果你还打算把用户信息存放在 LDAP 数据库中，多半会想用 `inetOrgPerson`，它有许多有用的属性。无论用哪一种，都需要在 **slapd.conf** 中加载相应的 schema。
 
-在本例中我们使用 `person` 对象类。如果你使用 `inetOrgPerson`，步骤基本相同，但需要额外提供 `sn` 属性。
+本示例使用 `person` 对象类。若你使用 `inetOrgPerson`，步骤基本相同，只是必须提供 `sn` 属性。
 
-为了添加名为 `tuser` 的测试用户，ldif 文件应如下：
+若要添加名为 `tuser` 的测试用户，ldif 如下：
 
-```sh
+```ini
 dn: uid=tuser,ou=people,dc=example,dc=org
 objectClass: person
 objectClass: posixAccount
@@ -175,11 +173,11 @@ uid: tuser
 cn: tuser
 ```
 
-我从 10000 开始为 LDAP 用户分配 UID，以避免与系统账户冲突；你可以根据需要配置任何小于 65536 的数字。
+我把 LDAP 用户的 UID 从 10000 开始分配，以避免与系统账户冲突；这里你可以用任何数字，只要小于 65536。
 
-我们还需要创建组条目。它们和用户条目一样可以配置，但我们这里使用默认配置如下：
+我们还需要组条目。组条目和用户条目一样可配置，这里采用下面的默认写法：
 
-```sh
+```ini
 dn: ou=groups,dc=example,dc=org
 objectClass: top
 objectClass: organizationalUnit
@@ -192,88 +190,85 @@ gidNumber: 10000
 cn: tuser
 ```
 
-你可以使用 `slapadd` 或 `ldapadd` 将这些条目所在的文件导入数据库。你也可以使用 [sysutils/ldapvi](https://cgit.freebsd.org/ports/tree/sysutils/ldapvi/) 工具。
+要把这些条目导入数据库，可以对包含这些内容的文件使用 `slapadd` 或 `ldapadd`。也可以改用 [sysutils/ldapvi](https://cgit.freebsd.org/ports/tree/sysutils/ldapvi/)。
 
-客户端上的 `ldapsearch` 工具现在应该可以返回这些条目。如果可以，说明你的数据库已经正确配置，可以作为 LDAP 认证服务器使用。
-
-
+客户端上的 `ldapsearch` 工具现在应能返回这些条目。若能返回，说明你的数据库已正确配置，可作为 LDAP 身份验证服务器使用。
 
 ## 3. 客户端配置
 
-客户端应该已经从 [配置客户端](https://docs.freebsd.org/en/articles/ldap-auth/#ldap-connect-client) 中安装了 OpenLDAP 库，但如果你要配置多台客户端机器，那么每台机器都需要安装 [net/openldap26-client](https://cgit.freebsd.org/ports/tree/net/openldap26-client/)。
+客户端应当已按前文“配置客户端”一节装好 OpenLDAP 库；不过若你要配置多台客户端，则需在每台机器上安装 [net/openldap26-client](https://cgit.freebsd.org/ports/tree/net/openldap26-client/)。
 
-FreeBSD 需要安装两个 Port 才能对 LDAP 服务器进行认证：[security/pam_ldap](https://cgit.freebsd.org/ports/tree/security/pam_ldap/) 和 [net/nss_ldap](https://cgit.freebsd.org/ports/tree/net/nss_ldap/)。
+要针对 LDAP 服务器做身份验证，FreeBSD 需要安装两个 Port：[security/pam_ldap](https://cgit.freebsd.org/ports/tree/security/pam_ldap/) 与 [net/nss_ldap](https://cgit.freebsd.org/ports/tree/net/nss_ldap/)。
 
 ### 3.1. 认证
 
-[security/pam_ldap](https://cgit.freebsd.org/ports/tree/security/pam_ldap/) 通过 **/usr/local/etc/ldap.conf** 文件进行配置。
+[security/pam_ldap](https://cgit.freebsd.org/ports/tree/security/pam_ldap/) 通过 **/usr/local/etc/ldap.conf** 配置。
 
 >**注意**
 >
->这个文件与 OpenLDAP 库函数的配置文件 **/usr/local/etc/openldap/ldap.conf** 是 *不同的文件*；不过它接受许多相同的选项；事实上，它是后者的超集。下文中提到的 **ldap.conf** 均指 **/usr/local/etc/ldap.conf**。
+>该文件与 OpenLDAP 库函数所用的配置文件 **/usr/local/etc/openldap/ldap.conf** 是*不同的文件*；不过它接受许多相同的选项，实际上是后者的超集。本节的其余部分提到 **ldap.conf** 时，均指 **/usr/local/etc/ldap.conf**。
 
-因此，我们需要将原先配置文件 **openldap/ldap.conf** 中的所有参数复制到新的 **ldap.conf** 中。完成此操作后，我们需要告知 [security/pam_ldap](https://cgit.freebsd.org/ports/tree/security/pam_ldap/) 要在目录服务器上查找哪些内容。
+因此，需要把原先写在 **openldap/ldap.conf** 中的配置参数全部复制到新的 **ldap.conf** 中。完成之后，还要告诉 [security/pam_ldap](https://cgit.freebsd.org/ports/tree/security/pam_ldap/) 在目录服务器上查找什么。
 
-我们通过 `uid` 属性来识别用户。要配置这一点（尽管它是默认值），请在 **ldap.conf** 中设置 `pam_login_attribute` 指令：
+我们用 `uid` 属性标识用户。要配置这一点（尽管它本就是默认值），在 **ldap.conf** 中设置 `pam_login_attribute` 指令：
 
 **示例 4. 设置 `pam_login_attribute`**
 
-```sh
+```ini
 pam_login_attribute uid
 ```
 
-设置之后，[security/pam_ldap](https://cgit.freebsd.org/ports/tree/security/pam_ldap/) 将在 `base` 所指定的整个 LDAP 目录中搜索 `uid=username` 这一值。如果只找到一个匹配条目，它将尝试以该用户绑定，并使用提供的密码进行验证。若绑定成功，则允许访问；否则验证失败。
+设置之后，[security/pam_ldap](https://cgit.freebsd.org/ports/tree/security/pam_ldap/) 会在 `base` 之下的整个 LDAP 目录中搜索 `uid=_username_` 这一值。若找到一个且仅一个条目，它会尝试以该用户的身份、用所提供的密码进行绑定。绑定成功则允许访问，否则失败。
 
-如果用户的 shell 不在 **/etc/shells** 中，将无法登录。这一点在 LDAP 服务器为用户设置 Bash shell 时尤为重要。FreeBSD 的默认安装并不包含 Bash。当通过包或 Port 安装 Bash 时，它位于 **/usr/local/bin/bash**。需要确认服务器上的 shell 路径设置正确：
+如果用户的 shell 不在 **/etc/shells** 中，该用户将无法登录。当 LDAP 服务器把用户的 shell 设为 Bash 时，这一点尤为重要。FreeBSD 的默认安装不包含 Bash。通过包或 Port 安装后，它位于 **/usr/local/bin/bash**。请确认服务器上该 shell 的路径设置正确：
 
 ```sh
 % getent passwd username
 ```
 
-如果输出的最后一列显示为 `/bin/bash`，有两种解决方式：一种是将 LDAP 服务器上的用户条目改为 **/usr/local/bin/bash**；另一种是在 LDAP 客户端机器上创建符号链接：
+若输出最后一列显示 `/bin/bash`，有两种处理方式。其一是把 LDAP 服务器上的用户条目改为 **/usr/local/bin/bash**。其二是在 LDAP 客户端上创建符号链接，让 Bash 出现在正确的位置：
 
 ```sh
 # ln -s /usr/local/bin/bash /bin/bash
 ```
 
-同时请确保 **/etc/shells** 包含 `/usr/local/bin/bash` 和 `/bin/bash` 两个条目。这样用户就可以使用 Bash 作为 shell 登录系统。
-
+确保 **/etc/shells** 中同时包含 `/usr/local/bin/bash` 与 `/bin/bash` 两个条目。这样用户就能以 Bash 作为 shell 登录系统。
 
 #### 3.1.1. PAM
 
-PAM 是“可插拔认证模块”（Pluggable Authentication Modules）的缩写，是 FreeBSD 用于认证大多数会话的机制。要告诉 FreeBSD 我们希望使用 LDAP 服务器，需要向合适的 PAM 文件添加一行配置。
+PAM 是“可插拔认证模块”（Pluggable Authentication Modules）的缩写，FreeBSD 依靠它认证大多数会话。要让 FreeBSD 使用 LDAP 服务器，需要向相应的 PAM 文件添加一行。
 
-通常情况下，如果你希望通过 SSH 使用 LDAP 认证，则应修改 **/etc/pam.d/sshd** 文件（同时记得在 **/etc/ssh/sshd_config** 中设置相关选项，否则 SSH 不会使用 PAM）。
+若想通过 SSH 使用，通常相应的 PAM 文件是 **/etc/pam.d/sshd**（记得在 **/etc/ssh/sshd_config** 中设置相关选项，否则 SSH 不会使用 PAM）。
 
-要启用 PAM 认证，请添加如下行：
+要使用 PAM 做身份验证，请添加这一行：
 
-```sh
+```ini
 auth  sufficient  /usr/local/lib/pam_ldap.so  no_warn
 ```
 
-该行在文件中的具体位置及第四列中所使用的选项决定了认证机制的具体行为；参见 [pam(d)](https://man.freebsd.org/cgi/man.cgi?query=pam&sektion=d&format=html)。
+这一行在文件中的位置，以及第四列中出现哪些选项，共同决定认证机制的具体行为，详见 [pam(d)](https://man.freebsd.org/cgi/man.cgi?query=pam&sektion=d&format=html)。
 
-通过此配置，你应能成功通过 LDAP 目录认证用户。PAM 会使用你的凭据尝试绑定，如果成功，则允许 SSH 访问。
+完成这一配置后，你应能通过 LDAP 目录验证用户。PAM 会用你的凭据执行绑定，成功则通知 SSH 放行。
 
-然而，允许 *每个* 目录中的用户登录 *每台* 客户端机器并不是个好主意。按当前配置，只要用户在 LDAP 中有条目，就能登录任意机器。幸运的是，有几种方法可以限制用户访问。
+不过，让目录中的*每个*用户都能登录*每台*客户端机器并非好主意。按当前配置，用户只要有 LDAP 条目就能登录机器。好在有几种办法可以限制用户访问。
 
-**ldap.conf** 支持 `pam_groupdn` 指令；每个连接到该机器的账户都必须属于指定的组。例如，如果你写入以下内容：
+**ldap.conf** 支持 `pam_groupdn` 指令，凡是要连接到本机的账户都必须是此处指定组的成员。例如，若你在 **ldap.conf** 中写入
 
-```sh
+```ini
 pam_groupdn cn=servername,ou=accessgroups,dc=example,dc=org
 ```
 
-到 **ldap.conf** 中，那么只有该组的成员才能登录。不过需要注意以下几点：
+那么只有该组成员才能登录。不过有几点需要注意。
 
-该组的成员由一个或多个 `memberUid` 属性指定，而且每个属性必须为成员的完整可分辨名称（DN）。因此 `memberUid: someuser` 是无效的，必须写为：
+该组的成员由一个或多个 `memberUid` 属性指定，且每个属性都必须写成员的完整可分辨名称（DN）。因此 `memberUid: someuser` 无效，必须写成：
 
-```sh
+```ini
 memberUid: uid=someuser,ou=people,dc=example,dc=org
 ```
 
-此外，该指令并不会在认证阶段（auth）检查，而是在账号管理阶段（account）检查，因此你还需要在 PAM 文件中添加一行 `account` 配置。这将导致 *每个* 用户都必须被列入该组，这并非总是我们想要的行为。为了避免阻止不在 LDAP 中的用户，应启用 `ignore_unknown_user` 选项。最后，建议设置 `ignore_authinfo_unavail`，以防 LDAP 服务器不可用时导致无法登录所有机器。
+此外，该指令不在 PAM 的身份验证阶段检查，而在账户管理阶段检查，因此 PAM 文件中还需要一行放在 `account` 之下。这反过来要求把*每个*用户都列入该组，而这未必是我们的本意。为避免拦住不在 LDAP 中的用户，应启用 `ignore_unknown_user` 属性。最后，还应设置 `ignore_authinfo_unavail` 选项，以免 LDAP 服务器不可用时所有机器都无法登录。
 
-你的 **pam.d/sshd** 文件可能最终如下所示：
+这样你的 **pam.d/sshd** 可能就变成下面这样：
 
 **示例 5. pam.d/sshd 示例**
 
@@ -290,39 +285,37 @@ account         required        /usr/local/lib/pam_ldap.so      no_warn ignore_a
 
 >**注意**
 >
->因为我们是专门向 **pam.d/sshd** 添加这些行，因此这些配置只对 SSH 会话生效。LDAP 用户将无法在控制台登录。要改变这一行为，请检查 **/etc/pam.d** 中的其他文件并进行相应修改。
+>由于这些行是专门加在 **pam.d/sshd** 中的，所以只对 SSH 会话生效，LDAP 用户无法在控制台登录。若要改变这一行为，请查看 **/etc/pam.d** 中的其他文件并相应修改。
 
+### 3.2. 名称服务切换
 
-### 3.2. 名称服务切换（Name Service Switch）
+NSS 是把属性映射为名称的服务。举例来说，若某文件的属主是用户 `1001`，应用程序会向 NSS 查询 `1001` 的名称，得到的可能是 `bob`、`ted`，或者该用户实际的名称。
 
-NSS 是将属性映射为名称的服务。例如，如果文件归属用户 `1001`，某个应用程序就会通过 NSS 查询 `1001` 对应的用户名，可能返回的是 `bob`、`ted` 或者其他名称。
+现在用户信息存放在 LDAP 中，我们需要告诉 NSS 在被查询时到那里查找。
 
-现在我们的用户信息存储在 LDAP 中了，因此我们需要告诉 NSS，在被查询时应从那里查找。
-
-[net/nss_ldap](https://cgit.freebsd.org/ports/tree/net/nss_ldap/) Port 提供了这个功能。它使用与 [security/pam_ldap](https://cgit.freebsd.org/ports/tree/security/pam_ldap/) 相同的配置文件，安装后通常不需要额外的参数。接下来我们只需编辑 **/etc/nsswitch.conf**，以启用目录服务支持。只需将如下几行：
+[net/nss_ldap](https://cgit.freebsd.org/ports/tree/net/nss_ldap/) Port 就是做这件事的。它使用与 [security/pam_ldap](https://cgit.freebsd.org/ports/tree/security/pam_ldap/) 相同的配置文件，安装后无需额外参数。剩下的工作只是编辑 **/etc/nsswitch.conf**，以便用上目录服务。把下面几行：
 
 ```ini
 group: compat
 passwd: compat
 ```
 
-替换为：
+替换为
 
 ```ini
 group: files ldap
 passwd: files ldap
 ```
 
-这将使你能够将用户名映射到 UID，或将 UID 映射为用户名。
+这样就能在用户名与 UID 之间双向映射。
 
-恭喜！你现在应该拥有了可用的 LDAP 认证功能。
+恭喜，你现在应当拥有可用的 LDAP 身份验证了。
 
+### 3.3. 注意事项
 
-### 3.3. 注意事项（Caveats）
+遗憾的是，截至本文写作时，FreeBSD 并不支持用 [passwd(1)](https://man.freebsd.org/cgi/man.cgi?query=passwd&sektion=1&format=html) 修改用户密码。因此多数管理员只能自行实现方案。下面给出几个示例。请注意，若你要自己编写修改密码的脚本，有若干安全问题需要了解；参见后文“密码存储”一节。
 
-不幸的是，截至本文写作时，FreeBSD 尚不支持通过 [passwd(1)](https://man.freebsd.org/cgi/man.cgi?query=passwd&sektion=1&format=html) 命令更改用户密码。因此，多数管理员需要自己实现解决方案。下面提供了一些示例。注意：如果你打算自行编写密码更改脚本，有一些安全问题需要注意；请参阅 [Password Storage](https://docs.freebsd.org/en/articles/ldap-auth/#security-passwd)。
-
-**示例 6. 用于更改密码的 Shell 脚本**
+**示例 6. 用于修改密码的 Shell 脚本**
 
 ```sh
 #!/bin/sh
@@ -346,15 +339,15 @@ ldappasswd -D uid="$USER",ou=people,dc=example,dc=org \
 
 >**小心**
 >
->该脚本几乎不进行任何错误检查，更重要的是它对密码的存储非常草率。如果你确实打算使用此类方法，至少应调整 `security.bsd.see_other_uids` 这个 sysctl 参数：
+>这个脚本几乎不做错误检查，更要紧的是它对密码的存放方式相当随意。若你打算照此行事，至少应调整 `security.bsd.see_other_uids` 这个 sysctl 值：
 >
 >```sh
 ># sysctl security.bsd.see_other_uids=0
 >```
 
-一种更灵活（也可能更安全）的方法是编写自定义程序，甚至是 Web 接口。以下是 Ruby 库的部分内容，它可以更改 LDAP 密码，既可用于命令行，也可用于 Web。
+更灵活（或许也更安全）的做法是编写自定义程序，甚至做一个 Web 界面。下面是一段可修改 LDAP 密码的 Ruby 库代码，命令行与 Web 上都有使用。
 
-**示例 7. 用于更改密码的 Ruby 脚本**
+**示例 7. 用于修改密码的 Ruby 脚本**
 
 ```ruby
 require 'ldap'
@@ -365,7 +358,7 @@ require 'password' # ruby-password
 ldap_server = "ldap.example.org"
 luser = "uid=#{ENV['USER']},ou=people,dc=example,dc=org"
 
-# 获取新密码、进行检查并生成带盐的哈希值
+# 获取新密码，校验后再据此生成加盐哈希
 def get_password
   pwd1 = Password.get("New Password: ")
   pwd2 = Password.get("Retype New Password: ")
@@ -382,7 +375,8 @@ end
 oldp = Password.get("Old Password: ")
 newp = get_password
 
-# 我们将直接替换旧密码。能够成功绑定说明我们要么知道旧密码，要么有管理员权限。
+# 直接替换即可。能够绑定成功，说明我们要么知道旧密码，
+# 要么具有管理员权限。
 
 replace = LDAP::Mod.new(LDAP::LDAP_MOD_REPLACE | LDAP::LDAP_MOD_BVALUES,
                         "userPassword",
@@ -394,21 +388,19 @@ conn.bind(luser, oldp)
 conn.modify(luser, [replace])
 ```
 
-尽管它不能保证绝对安全（比如密码仍保存在内存中），但相较于简单的 `sh` 脚本，这种方法更清晰、也更灵活。
+尽管无法保证没有安全漏洞（例如密码会留在内存中），这比简单的 `sh` 脚本更清爽，也更灵活。
 
-## 4. 安全注意事项（Security Considerations）
+## 4. 安全考量
 
-现在你的机器（甚至可能包括其他服务）已经开始依赖 LDAP 服务器进行身份验证，这台服务器的安全性至少应与常规服务器上的 **/etc/master.passwd** 文件持平，甚至更高。因为一旦 LDAP 服务器被破坏或攻破，所有客户端服务也将随之瘫痪。
+既然你的机器（可能还有其他服务）要在 LDAP 服务器上做身份验证，这台服务器所受的保护至少要达到普通服务器上 **/etc/master.passwd** 的水平，甚至更强，因为 LDAP 服务器一旦被破坏或攻破，所有客户端服务都会随之失效。
 
-请注意，本节并不穷尽所有内容。你应持续审查自己的配置和操作流程，以便改进。
+请记住，本节并不穷尽所有内容。你应持续审查自己的配置与流程，寻求改进。
 
----
+### 4.1. 将属性设为只读
 
-### 4.1. 设置只读属性（Setting Attributes Read-only）
+LDAP 中有若干属性应当只读。例如，若把这些属性留给用户自行写入，用户就可以把自己的 `uidNumber` 改成 `0`，从而取得 `root` 权限！
 
-LDAP 中的多个属性应设为只读。如果允许用户自行写入，比如用户可以将其 `uidNumber` 改为 `0`，这将获得 `root` 权限！
-
-首先，`userPassword` 属性不应向任何人公开读取。默认情况下，任何能连接 LDAP 服务器的人都可以读取此属性。为了禁止这一点，请在 **slapd.conf** 中添加如下内容：
+首先，`userPassword` 属性不应允许所有人读取。默认情况下，任何能连接到 LDAP 服务器的人都能读取该属性。要禁止这一点，在 **slapd.conf** 中写入：
 
 **示例 8. 隐藏密码**
 
@@ -424,11 +416,11 @@ access to *
   by * read
 ```
 
-这将禁止读取 `userPassword` 属性，但仍允许用户更改自己的密码。
+这将禁止读取 `userPassword` 属性，但仍允许用户修改自己的密码。
 
-此外，你还需要防止用户更改某些自身的属性。默认情况下，用户可以修改任何属性（除非 LDAP 架构自身禁止修改），例如 `uidNumber`。为堵住这一安全漏洞，可以将上述配置修改为：
+此外，你还需要阻止用户修改自己的某些属性。默认情况下，用户可以修改任何属性（LDAP schema 自身禁止修改的除外），例如 `uidNumber`。要堵上这个漏洞，可把上面的配置改为：
 
-**示例 9. 设为只读的属性**
+**示例 9. 只读属性**
 
 ```ini
 access to dn.subtree="ou=people,dc=example,dc=org"
@@ -445,73 +437,68 @@ access to *
   by * read
 ```
 
-这样就能阻止用户冒充其他用户。
+这样用户就无法冒充其他用户。
 
+### 4.2. `root` 账户的定义
 
-### 4.2. `root` 账户定义
+LDAP 服务的 `root` 或管理账户常常直接定义在配置文件中。以 OpenLDAP 为例，它支持这种做法，也确实可用，但一旦 **slapd.conf** 失守，就会带来麻烦。也许更好的做法是只用它把你引导进 LDAP，随后在 LDAP 中另行定义 `root` 账户。
 
-LDAP 服务的 `root` 或管理账户通常会直接写在配置文件中。以 OpenLDAP 为例，它支持这种做法，也确实可行，但如果 **slapd.conf** 被泄露，就会带来麻烦。更好的做法是只在最初引导 LDAP 系统时使用这个账户，之后在 LDAP 数据库中创建 `root` 账户。
+更好的做法是定义权限受限的账户，完全不设 `root` 账户。例如，把能够添加或删除用户账户的用户加入某个组，但他们自己不能更改该组的成员。这样的安全策略有助于减轻密码泄露带来的影响。
 
-进一步的改进是完全不使用 `root` 账户，而是创建权限受限的账户。例如：被授权添加或删除用户账户的用户属于一个特定的组，但他们自己却不能修改该组的成员。这类安全策略有助于降低密码泄露带来的风险。
+#### 4.2.1. 创建管理组
 
-#### 4.2.1. 创建管理组（Creating a Management Group）
-
-假设你希望 IT 部门的成员能够修改用户的 home 目录，但不希望他们所有人都能够添加或删除用户。实现这一目标的方法是为这些管理员添加组：
+假设你希望 IT 部门能为用户更改主目录，但不希望他们所有人都能添加或删除用户。做法是为这些管理员添加一个组：
 
 **示例 10. 创建管理组**
 
-```sh
+```ini
 dn: cn=homemanagement,dc=example,dc=org
 objectClass: top
 objectClass: posixGroup
 cn: homemanagement
-gidNumber: 121 # posixGroup 所需
+gidNumber: 121 # posixGroup 必需
 memberUid: uid=tuser,ou=people,dc=example,dc=org
 memberUid: uid=user2,ou=people,dc=example,dc=org
 ```
 
-然后在 **slapd.conf** 中更改权限属性：
+然后修改 **slapd.conf** 中的权限属性：
 
-**示例 11. home 目录管理组的 ACL**
+**示例 11. 主目录管理组的 ACL**
 
-```sh
+```ini
 access to dn.subtree="ou=people,dc=example,dc=org"
   attr=homeDirectory
   by dn="cn=homemanagement,dc=example,dc=org"
   dnattr=memberUid write
 ```
 
-现在，`tuser` 和 `user2` 就可以更改其他用户的 home 目录了。
+现在 `tuser` 与 `user2` 就可以更改其他用户的主目录了。
 
-在这个例子中，我们将部分管理权限赋予某些用户，而没有授予他们在其他领域的权限。其思想是：最终不再有单个用户账户拥有 `root` 账户的权限，但 `root` 曾拥有的每一项权限，都至少有一个用户拥有。如此一来，`root` 账户就变得不再必要，可以移除。
+在这个例子中，我们把一部分管理权限授予特定用户，而不给他们其他方面的权限。其设想是：最终没有任何单个用户账户拥有 `root` 账户那样的权限，但 `root` 原本拥有的每一项权限都至少有一个用户具备。这样 `root` 账户就不再必要，可以移除。
 
+### 4.3. 密码存储
 
+默认情况下，OpenLDAP 存储 `userPassword` 属性的值与其他数据无异：明文存储。多数时候它会做 base64 编码，这点保护仅够让诚实的管理员看不到你的密码，此外几乎起不到作用。
 
-### 4.3. 密码存储（Password Storage）
+因此，最好用更安全的格式存储密码，例如 SSHA（加盐 SHA）。这由你修改用户密码时所用的程序负责完成。
 
-默认情况下，OpenLDAP 会将 `userPassword` 属性的值以与其他数据相同的方式存储：明文存储。大多数时候，它只是被 base64 编码，这种保护措施仅仅足以让诚实的管理员看不到你的密码，而几乎无法抵御其他威胁。
+## 附录 A：有用工具
 
-因此，更好的做法是将密码以更安全的格式存储，比如 SSHA（加盐的 SHA）。这通常由你用来修改用户密码的程序负责完成。
+还有几个程序可能派得上用场，尤其是在用户很多、又不想事事手动配置的时候。
 
+[security/pam_mkhomedir](https://cgit.freebsd.org/ports/tree/security/pam_mkhomedir/) 是一个总是“成功”的 PAM 模块，其用途是为没有主目录的用户创建主目录。若你有几十台客户端服务器、数以百计的用户，用它并准备好骨架目录，要比逐个准备主目录轻松得多。
 
+[sysutils/ldapvi](https://cgit.freebsd.org/ports/tree/sysutils/ldapvi/) 是个很好用的工具，可用类似 LDIF 的语法编辑 LDAP 中的值。目录（或目录的某一部分）会在 `EDITOR` 环境变量指定的编辑器中呈现。这样无需编写自定义工具，就能方便地在目录中做大规模改动。
 
-## 附录 A：有用工具（Useful Aids）
+[security/openssh-portable](https://cgit.freebsd.org/ports/tree/security/openssh-portable/) 能联系 LDAP 服务器来验证 SSH 密钥。若你有很多服务器，又不想把公钥复制到每一台上，这个特性非常合用。
 
-有一些额外的程序可能会对你有所帮助，尤其当你拥有大量用户而又不希望手动配置一切时。
+## 附录 B：用于 LDAP 的 OpenSSL 证书
 
-[security/pam_mkhomedir](https://cgit.freebsd.org/ports/tree/security/pam_mkhomedir/) 是一个 PAM 模块，它总是会“成功”；它的作用是为没有 home 目录的用户自动创建 home 目录。如果你拥有几十台客户端服务器和上百名用户，使用它并设置 skeleton 目录将远比为每个用户手动准备 home 目录来得容易。
+如果你托管两台或更多 LDAP 服务器，多半不会想用自签名证书，因为每台客户端都要为每个证书单独配置。虽然可行，但远不如自建证书颁发机构（CA）并用它给各服务器的证书签名来得简单。
 
-[sysutils/ldapvi](https://cgit.freebsd.org/ports/tree/sysutils/ldapvi/) 是一个非常优秀的工具，它允许你用类 LDIF 的语法编辑 LDAP 条目。目录（或其中某一子集）会以你通过 `EDITOR` 环境变量指定的编辑器打开。这让你无需编写自定义工具，也能轻松批量修改目录内容。
+下面直接给出步骤，几乎不解释其中缘由；进一步说明可参阅 [openssl(1)](https://man.freebsd.org/cgi/man.cgi?query=openssl&sektion=1&format=html) 及相关文档。
 
-[security/openssh-portable](https://cgit.freebsd.org/ports/tree/security/openssh-portable/) 支持通过 LDAP 服务器验证 SSH 密钥。如果你管理着许多服务器，并希望避免将公钥复制到所有机器上，这个功能非常有用。
-
-## 附录 B：用于 LDAP 的 OpenSSL 证书（OpenSSL Certificates for LDAP）
-
-如果你在托管两个或更多的 LDAP 服务器，你很可能不希望使用自签名证书，因为这会要求每个客户端都为每个证书进行配置。虽然这并非不可能，但远不如创建你自己的证书颁发机构（CA）并使用它为你的服务器证书签名来得简单。
-
-以下操作步骤将直接展示过程，不会详细解释其原理——你可以参考 [openssl(1)](https://man.freebsd.org/cgi/man.cgi?query=openssl&sektion=1&format=html) 及相关文档以获得进一步解释。
-
-要创建证书颁发机构，我们只需要自签名证书和对应密钥。具体步骤如下：
+要创建证书颁发机构，只需要一份自签名证书和对应的密钥。步骤同样是：
 
 **示例 12. 创建证书**
 
@@ -521,15 +508,15 @@ access to dn.subtree="ou=people,dc=example,dc=org"
 % openssl x509 -req -days 1024 -in root.csr -signkey root.key -out root.crt
 ```
 
-这将生成你的根 CA 密钥和证书。你应该对该密钥进行加密，并将其保存在阴凉干燥的安全地点；任何获得该密钥的人都可以伪装成你的 LDAP 服务器。
+这就是你的根 CA 密钥与证书。你大概会想给密钥加密，并存放在阴凉干燥处；任何拿到它的人都能冒充你的某台 LDAP 服务器。
 
-接下来，使用上述前两步创建密钥 **ldap-server-one.key** 和证书签名请求 **ldap-server-one.csr**。使用 **root.key** 对签名请求进行签名后，你就可以在 LDAP 服务器上使用 `ldap-server-one.*` 文件了。
+接下来，用上面头两步生成密钥 **ldap-server-one.key** 与证书签名请求 **ldap-server-one.csr**。用 **root.key** 对该签名请求签名之后，就能在 LDAP 服务器上使用 `ldap-server-one.*` 了。
 
 >**注意**
 >
->生成证书签名请求时，不要忘记将“Common Name”属性设置为完全限定域名（FQDN）；否则客户端会拒绝与你的连接，而且诊断这种问题非常困难。
+>生成证书签名请求时，别忘了把“common name”属性填成完全限定域名；否则客户端会拒绝与你的连接，而且这种问题很难排查。
 
-要对密钥进行签名，请使用 `-CA` 和 `-CAkey` 参数，而不是 `-signkey`：
+要对密钥签名，请使用 `-CA` 与 `-CAkey`，而非 `-signkey`：
 
 **示例 13. 以证书颁发机构身份签名**
 
@@ -539,6 +526,6 @@ access to dn.subtree="ou=people,dc=example,dc=org"
 -out ldap-server-one.crt
 ```
 
-生成的文件将是你可以在 LDAP 服务器上使用的证书。
+生成的文件就是可用于 LDAP 服务器的证书。
 
-最后，为了让客户端信任你的所有服务器，请将 **root.crt**（注意是 *证书*，不是密钥！）分发给每个客户端，并在 **ldap.conf** 文件中通过 `TLSCACertificateFile` 指令指定它。
+最后，要让客户端信任你的所有服务器，请把 **root.crt**（是*证书*，不是密钥！）分发给每台客户端，并在 **ldap.conf** 的 `TLSCACertificateFile` 指令中指定它。

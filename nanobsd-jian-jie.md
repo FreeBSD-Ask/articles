@@ -1,6 +1,6 @@
 # NanoBSD 简介
 
-- 原文链接：[Introduction to NanoBSD](https://docs.freebsd.org/en/articles/nanobsd/)
+- 原文：[Introduction to NanoBSD](https://docs.freebsd.org/en/articles/nanobsd/)
 
 ## 摘要
 

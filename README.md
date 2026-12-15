@@ -4,6 +4,6 @@
 
 英语原文发布在 <https://docs.freebsd.org/articles/>。
 
-当前翻译 git 版本：93d98e91f6bfaacd7fae40dd398efe47d44f085b
+当前翻译 git 版本：c0dea7964bef619884b098fd8b3a8bec4a867635（2026-12-15）
 
 FreeBSD 中文社区译制。本翻译项目遵循 [BSD 2-Clause 许可证](LICENSE)。

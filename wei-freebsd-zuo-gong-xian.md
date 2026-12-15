@@ -4,114 +4,116 @@
 
 ## 摘要
 
-本文介绍了个人和组织参与 FreeBSD 项目的各种方式。
+本文介绍个人或组织参与 FreeBSD 项目的各种方式。
 
-所以你想参与 FreeBSD 吗？那太好了！FreeBSD *依靠* 用户群的贡献才能生存。你的贡献不仅会得到感谢，它们对于 FreeBSD 的持续发展也至关重要。
+---
 
-来自全球的众多且不断增长的贡献者，年龄段和技术专长领域各不相同，都在开发 FreeBSD。要干的工作总是比能干活的人多，更多的帮助总是受欢迎的。
+你想为 FreeBSD 做贡献？那太好了！FreeBSD 的生存*依靠*用户群的贡献。你的贡献不仅值得感谢，更是 FreeBSD 持续发展所必需。
 
-作为志愿者，你所做的事仅限于你想做的。不过，我们的确希望你能够意识到，FreeBSD 社区中的其他成员对你的期望。在决定是否志愿参与之前，你可能需要考虑这一点。
+为数众多且不断增多的国际贡献者在开发 FreeBSD，他们的年龄跨度极大，技术专长领域也各不相同。要做的事总是多于可用的人手，多一份帮助总是受欢迎的。
 
-FreeBSD 项目负责整个操作系统环境，而不单单是内核和一些零散的工具。因此，我们的 **TODO** 列表涵盖了各种各样的任务：从文档编写、Beta 测试和展示，到系统安装器和高度专业化的内核开发。几乎所有技能水平的人，几乎在任何领域，都能为 FreeBSD 做出贡献。
+作为志愿者，你做什么只受你想做什么的限制。不过，我们的确希望你了解 FreeBSD 社区其他成员对你的期望。在决定是否参与之前，不妨把这些考虑进去。
 
-我们也鼓励从事与 FreeBSD 相关商业活动的实体与我们联系。你是否需要特殊的扩展来使你的产品正常工作？只要你的请求不过于离奇，你会发现我们乐于接受。你是否正在开发一款增值产品？请告知我们！我们或许能在某些方面合作。自由软件世界正在挑战许多现有的关于软件开发、销售和维护的假设，我们敦促你至少重新审视它。
+FreeBSD 项目负责的是整个操作系统环境，而不只是内核或几个零散的工具。因此，我们的 **TODO** 清单涵盖的任务范围极广：从文档、Beta 测试与演示，到系统安装器以及高度专业化的内核开发。几乎任何领域、任何技能水平的人，都几乎肯定能帮上项目的忙。
 
-## 1. 需要什么
+从事 FreeBSD 相关业务的企业也欢迎与我们联系。你需要特殊的扩展才能让产品正常工作吗？只要请求不太离谱，你会发现我们乐于接受。你正在开发增值产品吗？请告诉我们！我们或许能在其中某个方面与你合作。自由软件世界正在挑战关于软件开发、销售与维护的许多既有假设，我们敦促你至少再认真审视一次。
 
-以下任务和子项目的列表代表了各种 **TODO** 列表和用户请求的结合体。
+## 1. 需要做什么
 
-### 1.1. 持续的非程序员任务
+下列任务与子项目清单，在某种程度上是各类 **TODO** 清单与用户请求的混合体。
 
-许多参与 FreeBSD 的人并不是程序员。项目包括文档编写者、网页设计师和支持人员。这些人所需要做的只是投入时间并愿意学习。
+### 1.1. 持续进行的非程序员任务
 
-1. 定期阅读 FAQ 和手册。如果发现任何解释不清、含糊不清、过时或错误的内容，请告诉我们。更好的是，给我们提供修正（AsciiDoc 并不难学习，但也可以提交纯文本格式）。
-2. 帮助将 FreeBSD 文档翻译成你的母语。如果你的语言已经有了文档，你可以帮助翻译更多文档，或者验证现有翻译是否最新且正确。首先可以查看 [FreeBSD 文档翻译 FAQ](https://docs.freebsd.org/en/books/fdp-primer/#translations)。你不必承诺翻译每一篇 FreeBSD 文档，作为志愿者，你可以按自己的意愿决定翻译多少。一旦有人开始翻译，其他人几乎总是会加入进来。如果你只有时间和精力翻译一部分文档，请翻译安装说明。
-3. 偶尔（或定期）阅读 [FreeBSD 通用问题邮件列表](https://lists.freebsd.org/subscription/freebsd-questions)。分享你的专业知识并帮助他人解决问题可以让人很有满足感；有时你甚至能自己学到新东西！这些论坛也可以是改进事项的灵感来源。
+参与 FreeBSD 的许多人并不是程序员。项目中有文档撰写者、网页设计师和支持人员。这些人要做出贡献，只需投入时间和愿意学习。
 
-### 1.2. 持续的程序员任务
+1. 定期通读 FAQ 和手册。如果有解释不清、含糊、过时或错误之处，请告诉我们。更好的做法是把修正发给我们（AsciiDoc 并不难学，但提交纯文本我们也不反对）。
+2. 帮助把 FreeBSD 文档翻译成你的母语。如果你的语言已有文档，你可以帮助翻译更多文档，或者核查现有译文是否最新、是否正确。先看看 FreeBSD 文档项目指南中的[翻译 FAQ](https://docs.freebsd.org/en/books/fdp-primer/translations/#translations)。这样做并不意味着你承诺翻译每一篇 FreeBSD 文档——作为志愿者，你想翻译多少就翻译多少。一旦有人开始翻译，几乎总会有其他人加入。如果你只有时间或精力翻译文档的一部分，请翻译安装说明。
+3. 偶尔（甚至定期）阅读 [FreeBSD 通用问题邮件列表](https://lists.FreeBSD.org/subscription/freebsd-questions)。分享你的专业知识、帮助他人解决问题，会让人很有成就感；有时你自己也能学到新东西！这些论坛也可以是改进事项的点子来源。
 
-这里列出的大多数任务可能需要大量的时间投入、对 FreeBSD 内核的深入了解，或者两者兼备。不过，也有很多适合“周末黑客”的有用任务。
+### 1.2. 持续进行的程序员任务
 
-1. 如果你使用 FreeBSD-CURRENT 并且有良好的互联网连接，有一台名为 `current.FreeBSD.org` 的机器每天构建一次完整版本——不时尝试从中安装最新版本，并报告安装过程中的任何失败。
-2. 了解已经提出的更改或问题。可能有你可以做出建设性评论的问题，或者你可以测试补丁。你甚至可以尝试自己修复其中一个问题。
-3. 一种方法是阅读 [FreeBSD 问题报告邮件列表](https://lists.freebsd.org/subscription/freebsd-bugs)（针对通过 Bugzilla 提交的问题）。
-4. 如果你知道某个 bug 修复已成功应用到 -CURRENT，但经过一段合理时间（通常是几周）后尚未合并到 -STABLE，请礼貌提醒提交者。
-5. 将贡献的软件移到源代码树中的 **src/contrib** 目录。
+这里列出的大多数任务可能需要投入大量时间、深入了解 FreeBSD 内核，或者两者兼需。不过，也有许多适合“周末黑客”的有用任务。
+
+1. 如果你运行 FreeBSD-CURRENT 并且网络连接良好，有一台名为 `current.FreeBSD.org` 的机器每天构建一次完整发行版——不妨时常试着从它安装最新发行版，并报告安装过程中的任何失败。
+2. 了解已经提出的改动或问题。其中或许有你能给出建设性意见的问题，或者有你可以测试的补丁。你甚至可以试着自己修复其中一个问题。
+3. 一种途径是阅读 [FreeBSD 问题报告邮件列表](https://lists.FreeBSD.org/subscription/freebsd-bugs)（针对通过 Bugzilla 提交的问题）。
+4. 如果你知道某些 bug 修复已成功应用到 -CURRENT，但过了相当一段时间（通常是几周）仍未合并到 -STABLE，请礼貌地提醒提交者。
+5. 把贡献的软件移到源代码树中的 **src/contrib**。
 6. 确保 **src/contrib** 中的代码是最新的。
-7. 使用开启额外警告的方式构建源代码树（或只是部分代码），并清理警告。也可以从我们的 [CI](https://ci.freebsd.org/) 获取构建警告列表，选择构建并查看 “LLVM/Clang 警告”。
-8. 修复那些使用了弃用做法（例如使用 `gets()` 或包含 **malloc.h**）的 Port 警告。
-9. 如果你贡献了任何 Port，并且你做了 FreeBSD 特定的修改，请将你的补丁发回给原作者（这将使他们在发布下一个版本时让你的生活更轻松）。
-10. 获取正式标准的副本，如 POSIX®。比较 FreeBSD 的行为与标准要求的行为。如果行为不同，特别是在规范的微妙或晦涩角落，提交问题报告。如果可能，想办法修复它，并在问题报告中附上补丁。如果你认为标准是错的，请向标准化机构提出该问题。
-11. 为这个列表建议更多的任务！
+7. 在启用额外警告的情况下构建源代码树（或只构建其中一部分），并清理这些警告。你也可以从我们的 [CI](https://ci.freebsd.org) 获取构建警告列表：选择一个构建，然后查看“LLVM/Clang 警告”。
+8. 修复 Port 中因使用 `gets()` 或包含 **malloc.h** 之类弃用做法而产生的警告。
+9. 如果你贡献过 Port，并且不得不做 FreeBSD 专有的改动，请把补丁发回原作者（当他们推出下一个版本时，你的日子会好过些）。
+10. 取得 POSIX® 之类的正式标准副本。把 FreeBSD 的行为与标准的要求相对照。如果行为不同，尤其是在规范中细微或冷僻之处，就此提交 PR。如果力所能及，想出修复办法并在 PR 中附上补丁。如果你认为标准有误，请提请标准机构考虑这一问题。
+11. 为这份清单建议更多任务！
 
 ### 1.3. 处理 Bugzilla 问题报告数据库
 
-[FreeBSD 问题报告列表](https://bugs.freebsd.org/search/) 显示了所有当前活跃的问题报告和功能增强请求，这些报告和请求由 FreeBSD 用户通过 Bugzilla 提交。该数据库包括程序员和非程序员任务。浏览这些未关闭的 PR，看看是否有任何任务吸引你的兴趣。有些可能是非常简单的任务，只需要多一双眼睛来审查并确认修复是否合适。其他的可能要复杂得多，甚至可能没有任何修复内容。
+[FreeBSD 问题报告列表](https://bugs.FreeBSD.org/search/) 显示了 FreeBSD 用户通过 Bugzilla 提交的全部当前活跃问题报告与功能增强请求。这个数据库既有程序员任务，也有非程序员任务。浏览其中尚未关闭的 PR，看看是否有你感兴趣的内容。有些可能是很简单的任务，只需要多一双眼睛过一遍，确认修复方案是否妥当。另一些则可能复杂得多，甚至根本没有附带修复。
 
-从那些尚未分配给其他人的 PR 开始。如果 PR 已分配给其他人，但看起来是你能处理的任务，可以给被分配的人发邮件，询问是否可以继续处理—他们可能已经准备好了补丁，或者有其他想法可以和你讨论。
+从尚未分配给任何人的 PR 开始。如果某个 PR 已经分配给他人，但看起来你能处理，可以给这个 PR 的负责人发邮件，问能否由你来处理——对方可能已经有待测试的补丁，或者有别的想法可以与你讨论。
 
-### 1.4. 持续的 Ports 任务
+### 1.4. 持续进行的 Ports 任务
 
-Ports 集合是一项持续进行中的工作。我们希望为用户提供易于使用、始终保持最新的高质量第三方软件库。我们需要人们捐献一些时间和精力来帮助我们实现这一目标。
+Ports 集合是一项永无终点的工程。我们希望为用户提供易用、最新、高质量的第三方软件仓库。我们需要有人捐出一些时间和精力，帮助我们达成这个目标。
 
-所有人都可以参与，并且有许多不同的方式来参与。为 Ports 做出贡献是回馈项目的极好的方式。无论你想要持续的角色，还是某个适合闲暇时的有趣挑战，我们都很高兴能获得你的帮助！
+任何人都可以参与，参与的方式也有很多种。为 Ports 做贡献是“回馈”项目的一种极佳方式。无论你想要一份长期的角色，还是想在雨天找个有趣的挑战，我们都很乐意得到你的帮助！
 
-你可以通过以下几种简单方式为保持 Ports 树的更新和良好运作做出贡献：
+有若干简单的方式，可以帮助 Ports 树保持最新与良好运转：
 
-- 找到一些很酷或有用的软件并为其[创建 Port](https://docs.freebsd.org/en/books/porters-handbook/)。
-- 有大量的 Port 没有维护者。成为维护者并[接管未维护的 Port](https://docs.freebsd.org/en/articles/contributing/#adopt-port)。
-- 如果你已经创建或接管了 Port，了解[Port 维护者面临的挑战](https://docs.freebsd.org/en/articles/contributing/#maintain-port)。
-- 当你寻找快速挑战时，可以[查找并修复损坏的 Port](https://docs.freebsd.org/en/articles/contributing/#fix-broken)。
+- 找一些酷或实用的软件，为它[创建一个 Port](https://docs.freebsd.org/en/books/porters-handbook/)。
+- 有大量 Port 没有维护者。成为维护者，并参见后文“接管未维护的 Port”一节。
+- 如果你创建或接管了 Port，请留意后文“Port 维护者面临的挑战”一节。
+- 如果你想找一个能快速上手的挑战，可以看看后文“查找并修复损坏的 Port”一节。
 
-### 1.5. 从 Ideas 页面选择一个项目
+### 1.5. 从 Ideas 页面挑一个项目
 
-[FreeBSD 的志愿者项目和想法列表](https://wiki.freebsd.org/IdeasPage)也提供给那些愿意为 FreeBSD 项目贡献的人。该列表会定期更新，包含程序员和非程序员的项目，并为每个项目提供相关信息。
+[FreeBSD 志愿者项目与想法清单](https://wiki.freebsd.org/IdeasPage) 也面向愿意为 FreeBSD 项目做贡献的人。该清单定期更新，既有程序员的项目，也有非程序员的项目，并附有每个项目的相关信息。
 
 ## 2. 如何参与
 
-对系统的参与通常可以归入以下五类之一或多个：
+对系统的贡献通常属于以下 5 类中的一类或多类：
 
-### 2.1. Bug 报告和一般评论
+### 2.1. bug 报告与一般性评论
 
-*一般性的* 技术兴趣的想法或建议，应该发送到 [FreeBSD 技术讨论邮件列表](https://lists.freebsd.org/subscription/freebsd-hackers)。同样，有兴趣参与这些讨论的人（并且能忍受 *高* 邮件量！）可以订阅 [FreeBSD 技术讨论邮件列表](https://lists.freebsd.org/subscription/freebsd-hackers)。有关此和其他邮件列表的更多信息，请参见 [FreeBSD 手册](https://docs.freebsd.org/en/books/handbook/#eresources-mail)。
+涉及*一般性的*技术议题的想法或建议，应当发送到 [FreeBSD 技术讨论邮件列表](https://lists.FreeBSD.org/subscription/freebsd-hackers)。同样，对此类话题感兴趣（并且能忍受*大量*邮件！）的人也可以订阅这个列表。有关该列表和其他邮件列表的更多信息，见 [FreeBSD 手册](https://docs.freebsd.org/en/books/handbook/eresources/#eresources-mail)。
 
-如果你要向 src 仓库提交简单的补丁，请考虑将其作为 [PR](https://github.com/freebsd/freebsd-src/pulls)（Pull Request）提交到项目的 GitHub 镜像。合适的提交应满足以下要求：
+如果你要向 src 仓库提交简单补丁，请考虑把它作为[拉取请求](https://github.com/freebsd/freebsd-src/pulls)提交到项目的 GitHub 镜像。合适的提交应当满足：
 
-- 补丁已准备好或几乎准备好提交。提交者应该能够在少于 10 分钟额外工作的情况下提交此补丁。
-- 它通过了所有 GitHub CI 作业。
-- 你可以快速响应反馈。
-- 补丁修改的文件数不超过约 10 个，且修改行数少于约 200 行。大于这个范围的修改可能是可以接受的，或者你可能会被要求将补丁分为多个更小的 PR。
-- 每个逻辑变化都是 PR 中的一个单独的提交。每个提交的日志应遵循 [提交日志指南](https://docs.freebsd.org/en/articles/committers-guide/#commit-log-message)。
-- 所有提交应包含你的名字和有效的电子邮件地址，并按照你希望在 FreeBSD 仓库中看到的方式标记为作者。不能使用虚假的 github.com 地址。
-- PR 的范围在审查过程中不应改变。如果审查提出的修改会扩展范围，请创建独立的 PR。
-- 修复提交应与它所修复的提交压缩合并。你的分支中的每个提交都应该适合 FreeBSD 仓库。
-- 提交应包括一个或多个 `Signed-off-by:` 行，附上全名和电子邮件地址，以证明 [开发者来源证书](https://developercertificate.org/)。
+- 已经就绪或接近就绪，可以提交。提交者应当能在不到 10 分钟的额外工作内把这个补丁合入。
+- 通过全部 GitHub CI 作业。
+- 你能快速回应反馈。
+- 涉及的文件少于约 10 个，改动少于约 200 行。比这更大的改动或许也可以接受，但你可能会被要求拆成多个规模更易处理的拉取请求。
+- 每个逻辑改动在拉取请求中都是单独的提交。每个改动的提交信息应遵循[提交日志指南](https://docs.freebsd.org/en/articles/committers-guide/#commit-log-message)。
+- 所有提交都以你的姓名和有效的电子邮件地址作为作者，正如你希望在 FreeBSD 仓库中显示的那样。不得使用伪造的 github.com 地址。
+- 拉取请求的范围不应在审查过程中改变。如果审查提出的改动会扩大范围，请另建一个独立的拉取请求。
+- 修补性提交（fixup commit）应与它所要修复的提交压缩合并。你分支中的每个提交都应当适合 FreeBSD 的仓库。
+- 提交应包含一行或多行 `Signed-off-by:`，写明全名和电子邮件地址，以证明[开发者原创证书](https://developercertificate.org/)。
 
-更新 PR 时，请使用强制推送进行 rebase，而不是使用合并提交。更复杂的修改可以作为 PR 提交，但如果它们太大、难以管理、长期无进展、需要在社区中进一步讨论或需要大量修订，它们可能会被关闭。请避免创建大而广泛的清理补丁：它们太大且缺乏良好审查所需的重点。投递错误的补丁可能会被重定向到更合适的论坛来解决。
+更新拉取请求时，请用强制推送进行变基，而不要使用合并提交。更复杂的改动也可以作为拉取请求提交，但如果它们过大、过于难处理、长期没有进展、需要在社区中进一步讨论，或者需要大幅修订，就可能被关闭。请避免创建规模大、范围广的清理补丁：它们过于庞大，缺乏良好审查所需要的聚焦。方向不对的补丁可能会被转到更合适的论坛去处理。
 
-提交到 Ports 仓库的 PR 可能会得到或者不会得到开发者的处理，取决于开发者的意愿。目前，如果你遵循 Ports 提交过程[贡献 Ports](https://docs.freebsd.org/en/articles/contributing/#ports-contributing)，你会获得更好的体验。
+提交到 Ports 仓库的拉取请求未必会被处理，这取决于开发者一时的心意。就目前而言，如果你遵循后文“参与 Ports”一节所述的 Ports 提交流程，体验会更好。
 
-文档团队也接受通过 GitHub 提交的 PR，但尚未为其建立任何政策。
+文档团队也接受通过 GitHub 提交的拉取请求，但尚未就此制定任何政策。
 
-如果你发现了 bug 或者提交了特定更改，请使用 [bug 提交表单](https://bugs.freebsd.org/submit/)进行报告。尽量填写每个字段。如果补丁不超过 65KB，可以直接在报告中附带补丁。如果补丁适合应用到源代码树中，请在报告的摘要中加入 `[PATCH]`。提交补丁时，*不要*使用复制粘贴，因为复制粘贴会将制表符转为空格，导致补丁无法使用。当补丁大于 20KB 时，考虑在上传之前将其压缩（例如使用 [gzip(1)](https://man.freebsd.org/cgi/man.cgi?query=gzip&sektion=1&format=html) 或 [bzip2(1)](https://man.freebsd.org/cgi/man.cgi?query=bzip2&sektion=1&format=html)）。
+如果你发现了 bug，或者要提交某项具体改动，请使用 [Bugzilla bug 提交表单](https://bugs.FreeBSD.org/submit/) 报告。尽量填写报告中的每个字段。只要补丁不超过 65KB，就直接把它包含在报告中。如果补丁适合应用到源代码树，请在报告摘要中写上 `[PATCH]`。附带补丁时*不要*使用剪切粘贴，因为剪切粘贴会把制表符变成空格，使补丁无法使用。补丁远大于 20KB 时，考虑在上传前压缩（例如用 [gzip(1)](https://man.freebsd.org/cgi/man.cgi?query=gzip&sektion=1&format=html) 或 [bzip2(1)](https://man.freebsd.org/cgi/man.cgi?query=bzip2&sektion=1&format=html)）。
 
-提交报告后，你应该会收到确认信息和追踪号码。请保存此追踪号码，以便更新我们有关问题的详细信息。
+提交报告后，你会收到确认以及一个追踪编号。请保留这个编号，以便日后向我们补充问题的细节。
 
-有关如何编写良好问题报告的更多信息，请参见 [此文章](https://docs.freebsd.org/en/articles/problem-reports/)。
+关于如何写出好的问题报告，另见[这篇文章](https://docs.freebsd.org/en/articles/problem-reports/)。
 
-### 2.2. 文档更改
+### 2.2. 文档的改动
 
-文档更改由 [FreeBSD 文档项目邮件列表](https://lists.freebsd.org/subscription/freebsd-doc) 监督。请查看 [FreeBSD 文档项目指南](https://docs.freebsd.org/en/books/fdp-primer/) 获取完整的操作说明。使用与其他 bug 报告相同的方法提交文档更改（即使是小的更改也很欢迎！）。
+文档的改动由 [FreeBSD 文档项目邮件列表](https://lists.FreeBSD.org/subscription/freebsd-doc) 监管。完整说明见 [FreeBSD 文档项目指南](https://docs.freebsd.org/en/books/fdp-primer/)。提交内容与改动（即使很小也欢迎！）时，请采用与任何其他 bug 报告相同的方式。
 
-### 2.3. 修改现有源代码
+### 2.3. 改动现有源代码
 
-对现有源代码的添加或更改是稍微复杂的过程，这很大程度上取决于你与当前 FreeBSD 开发状态的同步程度。FreeBSD 有专门的持续发布版本，称为"FreeBSD-CURRENT"，该版本通过多种方式提供，方便活跃的开发者使用。请参阅 [FreeBSD 手册](https://docs.freebsd.org/en/books/handbook/#current-stable) 以获取有关如何获取和使用 FreeBSD-CURRENT 的更多信息。
+对现有源代码的新增或改动要麻烦一些，很大程度上取决于你手上的代码与 FreeBSD 开发现状相差多远。FreeBSD 有一个持续更新的特殊版本，名为“FreeBSD-CURRENT”，它以多种方式发布，方便正在系统上活跃工作的开发者使用。有关获取和使用 FreeBSD-CURRENT 的更多信息，见 [FreeBSD 手册](https://docs.freebsd.org/en/books/handbook/cutting-edge/#current-stable)。
 
-遗憾的是，使用较旧的源代码意味着你的更改可能会过时，或者与 FreeBSD 的当前版本存在较大的差异，难以重新集成。为了减少这种可能性，建议订阅 [FreeBSD 公告邮件列表](https://lists.freebsd.org/subscription/freebsd-announce) 和 [FreeBSD-CURRENT 邮件列表](https://lists.freebsd.org/subscription/freebsd-current)，这些邮件列表讨论的是系统的当前状态。
+遗憾的是，基于较旧源代码工作意味着你的改动有时会过于陈旧或偏离太远，难以轻松重新并入 FreeBSD。订阅 [FreeBSD 公告邮件列表](https://lists.FreeBSD.org/subscription/freebsd-announce) 和 [FreeBSD-CURRENT 邮件列表](https://lists.FreeBSD.org/subscription/freebsd-current) 可以多少降低这种可能，那里讨论系统的当前状态。
 
-假设你能够获取相对最新的源代码作为更改的基础，接下来的步骤是使用 [diff(1)](https://man.freebsd.org/cgi/man.cgi?query=diff&sektion=1&format=html) 命令生成差异并提交给 FreeBSD 维护者。
+假设你能设法取得相当新的源代码作为改动的基础，下一步就是生成一组差异，发给 FreeBSD 的维护者。这要用 [diff(1)](https://man.freebsd.org/cgi/man.cgi?query=diff&sektion=1&format=html) 命令完成。
 
-提交补丁时首选使用统一输出格式，由 `diff -u` 生成。
+提交补丁时首选的 [diff(1)](https://man.freebsd.org/cgi/man.cgi?query=diff&sektion=1&format=html) 格式，是由 `diff -u` 生成的统一输出格式。
 
 ```sh
 % diff -u oldfile newfile
@@ -123,262 +125,273 @@ Ports 集合是一项持续进行中的工作。我们希望为用户提供易�
 % diff -u -r -N olddir newdir
 ```
 
-这将生成给定源文件或目录层次结构的统一差异。
+会为给定的源文件或目录层次生成一组统一差异。
 
-查看 [diff(1)](https://man.freebsd.org/cgi/man.cgi?query=diff&sektion=1&format=html) 获取更多信息。
+更多信息见 [diff(1)](https://man.freebsd.org/cgi/man.cgi?query=diff&sektion=1&format=html)。
 
-一旦你有了补丁集（你可以使用 [patch(1)](https://man.freebsd.org/cgi/man.cgi?query=patch&sektion=1&format=html) 命令进行测试），你可以作为 Bugzilla 问题报告提交它们以供 FreeBSD 纳入。*不要*直接将 diff 发送到 [FreeBSD 技术讨论邮件列表](https://lists.freebsd.org/subscription/freebsd-hackers)，否则它们会丢失！我们非常感谢你的贡献（这是志愿者项目！）；由于我们很忙，可能无法立即处理，但它将保留在 PR 数据库中，直到我们处理。通过在报告的摘要中加入 `[PATCH]` 来标示你的提交。
+拿到一组差异之后（可以用 [patch(1)](https://man.freebsd.org/cgi/man.cgi?query=patch&sektion=1&format=html) 命令测试），你可以把它们作为 Bugzilla 问题报告提交，请求纳入 FreeBSD。*不要*只是把差异发给 [FreeBSD 技术讨论邮件列表](https://lists.FreeBSD.org/subscription/freebsd-hackers)，否则它们会丢失！我们非常感谢你的提交（这是志愿者项目！）；由于事务繁忙，我们可能无法立即处理，但它会留在 PR 数据库中，直到我们着手处理。请在报告摘要中写上 `[PATCH]` 以表明这是提交。
 
-如果你觉得合适（例如，你添加、删除或重命名了文件），可以将你的更改打包成 `tar` 文件。
+如果你觉得合适（例如你新增、删除或重命名了文件），可以先把改动打包成一个 `tar` 文件。
 
-如果你的更改涉及敏感问题（例如你不确定其进一步分发的版权问题），请直接发送到 [core@FreeBSD.org](mailto:core@FreeBSD.org) 而不是作为 bug 报告提交。[core@FreeBSD.org](mailto:core@FreeBSD.org) 会送达较小的群体，他们负责处理 FreeBSD 大部分日常工作。请注意，这个团队也*非常忙*，所以只有在确实需要时才应发送邮件给他们。
+如果你的改动可能涉及敏感问题，例如你不确定约束其进一步分发的版权问题，那就应当直接发给 [core@FreeBSD.org](mailto:core@FreeBSD.org)，而不是作为 bug 报告提交。[core@FreeBSD.org](mailto:core@FreeBSD.org) 只送达一个很小的群体，FreeBSD 的大部分日常工作由他们承担。注意这个群体也*非常忙*，因此只有在确实必要时才应给他们发邮件。
 
-有关编码风格的一些信息，请参考 [intro(9)](https://man.freebsd.org/cgi/man.cgi?query=intro&sektion=9&format=html) 和 [style(9)](https://man.freebsd.org/cgi/man.cgi?query=style&sektion=9&format=html)。我们希望你在提交代码之前至少能了解这些信息。
+关于编码风格，请参考 [intro(9)](https://man.freebsd.org/cgi/man.cgi?query=intro&sektion=9&format=html) 和 [style(9)](https://man.freebsd.org/cgi/man.cgi?query=style&sektion=9&format=html)。如果你在提交代码之前至少了解这些内容，我们会很感激。
 
-### 2.4. 新代码或重要的增值包
+### 2.4. 新代码或重要的增值软件包
 
-在进行大量工作或向 FreeBSD 添加重要新功能的情况下，几乎总是需要将更改作为 `tar` 文件提交，或上传到 Web 或 FTP 站点供其他人访问。如果你没有 Web 或 FTP 站点的访问权限，可以在合适的 FreeBSD 邮件列表上请求某人来为你托管这些更改。
+如果贡献的是大批量的重要工作，或者要为 FreeBSD 添加重要的新功能，几乎总是需要把改动作为 tar 文件发送，或者上传到 Web 或 FTP 站点供他人访问。如果你没有可用的 Web 或 FTP 站点，可以在合适的 FreeBSD 邮件列表上请人代为托管这些改动。
 
-当涉及大量代码时，版权问题也总是敏感话题。FreeBSD 偏好使用自由软件许可证，例如 BSD 或 ISC。像 GPLv2 这样的 Copyleft 许可证有时也允许。可以在 [FreeBSD 许可政策](https://www.freebsd.org/internal/software-license/) 文章中找到完整的许可列表。
+处理大量代码时，版权这个敏感话题也总会被提起。FreeBSD 偏好 BSD 或 ISC 之类的自由软件许可证。GPLv2 之类的 Copyleft 许可证有时也被允许。完整清单见[《FreeBSD 许可证政策》](https://docs.freebsd.org/en/articles/license-guide/)一文。
 
-### 2.5. 捐赠资金和硬件
+### 2.5. 资金或硬件
 
-我们总是非常乐意接受捐赠，以推动 FreeBSD 项目的事业，在这样的志愿者项目中，少量的捐赠可以起到很大的作用！硬件捐赠对于扩展我们支持的外设列表也非常重要，因为我们通常没有足够的资金购买这些设备。
+我们总是非常乐意接受捐赠，以推进 FreeBSD 项目的事业；在像我们这样的志愿行动中，一点点帮助就能发挥很大作用！捐赠硬件对于扩充我们支持的外设清单也很重要，因为我们通常没有资金自行购买这些设备。
 
 #### 2.5.1. 捐赠资金
 
-[FreeBSD 基金会](https://www.freebsdfoundation.org/) 是一家非营利的、免税的基金会，旨在促进 FreeBSD 项目的目标。作为一家 501(c)3 实体，基金会通常免于美国联邦所得税和科罗拉多州的所得税。捐赠给免税实体的款项通常可以从应纳税联邦收入中扣除。
+[FreeBSD 基金会](https://www.freebsdfoundation.org) 是一家非营利、免税的基金会，成立的目的是推进 FreeBSD 项目的目标。作为 501(c)3 实体，基金会通常免缴美国联邦所得税以及科罗拉多州所得税。向免税实体的捐赠，常常可以从应纳税的联邦收入中扣除。
 
-捐赠可以通过支票方式发送到：
+捐款可以用支票形式寄至：
 
-```sh
-The FreeBSD Foundation
-3980 Broadway Street
-STE #103-107
-Boulder CO 80304
+The FreeBSD Foundation\
+3980 Broadway Street\
+STE #103-107\
+Boulder CO 80304\
 USA
-```
 
-FreeBSD 基金会也接受 [在线捐赠](https://www.freebsdfoundation.org/donate/)，通过多种支付方式。
+FreeBSD 基金会也接受[在线捐款](https://www.freebsdfoundation.org/donate/)，支持多种支付方式。
 
-有关 FreeBSD 基金会的更多信息，请参阅 [FreeBSD 基金会——简介](https://people.freebsd.org/~jdp/foundation/announcement.html)。如需通过电子邮件联系基金会，请写信至 [info@FreeBSDFoundation.org](mailto:info@FreeBSDFoundation.org)。
+关于 FreeBSD 基金会的更多信息，见[《FreeBSD 基金会简介》](https://people.FreeBSD.org/~jdp/foundation/announcement.html)。若要通过电子邮件联系基金会，请写信至 [info@FreeBSDFoundation.org](mailto:info@FreeBSDFoundation.org)。
 
 #### 2.5.2. 捐赠硬件
 
-FreeBSD 项目非常乐意接受可以充分利用的硬件捐赠。如果你有兴趣捐赠硬件，请联系 [捐赠联络办公室](https://www.freebsd.org/donations/)。
+FreeBSD 项目欣然接受能有实际用途的硬件捐赠。如果你有意捐赠硬件，请联系[捐赠联络办公室](https://www.FreeBSD.org/donations/)。
 
 ## 3. 参与 Ports
 
-### 3.1. 接管未维护的 Ports
+### 3.1. 接管未维护的 Port
 
 #### 3.1.1. 选择未维护的 Port
 
-接管未维护的 Port 是很好的参与方式。未维护的 Port 只有在有人自愿为其工作时才会更新和修复。目前有大量未维护的 Port。建议从接管一个你常用的 Port 开始。
+接管无人维护的 Port 的维护权，是参与进来的绝佳方式。未维护的 Port 只有在有人自愿为其工作时才会得到更新和修复。这样的 Port 数量很多。从接管一个你常用的 Port 入手是个好主意。
 
-未维护的 Port 的 `MAINTAINER` 会被设置为 `ports@FreeBSD.org`。许多未维护的 Port 可能有待更新，可以通过 [FreeBSD Ports distfile 扫描器](https://portscout.freebsd.org/ports@freebsd.org.html) 查看。
+未维护的 Port 把 `MAINTAINER` 设为 `ports@FreeBSD.org`。许多未维护的 Port 可能还有待处理的更新，这可以在 [FreeBSD Ports distfile 扫描器](https://portscout.freebsd.org/ports@freebsd.org.html) 中看到。
 
-在 [PortsFallout](https://portsfallout.com/fallout?port=&maintainer=ports%40FreeBSD.org) 上，可以看到带有错误的未维护 Port 的列表。
+在 [PortsFallout](https://portsfallout.com/fallout?port=&maintainer=ports%40FreeBSD.org) 上可以看到出错的未维护 Port 列表。
 
-一些 Port 由于其依赖关系和二级 Port 关系，会影响大量其他 Port。通常，我们希望在维护此类 Port 之前，维护者能有一定的经验。
+有些 Port 由于依赖关系和二级 Port 关联，会影响大量其他 Port。一般而言，我们希望维护者先积累一些经验，再来维护这类 Port。
 
-你可以通过查看名为 **INDEX** 的主 Port 索引，来了解某 Port 是否有依赖关系或二级 Port。（该文件的名称根据 FreeBSD 的版本不同而有所不同；例如，**INDEX-13**）。一些 Port 有条件依赖关系，这些依赖关系不会包含在默认的 **INDEX** 构建中。我们希望你通过查看其他 Port 的 **Makefile** 来识别这些 Port。
+查看名为 **INDEX** 的 Port 主索引，就能知道某个 Port 是否有依赖或二级 Port。（该文件的名称因 FreeBSD 版本而异；例如 **INDEX-13**。）有些 Port 有条件依赖，它们不包含在默认的 **INDEX** 构建中。我们期望你能通过查看其他 Port 的 **Makefile** 来识别这类 Port。
 
 #### 3.1.2. 如何接管 Port
 
-首先，请确保你了解 [Port 维护者的挑战](https://docs.freebsd.org/en/articles/contributing/#maintain-port)。同时阅读 [Porter’s Handbook](https://docs.freebsd.org/en/books/porters-handbook/)。*请不要承诺你无法轻松处理的任务。*
+首先，请确认你了解后文“Port 维护者面临的挑战”一节的内容。同时阅读 [Porter's Handbook](https://docs.freebsd.org/en/books/porters-handbook/)。*请不要承诺超出你自认能从容应付范围的事。*
 
-你可以随时请求接管任何未维护的 Port。只需将 `MAINTAINER` 设置为你的电子邮件地址，并发送包含更改的 PR（问题报告）。如果该 Port 有构建错误或需要更新，你可能希望在同一个 PR 中包含其他更改。这将有所帮助，因为许多提交者不太愿意将维护权交给没有 FreeBSD 经验的人员。提交修复构建错误或更新 Port 的 PR 是建立经验记录的最佳途径。
+你可以随时申请接管任何未维护 Port 的维护权。只需把 `MAINTAINER` 设为你的电子邮箱地址，并发送包含该改动的问题报告。如果这个 Port 有构建错误或需要更新，你不妨把其他改动也放进同一个 PR。这样做会有帮助，因为许多提交者不太愿意把维护权交给在 FreeBSD 上尚无已知记录的人。提交修复构建错误或更新 Port 的 PR，是建立记录的最佳方式。
 
-将你的 PR 提交到产品 `Ports & Packages`。提交者将审查你的 PR，提交更改，并最终关闭 PR。有时这个过程可能需要一些时间（提交者也是志愿者 :)）。
+提交 PR 时把产品选为 `Ports & Packages`。提交者会审查你的 PR，提交这些改动，最后关闭 PR。这个过程有时要花上一阵子（提交者也是志愿者 :)）。
 
-### 3.2. Port 维护者的挑战
+### 3.2. Port 维护者面临的挑战
 
-本节将帮助你了解为什么 Port 需要维护，并概述 Port 维护者的责任。
+本节让你了解 Port 为何需要维护，并概述 Port 维护者的职责。
 
-#### 3.2.1. 为什么 Port 需要维护
+#### 3.2.1. Port 为何需要维护
 
-创建 Port 是一次性的任务。确保 Port 保持最新、能继续构建和运行则需要持续的维护工作。维护者是那些愿意花费部分时间来实现这些目标的人。
+创建 Port 是一次性的任务。而要确保 Port 保持最新、能持续构建和运行，则需要长期投入维护。维护者就是拿出自己的一部分时间来实现这些目标的人。
 
-Port 需要维护的最主要原因是将最新、最好的第三方软件带给 FreeBSD 社区。另一个挑战是随着 Ports 集合框架的发展，保持各个 Port 的正常运行。
+Port 需要维护的首要原因，是把最新最好的第三方软件带给 FreeBSD 社区。另一项挑战是随着 Ports 集合框架的演进，让各个 Port 继续在该框架内正常工作。
 
-作为维护者，你需要管理以下挑战：
+作为维护者，你需要应对以下挑战：
 
-- **新软件版本和更新。** 新版本和现有 Port 软件的更新不断发布，这些需要被纳入 Ports 集合，以提供最新的软件。
-- **依赖关系的变化。** 如果你的 Port 的依赖关系发生了重要变化，可能需要更新 Port，以确保它能够继续正常工作。
-- **影响依赖 Port 的变化。** 如果其他 Port 依赖于你维护的 Port，你对该 Port 的更改可能需要与其他维护者进行协调。
-- **与其他用户、维护者和开发者的互动。** 作为维护者，承担支持角色是工作的一部分。不期望你提供一般支持（但如果你愿意，我们欢迎）。你应该提供的是 FreeBSD 特有问题的协调点。
-- **排查 Bug。** Port 可能会受到 FreeBSD 特有 Bug 的影响。当这些 Bug 被报告时，你需要进行调查、找到并修复它们。在它们进入 Ports 集合之前，彻底测试 Port 以找出潜在问题，当然更好。
-- **Port 基础设施和政策的变化。** 有时，构建 Port 和包的系统会进行更新，或者可能会提出新的基础设施建议。你应该关注这些变化，以防你的 Port 受影响，并需要更新。
-- **基本系统的变化。** FreeBSD 正在不断开发中。软件、库、内核甚至政策的变化都可能导致 Port 需要相应调整。
+- 新软件版本与更新：已有 Port 软件的新版本和更新不断出现，需要把它们纳入 Ports 集合，以提供最新的软件。
+- 依赖的变化：如果 Port 的依赖发生了重要变化，可能需要更新 Port，才能继续正确工作。
+- 影响依赖 Port 的改动：如果其他 Port 依赖你维护的 Port，你对它的改动可能需要与其他维护者协调。
+- 与其他用户、维护者和开发者互动：身为维护者，其中一部分职责是承担支持角色。我们不要求你提供一般性支持（但如果你愿意，我们欢迎）。你应当提供的是围绕你的 Port 的 FreeBSD 专有问题的协调点。
+- 查找 bug：Port 可能受到 FreeBSD 专有 bug 的影响。这些 bug 被报告后，你需要调查、定位并修复它们。在问题进入 Ports 集合之前就彻底测试 Port 以找出问题，那就更好了。
+- Ports 基础设施与政策的变化：有时用于构建 Port 和软件包的系统会更新，或者会提出影响基础设施的新建议。你应当留意这些变化，以防你的 Port 受到波及而需要更新。
+- 基本系统的变化：FreeBSD 一直在发展。软件、库、内核乃至政策的变化，都可能连带引起对 Port 的改动需求。
 
-#### 3.2.2. 维护者的责任
+#### 3.2.2. 维护者的职责
 
-##### 3.2.2.1. 保持 Port 的更新
+##### 让你的 Port 保持最新
 
-本节概述了保持 Port 更新的流程。
+本节概述让 Port 保持最新所应遵循的流程。
 
-这是一个概述。有关升级 Port 的更多信息，可以参见 [Porter’s Handbook](https://docs.freebsd.org/en/books/porters-handbook/)。
+这只是一个概览。有关升级 Port 的更多信息，见 [Porter's Handbook](https://docs.freebsd.org/en/books/porters-handbook/)。
 
-1. 关注更新
-   监控上游供应商的新版本、更新和安全修复。公告邮件列表或新闻网页在这方面很有帮助。有时用户会联系你，询问你的 Port 什么时候更新。如果你忙于其他事情或因任何原因无法及时更新，问问他们是否愿意通过提交更新来帮忙。
+1. 关注更新：
 
-   你也可能会收到来自 `FreeBSD Ports Version Check` 的自动电子邮件，通知你 Port 的 distfile 有更新版本。更多有关该系统的信息（包括如何停止未来的邮件）将在消息中提供。
+   监控上游厂商发布的软件新版本、更新和安全修复。公告邮件列表或新闻网页对此很有用。有时用户会联系你，询问你的 Port 什么时候更新。如果你忙着别的事，或者由于任何原因眼下就是没法更新，可以问问他们是否愿意提交更新来帮你。
 
-2. 合并更改
-   当更新发布时，将这些更改合并到 Port 中。你需要能够生成原始 Port 与更新 Port 之间的补丁。
+   你也可能收到来自 `FreeBSD Ports Version Check` 的自动邮件，通知你该 Port 的 distfile 已有更新的版本。有关该系统的更多信息（包括如何停止日后收到此类邮件）会在邮件中给出。
 
-3. 审查和测试
-   彻底审查和测试你的更改：
+2. 合并改动：
 
-   - 在尽可能多的平台和架构上构建、安装并测试你的 Port。Port 在一个分支或平台上可能正常工作，但在另一个平台上则会失败。
-   - 确保你的 Port 依赖关系完整。推荐的做法是安装自己的 Port tinderbox。有关更多信息，请参考 [Port 维护者和贡献者资源](https://docs.freebsd.org/en/articles/contributing/#resources)。
-   - 检查打包列表是否是最新的。包括添加任何新文件和目录，删除未使用的条目。
-   - 使用 [portlint(1)](https://man.freebsd.org/cgi/man.cgi?query=portlint&sektion=1&format=html) 作为指南，验证你的 Port。有关使用 portlint 的重要信息，请参见 [Port 维护者和贡献者资源](https://docs.freebsd.org/en/articles/contributing/#resources)。
-   - 考虑你的更改是否会导致其他 Port 发生故障。如果是这样，与那些 Port 的维护者协调这些更改。特别是，如果你的更新更改了共享库版本，至少需要为依赖的 Port 增加 `PORTREVISION`，以便自动工具（如 [ports-mgmt/poudriere](https://cgit.freebsd.org/ports/tree/ports-mgmt/poudriere/)）能够自动升级这些 Port。
+   更新一出现，就把这些改动并入 Port。你需要能够生成原始 Port 与更新后 Port 之间的补丁。
 
-4. 提交更改
-   通过提交 PR 来提交你的更新，解释更改并提供原始 Port 与更新 Port 之间的差异补丁。有关如何写好 PR 的信息，请参见 [编写 FreeBSD 问题报告](https://docs.freebsd.org/en/articles/problem-reports/)。
+3. 审查与测试：
+
+   彻底审查并测试你的改动：
+
+   - 在尽可能多的平台与架构上构建、安装并测试你的 Port。一个 Port 在某个分支或平台上能工作、在另一个上却失败，是很常见的事。
+   - 确保 Port 的依赖完整。推荐的做法是安装你自己的 Ports tinderbox。更多信息见后文“Port 维护者与贡献者的资源”一节。
+   - 检查打包清单是否最新。这包括加入所有新增的文件与目录，并删除不再使用的条目。
+   - 以 [portlint(1)](https://man.freebsd.org/cgi/man.cgi?query=portlint&sektion=1&format=html) 为指南来验证你的 Port。有关使用 portlint 的重要信息，见后文“Port 维护者与贡献者的资源”一节。
+   - 考虑你的改动是否会导致其他 Port 出问题。如果会，就与那些 Port 的维护者协调这些改动。如果你的更新改变了共享库版本，这一点尤其重要；此时至少要让依赖的 Port 提升 `PORTREVISION`，这样它们才会被 [ports-mgmt/poudriere](https://cgit.freebsd.org/ports/tree/ports-mgmt/poudriere/) 之类的自动化工具自动升级。
+
+4. 提交改动：
+
+   通过提交问题报告来发送你的更新，其中说明所做的改动，并附上包含原始 Port 与更新后 Port 差异的补丁。关于如何写出真正优秀的问题报告，请参考[《编写 FreeBSD 问题报告》](https://docs.freebsd.org/en/articles/problem-reports/)。
 
    >**注意**
    >
-   >请不要提交完整 Port 的 [shar(1)](https://man.freebsd.org/cgi/man.cgi?query=shar&sektion=1&format=html) 压缩包；而应使用 [git-format-patch(1)](https://man.freebsd.org/cgi/man.cgi?query=git-format-patch&sektion=1&format=html) 或 [diff(1)](https://man.freebsd.org/cgi/man.cgi?query=diff&sektion=1&format=html) `-ruN`。这样，提交者可以更容易地查看所做的更改。有关更多信息，请参见 Port 开发者手册中的 [升级](https://docs.freebsd.org/en/books/porters-handbook/#port-upgrading) 部分。
+   >请不要提交整个 Port 的 [shar(1)](https://man.freebsd.org/cgi/man.cgi?query=shar&sektion=1&format=html) 归档；请改用 [git-format-patch(1)](https://man.freebsd.org/cgi/man.cgi?query=git-format-patch&sektion=1&format=html) 或 [diff(1)](https://man.freebsd.org/cgi/man.cgi?query=diff&sektion=1&format=html) 的 `-ruN`。这样提交者能更容易看清究竟改了什么。Porter's Handbook 中关于[升级](https://docs.freebsd.org/en/books/porters-handbook/upgrading/#port-upgrading)的一节有更多信息。
 
-5. 等待
-   在某个时候，提交者会处理你的 PR。可能需要几分钟，也可能需要一两周，所以请耐心等待。如果超过这个时间，请在邮件列表（例如 [FreeBSD ports 邮件列表](https://lists.freebsd.org/subscription/freebsd-ports)）、IRC：#bsdports（EFNet）或 #freebsd-ports（Libera）上寻求帮助。
+5. 等待：
 
-6. 提供反馈
-   如果提交者发现你更改中的问题，他们很可能会将其反馈给你。迅速响应可以帮助更快地提交你的 PR，并在解决问题时保持良好的沟通。
+   到了某个时候，提交者会处理你的 PR。这可能只需几分钟，也可能要一两周——所以请耐心等待。如果拖得更久，请到邮件列表（例如 [FreeBSD ports 邮件列表](https://lists.FreeBSD.org/subscription/freebsd-ports)）或 IRC（例如 EFNet 上的 #bsdports、Libera 上的 #freebsd-ports）上寻求帮助。
 
-7. 最终
-   你的更改将被提交，Port 将得到更新。PR 会由提交者关闭。就这样！
+6. 给出反馈：
 
-##### 3.2.2.2. 确保你的 Port 继续正确构建
+   如果提交者发现你的改动有问题，很可能会把它退回来给你。及时回应有助于让你的 PR 更快被提交，在设法解决问题时也更便于保持对话的连贯。
 
-本节讲述了如何发现和修复导致 Port 无法正确构建的问题。
+7. 最后：
 
-FreeBSD 仅保证 Ports 在 `-STABLE` 分支上正常工作。理论上，你应该能够使用每个稳定分支的最新版本（因为 ABI 不应该变化），但如果你能运行该分支，那就更好了。
+   你的改动会被提交，Port 也就完成了更新。随后 PR 由提交者关闭。就这样！
 
-由于大多数 FreeBSD 安装运行在 PC 兼容机器上（即 `i386` 架构），我们期望你保持该架构上的 Port 工作。我们希望 Port 也能在 `amd64` 架构上原生运行。如果你没有这些机器，完全可以请求帮助。
+##### 确保你的 Port 能持续正确构建
 
->**注意**
->
->非 `x86` 机器的常见失败模式是原始程序员假设了例如指针是 `int` 类型，或者使用了较宽松的旧版 gcc 编译器。越来越多的应用程序作者正在重构他们的代码以消除这些假设，但如果作者没有积极维护代码，你可能需要自己处理这些问题。
+本节讲述如何发现并修复导致 Port 无法正确构建的问题。
 
-以下是确保你的 Port 能够成功构建所需执行的任务：
+我们期望你让 Port 在 `amd64` 上保持可用，最好也能在 `aarch64` 上使用。如果你没有这类机器，请求帮助完全合理。
 
-1. **关注构建失败**
-   检查你的邮件，查看来自 `pkg-fallout@FreeBSD.org` 的邮件和 [distfiles 扫描器](http://portscout.freebsd.org/)，以查看无法构建的 Port 是否过时。
+FreeBSD 只保证 Ports 集合在 `-STABLE` 分支上可用。理论上，运行每个稳定分支的最新发行版就足够（因为 ABI 本不应改变），但如果你能运行该分支本身，那就更好。
 
-2. **收集信息**
-   一旦意识到存在问题，收集有助于解决问题的信息。由 `pkg-fallout` 报告的构建错误会附带日志，你可以通过这些日志查看构建失败的位置。如果错误是由用户报告的，请要求他们提供可能帮助诊断问题的信息，例如：
+为确保 Port 能够构建，你需要执行以下任务：
+
+1. 关注构建失败：
+
+   查看邮件中来自 `pkg-fallout@FreeBSD.org` 的邮件以及 [distfiles 扫描器](https://portscout.FreeBSD.org)，看看那些构建失败的 Port 中是否有已经过时的。
+
+2. 收集信息：
+
+   一旦意识到存在问题，就收集有助于解决问题的信息。由 `pkg-fallout` 报告的构建错误会附带日志，从中可以看出构建失败的位置。如果失败是由用户报告的，请让对方提供有助于诊断问题的信息，例如：
 
    - 构建日志
-   - 用于构建 Port 的命令和选项（包括在 **/etc/make.conf** 中设置的选项）
-   - 通过 [pkg-info(8)](https://man.freebsd.org/cgi/man.cgi?query=pkg-info&sektion=8&format=html) 显示的已安装软件包列表
-   - 通过 [uname(1)](https://man.freebsd.org/cgi/man.cgi?query=uname&sektion=1&format=html) `-a` 显示的 FreeBSD 版本
-   - 他们的 Port 集合上次更新时间
-   - 他们的 Port 树和 **INDEX** 上次更新时间
+   - 构建该 Port 所用的命令与选项（包括在 **/etc/make.conf** 中设置的选项）
+   - 对方系统上已安装软件包的列表（如 [pkg-info(8)](https://man.freebsd.org/cgi/man.cgi?query=pkg-info&sektion=8&format=html) 所示）
+   - 对方运行的 FreeBSD 版本（如 [uname(1)](https://man.freebsd.org/cgi/man.cgi?query=uname&sektion=1&format=html) `-a` 所示）
+   - 对方的 Ports 集合上次更新的时间
+   - 对方的 Ports 树与 **INDEX** 上次更新的时间
 
-3. **调查并找到解决方案**
-   不幸的是，这没有简单的过程可以遵循。不过请记住：如果你遇到困难，向他人寻求帮助！[FreeBSD ports 邮件列表](https://lists.freebsd.org/subscription/freebsd-ports) 是个很好的起点，且上游开发者通常非常乐于提供帮助。
+3. 调查并找出解决办法：
 
-4. **提交更改**
-   与更新 Port 一样，你现在应该整合更改、进行审查和测试，提交你的更改到 PR 中，并在需要时提供反馈。
+   遗憾的是，做这件事并没有现成的流程可循。不过请记住：卡住了就求助！[FreeBSD ports 邮件列表](https://lists.FreeBSD.org/subscription/freebsd-ports) 是个很好的起点，上游开发者通常也非常乐于帮忙。
 
-5. **将补丁发送给上游作者**
-   在某些情况下，你需要对 Port 做补丁，以使其在 FreeBSD 上运行。有些（但不是所有）上游作者会接受这些补丁并将其合并到下一版本中。如果是这样，这甚至可能帮助他们在其他 BSD 系统上的用户，避免重复劳动。请考虑将适用的补丁作为礼貌发送给作者。
+4. 提交改动：
 
-##### 3.2.2.3. 调查与 Port 相关的 bug 报告和 PR
+   与更新 Port 时一样，你现在应当并入改动、审查并测试、通过 PR 提交改动，并在需要时给出反馈。
 
-本节讲述了如何发现并修复 bug。
+5. 把补丁发给上游作者：
 
-FreeBSD 特有的 bug 通常是由于构建和运行环境的假设不适用于 FreeBSD 所引起的。你不太可能遇到这种问题，但它可能更为微妙且难以诊断。
+   在某些情况下，你必须给 Port 打补丁才能让它在 FreeBSD 上运行。有些（但不是所有）上游作者会接受这类补丁，并入下一个版本的代码。如果对方接受，这甚至可能帮到他们在其他基于 BSD 的系统上的用户，或许还能省去重复的劳动。请考虑把适用的补丁作为一份礼节发给作者。
 
-确保你的 Port 继续按预期工作需要执行的任务如下：
+##### 调查与你的 Port 相关的 bug 报告和 Bugzilla 问题报告
 
-1. **回应 bug 报告**
-   Bug 可能通过电子邮件报告给你，来自 [Problem Report 数据库](https://bugs.freebsd.org/search/)，也可能直接由用户报告给你。
+本节讲述如何发现并修复 bug。
 
-   你应在 14 天内回应 PR 和其他报告，但请尽量不要拖延这么长时间。尽早回应，即使只是告知你需要更多时间才能处理 PR。
+FreeBSD 专有的 bug 通常源于对构建与运行环境的假设在 FreeBSD 上并不成立。这类问题你不太会遇到，但它可能更隐蔽，也更难以诊断。
 
-   如果你 14 天后仍未回应，所有提交者都可以通过 `maintainer-timeout` 从你未回应的 PR 中提交更改。
+为确保 Port 持续按预期工作，你需要执行以下任务：
 
-2. **收集信息**
-   如果报告 bug 的人没有提供修复方案，你需要收集足够的信息，以便生成修复方案。
+1. 回应 bug 报告：
 
-   如果 bug 是可重现的，你可以自己收集大部分所需的信息。如果无法重现，要求报告 bug 的人提供信息，例如：
+   Bug 可能通过 [Bugzilla 问题报告数据库](https://bugs.FreeBSD.org/search/) 以电子邮件报告给你。用户也可能直接把 bug 报告给你。
 
-   - 他们的操作步骤、预期的程序行为和实际行为的详细描述
-   - 用于触发 bug 的输入数据副本
-   - 他们的构建和执行环境信息—例如，已安装软件包的列表和 [env(1)](https://man.freebsd.org/cgi/man.cgi?query=env&sektion=1&format=html) 的输出
+   你应当在 14 天内回应 PR 和其他报告，但请尽量不要拖到那么久。尽可能早地回应，哪怕只是说明你需要更多时间才能着手处理这个 PR。
+
+   如果你在 14 天后仍未回应，任何提交者都可以通过 `maintainer-timeout` 提交你未回应的 PR 中的改动。
+
+2. 收集信息：
+
+   如果报告 bug 的人没有同时提供修复，你需要自行收集能够据以生成修复的信息。
+
+   如果 bug 可以复现，大部分所需信息你可以自己收集。如果不能复现，就请报告 bug 的人替你收集，例如：
+
+   - 对其操作、程序预期行为与实际行为的详细描述
+   - 用于触发该 bug 的输入数据的副本
+   - 其构建与运行环境的信息——例如已安装软件包列表和 [env(1)](https://man.freebsd.org/cgi/man.cgi?query=env&sektion=1&format=html) 的输出
    - 核心转储
-   - 堆栈跟踪
+   - 堆栈回溯
 
-3. **消除错误报告**
-   一些 bug 报告可能是错误的。例如，用户可能仅仅是错误地使用了程序；或者他们安装的软件包可能过时，需要更新。有时，报告的 bug 并非 FreeBSD 特有。在这种情况下，将 bug 报告给上游开发者。如果问题是你可以修复的，你还可以给 Port 打补丁，以便在下一次上游发布前应用修复。
+3. 排除错误的报告：
 
-4. **找到解决方案**
-   与构建错误一样，你需要找出问题的解决方案。同样，如果遇到困难，记得寻求帮助！
+   有些 bug 报告可能是错的。例如，用户也许只是用错了程序；或者其安装的软件包已过时，需要更新。有时报告的 bug 并非 FreeBSD 专有，这种情况下应把 bug 报告给上游开发者。如果这个 bug 在你能力范围之内，你也可以给 Port 打补丁，让修复在下一个上游发行版之前就生效。
 
-5. **提交或批准更改**
-   与更新 Port 一样，你现在应该整合更改、进行审查和测试，并将你的更改提交到 PR 中（如果该问题已存在 PR，你可以发送后续消息）。如果其他用户已在 PR 中提交了更改，你也可以发送后续消息，告知你是否批准这些更改。
+4. 找出解决办法：
 
-##### 3.2.2.4. 提供支持
+   与构建错误一样，你需要设法找到问题的修复办法。同样，卡住了记得求助！
 
-作为维护者，提供支持是工作的一部分——不是针对软件本身的一般支持——而是针对 Port 和任何 FreeBSD 特有的怪癖和问题。用户可能会就疑问、建议、故障和补丁联系你。大多数时候，他们的通信将与 FreeBSD 相关。
+5. 提交或批准改动：
 
-偶尔，你可能需要展现你的外交技巧，友好地将寻求一般支持的用户指引到合适的资源。较少情况下，你可能会遇到某人询问为什么 `RPMS` 没有更新，或者如何在 Foo Linux 上运行该软件。趁机告诉他们，你的 Port 是最新的（如果真是这样的话！），并建议他们尝试使用 FreeBSD。
+   与更新 Port 时一样，你现在应当并入改动、审查并测试，并通过 Bugzilla PR 提交改动（如果该问题已有 PR，就发送后续消息）。如果其他用户已在 PR 中提交了改动，你也可以发送后续消息，说明你是否批准这些改动。
 
-有时，用户和开发者会认为你是忙碌的人，你的时间很宝贵，并且会为你做一些工作。例如，他们可能会：
+##### 提供支持
 
-- 提交 Bugzilla PR 或向你发送更新 Port 的补丁，
-- 调查并提供对 PR 的修复，或者
-- 以其他方式提交对你 Port 的更改。
+作为维护者，提供支持是职责的一部分——不是针对软件本身的一般性支持，而是针对这个 Port 及其 FreeBSD 专有的特殊行为与问题。用户可能会带着疑问、建议、问题报告和补丁来找你。多数情况下，他们的来信都与 FreeBSD 有关。
 
-在这种情况下，你的主要责任是及时回应。再次提醒，非响应维护者的超时期限是 14 天。超过这个期限，未批准的更改可能会被提交。他们为你做了这些工作，因此请尽量及时回应。然后尽快审查、批准、修改或与他们讨论更改。
+偶尔你可能得施展外交手腕，客气地把寻求一般性支持的用户引导到合适的资源。较少见的情况是，你会遇到有人问为什么 `RPMS` 不是最新的，或者问怎样才能让该软件在某某 Linux 上运行。不妨借此机会告诉对方你的 Port 是最新的（当然，前提是确实如此！），并建议对方试试 FreeBSD。
 
-如果你能够让他们感到他们的贡献受到重视（而且确实应该受到重视），那么你将更有可能说服他们未来为你做更多的事情 :-)。
+有时用户和开发者会认定你是时间宝贵的大忙人，于是替你做一些工作。例如，他们可能会：
 
-### 3.3. 寻找并修复损坏的 Port
+- 提交 Bugzilla PR，或给你发补丁来更新你的 Port；
+- 调查某个 PR 并可能提供修复；
+- 或者以其他方式提交对你 Port 的改动。
 
-有一些非常好的地方可以找到需要关注的 Port。
+在这些情况下，你的主要义务是及时回应。同样，对不回应维护者的等待期限是 14 天，超过这个期限，改动可能会在未经批准的情况下被提交。他们费心替你做了这些事，所以请至少尽快回应。然后尽快审查、批准、修改这些改动，或与他们讨论。
 
-你可以使用问题报告数据库的 [网页接口](https://bugs.freebsd.org/search) 搜索和查看未解决的 Bugzilla PR。大多数 Ports 的 PR 都是更新，但通过稍微搜索和浏览摘要，你应该能找到一些有趣的工作内容。
+如果你能让对方感到自己的贡献受到重视（而且确实应当受到重视），将来你请他们多帮些忙时，说服力就会更大 :-)。
 
-[PortsFallout](https://portsfallout.com/) 显示了从 FreeBSD 包构建中收集的 Port 问题。
+### 3.3. 查找并修复损坏的 Port
 
-对于已维护的 Port，发送更改也是可以的，但请记得在操作之前询问维护者，看看他们是否正在处理该问题。
+有几个相当好的去处，可以找到需要关注的 Port。
 
-一旦你找到了一个 bug 或问题，收集信息、调查并修复它！如果已有 PR，请跟进该 PR。如果没有，请创建新的 PR。你的更改将会被审查，并且如果一切检查无误，将被提交。
+你可以用问题报告数据库的[网页接口](https://bugs.freebsd.org/search) 搜索并查看未解决的 Bugzilla PR。Ports 的 PR 大多是更新，但只要稍加搜索、浏览摘要，你应该就能找到一些有意思的活儿。
 
-### 3.4. 何时退出
+[PortsFallout](https://portsfallout.com/) 展示从 FreeBSD 软件包构建中收集到的 Port 问题。
 
-随着你的兴趣和承诺的变化，你可能会发现自己没有时间继续进行某些（或所有）Ports 的贡献。这是可以理解的！如果你不再使用某个 Port 或由于时间或兴趣的变化失去了作为维护者的意愿，请告知我们。这样，我们可以继续让其他人尝试解决现有的 Port 问题，而不必等你的回应。请记住，FreeBSD 是志愿者项目，所以如果维护 Port 不再有趣了，可能是时候让别人来接手了！
+对于有维护者的 Port，也可以发送改动，但记得先问问维护者，以免对方已经在处理该问题。
 
-无论如何，Ports 管理团队（`portmgr`）保留在你长期未积极维护 Port 的情况下重置你的维护权的权利。（目前，这个时间为 3 个月。）我们所说的是，存在未解决的问题或待处理的更新，并且在这段时间内未处理。
+一旦找到 bug 或问题，就收集信息、调查并修复！如果已有 PR，就在该 PR 下跟进；否则新建一个 PR。你的改动会得到审查，如果一切检查通过，就会被提交。
 
-### 3.5. Port 维护者和贡献者的资源
+### 3.4. 何时收手
 
-[Porter’s Handbook](https://docs.freebsd.org/en/books/porters-handbook/) 是你了解 Port 系统的搭车客指南。请随时查阅！
+随着兴趣和承担的事务发生变化，你可能会发现自己不再有时间继续某些（或全部）Ports 贡献。这完全没问题！如果你不再使用某个 Port，或者因为时间、兴趣的变化不再想当维护者，请告诉我们。这样我们就能放手让其他人去尝试解决该 Port 现有的问题，而不必等你的回应。记住，FreeBSD 是志愿者项目，所以如果维护某个 Port 不再有意思，或许就该让别人来接手了！
 
-[编写 FreeBSD 问题报告](https://docs.freebsd.org/en/articles/problem-reports/) 讲述了如何最佳地制定和提交问题报告。遵循这篇文章将大大帮助我们减少处理你的 PR 所需的时间。
+无论如何，Ports 管理团队（`portmgr`）有权在你一段时间内未积极维护某个 Port 时撤销你的维护权。（目前这一期限定为 3 个月。）这里指的是，在此期间存在未解决的问题或待处理的更新，却无人着手。
 
-[问题报告数据库](https://bugs.freebsd.org/bugzilla/query.cgi)。
+### 3.5. Port 维护者与贡献者的资源
 
-[FreeBSD Ports distfile 扫描器（portscout）](http://portscout.freebsd.org/) 可以显示无法获取 distfiles 的 Port。你可以检查你自己的 Port，或者使用它查找需要更新 `MASTER_SITES` 的 Port。
+[Porter's Handbook](https://docs.freebsd.org/en/books/porters-handbook/) 是你漫游 Ports 系统的搭车客指南。随身备着它！
 
-[ports-mgmt/poudriere](https://cgit.freebsd.org/ports/tree/ports-mgmt/poudriere/) 是测试 Port 的最全面方法，涵盖了从安装、打包到卸载的整个周期。文档位于 [poudriere GitHub 仓库](https://github.com/freebsd/poudriere)。
+[《编写 FreeBSD 问题报告》](https://docs.freebsd.org/en/articles/problem-reports/) 讲述了如何最好地撰写和提交问题报告。遵循这篇文章的指引，会大大帮助我们缩短处理你的 PR 所需的时间。
 
-[portlint(1)](https://man.freebsd.org/cgi/man.cgi?query=portlint&sektion=1&format=html) 是可以验证你的 Port 是否符合许多重要风格和功能准则的应用程序。portlint 是简单的启发式应用程序，因此你应该 **仅将其作为指南**。如果 portlint 提示的更改似乎不合理，请查阅 [Porter's Handbook](https://docs.freebsd.org/en/books/porters-handbook/) 或寻求建议。
+[Bugzilla 问题报告数据库](https://bugs.freebsd.org/bugzilla/query.cgi)。
 
-[FreeBSD Ports 邮件列表](https://lists.freebsd.org/subscription/freebsd-ports) 是讨论与 Ports 相关的常规话题的地方。这是寻求帮助的好地方。你可以 [订阅，或阅读和搜索列表存档](https://lists.freebsd.org/)。阅读 [FreeBSD Ports bug 邮件列表](https://lists.freebsd.org/subscription/freebsd-ports-bugs) 和 [SVN 提交消息（head/ 分支的 Port 树）](https://lists.freebsd.org/pipermail/svn-ports-head) 的存档也可能会很有帮助。
+[FreeBSD Ports distfile 扫描器（portscout）](https://portscout.FreeBSD.org) 可以显示 distfile 无法获取的 Port。你可以用它检查自己的 Port，也可以用它找出需要更新 `MASTER_SITES` 的 Port。
 
-[PortsFallout](https://portsfallout.com/) 是帮助查找 [FreeBSD 包 Fallout 存档](https://lists.freebsd.org/archives/freebsd-pkg-fallout/) 的地方。
+[ports-mgmt/poudriere](https://cgit.freebsd.org/ports/tree/ports-mgmt/poudriere/) 是完整测试 Port 从安装、打包到卸载全过程的最彻底方式。文档位于 [poudriere GitHub 仓库](https://github.com/freebsd/poudriere)。
+
+[portlint(1)](https://man.freebsd.org/cgi/man.cgi?query=portlint&sektion=1&format=html) 是一个可用来检验你的 Port 是否符合许多重要风格与功能准则的应用程序。portlint 是一个简单的启发式程序，因此你应*只把它当作指南*。如果 portlint 建议的改动显得不合理，请查阅 [Porter's Handbook](https://docs.freebsd.org/en/books/porters-handbook/) 或寻求建议。
+
+[FreeBSD ports 邮件列表](https://lists.FreeBSD.org/subscription/freebsd-ports) 用于与 Ports 相关的常规讨论，是寻求帮助的好地方。你可以[订阅，或阅读并搜索列表存档](https://lists.freebsd.org/)。阅读 [FreeBSD ports bug 邮件列表](https://lists.FreeBSD.org/subscription/freebsd-ports-bugs) 和 [Ports 树 head/ 分支的 SVN 提交信息](https://lists.FreeBSD.org/pipermail/svn-ports-head) 的存档或许也有帮助。
+
+[PortsFallout](https://portsfallout.com/) 是一个便于检索 [FreeBSD 软件包 fallout 存档](https://lists.freebsd.org/archives/freebsd-pkg-fallout/) 的地方。
 
 ## 4. 在其他领域入门
 
-你是否正在寻找本文未提及的有趣入门内容？FreeBSD 项目有多个 Wiki 页面，包含新贡献者可以从中获得入门灵感的领域。
+想找点本文其他地方没有提到的有意思的事来做？FreeBSD 项目有几个 Wiki 页面，涵盖若干领域，新贡献者可以从中获得入门思路。
 
-[Junior Jobs](https://wiki.freebsd.org/JuniorJobs) 页面列出了可能对刚接触 FreeBSD 并希望从事有趣工作以试水的人感兴趣的项目。
+[Junior Jobs](https://wiki.freebsd.org/JuniorJobs) 页面列出了可能对以下人群感兴趣的项目：刚接触 FreeBSD、想做一些有意思的事来试试身手的人。
 
-[Ideas Page](https://wiki.freebsd.org/IdeasPage) 包含了项目中各种“有则更好”或“有趣的”工作内容。
+[Ideas 页面](https://wiki.freebsd.org/IdeasPage) 收录了项目中各种“有则更好”或“有意思”的可做之事。

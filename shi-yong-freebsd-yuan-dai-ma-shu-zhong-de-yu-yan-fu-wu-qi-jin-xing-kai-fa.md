@@ -2,43 +2,49 @@
 
 - 原文：[Use Language Servers for Development in the FreeBSD Src Tree](https://docs.freebsd.org/en/articles/freebsd-src-lsp/)
 
-## 1. 介绍
+## 摘要
 
-本指南介绍如何设置 FreeBSD src 树，并使用语言服务器执行源代码索引。该指南涵盖了 Vim/NeoVim 和 VSCode 的设置步骤。如果你使用其他文本编辑器，可以将本指南作为参考，并搜索适用于你首选编辑器的相应命令。
+在 FreeBSD src 树中使用语言服务器进行开发，可以获得精确的跳转到定义与代码补全结果。本指南说明在 FreeBSD src 树中配置语言服务器以索引源代码的步骤。
+
+## 1. 简介
+
+本指南介绍如何为 FreeBSD src 树配置语言服务器，让它执行源代码索引。文中给出 Vim/NeoVim 与 VSCode 的操作步骤。如果你使用其他文本编辑器，可以把本指南当作参考，再自行查找你所偏爱编辑器中的等效命令。
 
 ## 2. 系统要求
 
-为了按照本指南操作，我们需要安装一些必备组件。我们需要语言服务器，`ccls` 或 `clangd`，以及可选的编译数据库。
+要按本指南操作，需要先安装若干必备组件：语言服务器（`ccls` 或 `clangd`），以及可选的编译数据库。
 
-语言服务器的安装可以通过 `pkg` 或者 Ports 来完成。如果我们选择 `clangd`，则需要安装 `llvm`。
+语言服务器的安装可以通过 `pkg` 完成，也可以通过 Ports 完成。若选择 `clangd`，则还需安装 `llvm`。
 
-使用 `pkg` 安装 `ccls`：
+用 `pkg` 安装 `ccls`：
 
 ```sh
 # pkg install ccls
 ```
 
-如果我们想使用 `clangd`，需要安装 `llvm`（示例命令使用 `llvm15`，但可以根据需要选择版本）：
+若要使用 `clangd`，则需安装 `llvm`（示例命令使用 `llvm15`，具体版本由你选择）：
 
 ```sh
 # pkg install llvm15
 ```
 
-通过 Ports 安装，可以根据下列类别选择你最喜欢的工具组合：
+通过 Ports 安装时，请从下列各类别中挑选一套合用的工具组合：
 
 - 语言服务器实现
 
   - [devel/ccls](https://cgit.freebsd.org/ports/tree/devel/ccls/)
-  - [devel/llvm12](https://cgit.freebsd.org/ports/tree/devel/llvm12/) （其他版本也可以，但较新的版本更好。如果使用其他版本，请将 `clangd12` 替换为 `clangdN`）
+  - [devel/llvm12](https://cgit.freebsd.org/ports/tree/devel/llvm12/)（其他版本也可以，新版本更好。若使用其他版本，请把 `clangd12` 换成 clangdN。）
+
 - 编辑器
 
   - [editors/vim](https://cgit.freebsd.org/ports/tree/editors/vim/)
   - [editors/neovim](https://cgit.freebsd.org/ports/tree/editors/neovim/)
   - [editors/vscode](https://cgit.freebsd.org/ports/tree/editors/vscode/)
+
 - 编译数据库生成器
 
-  - [devel/python](https://cgit.freebsd.org/ports/tree/devel/python/) （用于 llvm 的 scan-build-py 实现）
-  - [devel/py-pip](https://cgit.freebsd.org/ports/tree/devel/py-pip/) （用于 rizsotto 的 scan-build 实现）
+  - [devel/python](https://cgit.freebsd.org/ports/tree/devel/python/)（用于 llvm 的 scan-build-py 实现）
+  - [devel/py-pip](https://cgit.freebsd.org/ports/tree/devel/py-pip/)（用于 rizsotto 的 scan-build 实现）
   - [devel/bear](https://cgit.freebsd.org/ports/tree/devel/bear/)
 
 ## 3. 编辑器设置
@@ -47,27 +53,27 @@
 
 #### 3.1.1. LSP 客户端插件
 
-本示例中两个编辑器均使用内置插件管理器，LSP 客户端插件为 [prabirshrestha/vim-lsp](https://github.com/prabirshrestha/vim-lsp)。
+本例中两款编辑器都使用内置的插件管理器，所用的 LSP 客户端插件是 [prabirshrestha/vim-lsp](https://github.com/prabirshrestha/vim-lsp)。
 
-为 Neovim 设置 LSP 客户端插件：
+为 Neovim 配置该 LSP 客户端插件：
 
 ```sh
 # mkdir -p ~/.config/nvim/pack/lsp/start
 # git clone https://github.com/prabirshrestha/vim-lsp ~/.config/nvim/pack/lsp/start/vim-lsp
 ```
 
-为 Vim 设置：
+Vim 的做法如下：
 
 ```sh
 # mkdir -p ~/.vim/pack/lsp/start
 # git clone https://github.com/prabirshrestha/vim-lsp ~/.vim/pack/lsp/start/vim-lsp
 ```
 
-要在编辑器中启用 LSP 客户端插件，在 Neovim 中将以下代码片段添加到 **~/.config/nvim/init.vim**，在 Vim 中添加到 **~/.vim/vimrc**：
+要在编辑器中启用 LSP 客户端插件，使用 Neovim 时把下列片段加入 **~/.config/nvim/init.vim**，使用 Vim 时则加入 **~/.vim/vimrc**：
 
-对于 ccls
+对于 ccls：
 
-```c
+```vim
 au User lsp_setup call lsp#register_server({
     \ 'name': 'ccls',
     \ 'cmd': {server_info->['ccls']},
@@ -79,9 +85,9 @@ au User lsp_setup call lsp#register_server({
     \ }})
 ```
 
-对于 clangd
+对于 clangd：
 
-```c
+```vim
 au User lsp_setup call lsp#register_server({
     \ 'name': 'clangd',
     \ 'cmd': {server_info->['clangd15', '--background-index', '--header-insertion=never']},
@@ -90,13 +96,13 @@ au User lsp_setup call lsp#register_server({
     \ })
 ```
 
-根据你安装的 `clangd` 版本，可能需要更新 `server-info` 以指向正确的二进制文件。
+视你安装的 `clangd` 版本，可能需要改动 `server-info`，让它指向正确的二进制文件。
 
-请参考 [https://github.com/prabirshrestha/vim-lsp/blob/master/README.md#registering-servers](https://github.com/prabirshrestha/vim-lsp/blob/master/README.md#registering-servers) 了解如何设置快捷键和代码补全。`clangd` 的官网是 [https://clangd.llvm.org](https://clangd.llvm.org/)，而 ccls 的仓库链接是 [https://github.com/MaskRay/ccls/](https://github.com/MaskRay/ccls/)。
+关于如何设置按键绑定与代码补全，请参考 [vim-lsp 的 README](https://github.com/prabirshrestha/vim-lsp/blob/master/README.md#registering-servers)。clangd 的官方网站是 [clangd.llvm.org](https://clangd.llvm.org)，ccls 的代码仓库位于 [MaskRay/ccls](https://github.com/MaskRay/ccls/)。
 
-以下是快捷键和代码补全的参考设置。将以下代码片段添加到 **~/.config/nvim/init.vim**，或者 Vim 用户可将其添加到 **~/.vim/vimrc**：
+以下是按键绑定与代码补全的参考设置。把下列片段加入 **~/.config/nvim/init.vim**，Vim 用户则加入 **~/.vim/vimrc**：
 
-```ini
+```vim
 function! s:on_lsp_buffer_enabled() abort
     setlocal omnifunc=lsp#complete
     setlocal completeopt-=preview
@@ -126,17 +132,17 @@ augroup END
 
 #### 3.2.1. LSP 客户端插件
 
-LSP 客户端插件是启动语言服务器守护进程所必需的。按 `Ctrl+Shift+X` 显示扩展在线搜索面板。当使用 clangd 时，输入 `llvm-vs-code-extensions.vscode-clangd`，或者使用 ccls 时，输入 `ccls-project.ccls`。
+启动语言服务器守护进程需要 LSP 客户端插件。按 `Ctrl+Shift+X` 打开扩展的在线搜索面板，运行 clangd 时输入 `llvm-vs-code-extensions.vscode-clangd`，运行 ccls 时输入 `ccls-project.ccls`。
 
-接着，按 `Ctrl+Shift+P` 显示编辑器命令面板，输入 `Preferences: Open Settings (JSON)`，然后按 `Enter` 打开 **settings.json**。根据所使用的语言服务器实现，在 **settings.json** 中添加以下 JSON 键值对之一：
+接着按 `Ctrl+Shift+P` 打开编辑器命令面板，在其中输入 `Preferences: Open Settings (JSON)` 并按 `Enter`，打开 **settings.json**。视所用的语言服务器实现，把下列两组 JSON 键值对之一加入 **settings.json**：
 
-对于 clangd
+对于 clangd：
 
-```ini
+```json
 [
-    /* 现有配置开始 */
+    /* 你的现有配置开始 */
     ...
-    /* 现有配置结束 */
+    /* 你的现有配置结束 */
     "clangd.arguments": [
         "--background-index",
         "--header-insertion=never"
@@ -145,22 +151,22 @@ LSP 客户端插件是启动语言服务器守护进程所必需的。按 `Ctrl+
 ]
 ```
 
-对于 ccls
+对于 ccls：
 
-```ini
+```json
 [
-    /* 现有配置开始 */
+    /* 你的现有配置开始 */
     ...
-    /* 现有配置结束 */
+    /* 你的现有配置结束 */
     "ccls.cache.hierarchicalPath": true
 ]
 ```
 
 ## 4. 编译数据库
 
-编译数据库包含一个编译命令对象数组。每个对象指定了一种编译源文件的方式。编译数据库文件通常为 **compile_commands.json**。该数据库由语言服务器实现用于索引。
+编译数据库包含一个编译命令对象数组，每个对象描述编译某个源文件的方式。编译数据库文件通常名为 **compile_commands.json**。语言服务器的各种实现借助该数据库建立索引。
 
-有关编译数据库文件格式的详细信息，请参考 [https://clang.llvm.org/docs/JSONCompilationDatabase.html#format](https://clang.llvm.org/docs/JSONCompilationDatabase.html#format)。
+编译数据库文件格式的细节，请参考 [JSON Compilation Database Format Specification](https://clang.llvm.org/docs/JSONCompilationDatabase.html#format)。
 
 ### 4.1. 生成器
 
@@ -168,44 +174,44 @@ LSP 客户端插件是启动语言服务器守护进程所必需的。按 `Ctrl+
 
 ##### 4.1.1.1. 安装
 
-`scan-build-py` 中的 `intercept-build` 工具用于生成编译数据库。
+scan-build-py 提供的 `intercept-build` 工具用于生成编译数据库。
 
-首先安装 [devel/python](https://cgit.freebsd.org/ports/tree/devel/python/) 以获取 Python 解释器。然后，从 LLVM 获取 `intercept-build`：
+先安装 [devel/python](https://cgit.freebsd.org/ports/tree/devel/python/) 以获得 Python 解释器。从 LLVM 获取 `intercept-build`：
 
 ```sh
 # git clone https://github.com/llvm/llvm-project /path/to/llvm-project
 ```
 
-其中 **/path/to/llvm-project/** 是你希望存放仓库的路径。为了方便起见，可以在 shell 配置文件中为其创建别名：
+其中 **/path/to/llvm-project/** 是你为仓库选定的路径。为便于使用，可在 shell 配置文件中建立别名：
 
 ```sh
 alias intercept-build='/path/to/llvm-project/clang/tools/scan-build-py/bin/intercept-build'
 ```
 
-[rizsotto/scan-build](https://github.com/rizsotto/scan-build) 可以替代 LLVM 的 scan-build-py。rizsotto/scan-build 已被合并入 LLVM 代码树，成为 LLVM 的 scan-build-py。可以通过 `pip install --user scan-build` 来安装这个实现。`intercept-build` 脚本默认位于 **~/.local/bin** 中。
+[rizsotto/scan-build](https://github.com/rizsotto/scan-build) 可以替代 LLVM 的 scan-build-py。LLVM 中的 scan-build-py 正是由 rizsotto/scan-build 合并进 LLVM 代码树的。这个实现可以通过 `pip install --user scan-build` 安装，`intercept-build` 脚本默认放在 **~/.local/bin** 中。
 
-##### 4.1.1.2. 使用方法
+##### 4.1.1.2. 用法
 
-在 FreeBSD src 树的顶级目录中，使用 `intercept-build` 生成编译数据库：
+在 FreeBSD src 树的顶层目录中，用 `intercept-build` 生成编译数据库：
 
 ```sh
 # intercept-build --append make buildworld buildkernel -j`sysctl -n hw.ncpu`
 ```
 
-`--append` 标志告诉 `intercept-build` 读取现有的编译数据库（如果存在），并将结果追加到数据库中。具有重复命令键的条目将被合并。默认情况下，生成的编译数据库保存在当前工作目录下，文件名为 **compile_commands.json**。
+`--append` 选项让 `intercept-build` 读取已有的编译数据库（若存在），并把结果追加进去。命令键重复的条目会被合并。生成的编译数据库默认以 **compile_commands.json** 为名保存在当前工作目录中。
 
 #### 4.1.2. 使用 devel/bear
 
-##### 4.1.2.1. 使用方法
+##### 4.1.2.1. 用法
 
-在 FreeBSD src 树的顶级目录中，使用 `bear` 生成编译数据库：
+在 FreeBSD src 树的顶层目录中，用 `bear` 生成编译数据库：
 
 ```sh
 # bear --append -- make buildworld buildkernel -j`sysctl -n hw.ncpu`
 ```
 
-`--append` 标志告诉 `bear` 读取现有的编译数据库（如果存在），并将结果追加到数据库中。具有重复命令键的条目将被合并。默认情况下，生成的编译数据库保存在当前工作目录下，文件名为 **compile_commands.json**。
+`--append` 选项让 `bear` 读取已有的编译数据库（若存在），并把结果追加进去。命令键重复的条目会被合并。生成的编译数据库默认以 **compile_commands.json** 为名保存在当前工作目录中。
 
-## 5. 最终步骤
+## 5. 最后
 
-生成编译数据库后，打开 FreeBSD src 树中的任何源文件，LSP 服务器守护进程将会在后台启动。第一次打开 src 树中的源文件时，LSP 服务器需要进行初始的后台索引，这可能会花费较长时间，因为它需要编译编译数据库中列出的所有条目。然而，语言服务器守护进程不会索引没有出现在编译数据库中的源文件，因此没有被 `make` 编译的源文件不会显示完整的结果。
+编译数据库生成之后，打开 FreeBSD src 树中的任意源文件，LSP 服务器守护进程也会随之在后台启动。首次打开 src 树中的源文件时，LSP 服务器要给出完整结果需要明显更长的时间，因为它必须先完成初始的后台索引，把编译数据库里列出的全部条目逐一编译。不过，语言服务器守护进程不会索引未出现在编译数据库中的源文件，因此，未在 `make` 过程中编译的源文件不会得到完整的结果。
